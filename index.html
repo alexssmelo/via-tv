@@ -64,7 +64,7 @@
 </header>
 
 <div class="container">
-  <!-- Configuração GitHub -->
+  <!-- 1. Configuração GitHub -->
   <div class="card">
     <h2>1. Configuração do Servidor (GitHub)</h2>
     <div class="grid-3">
@@ -88,9 +88,33 @@
     <div id="statusBox" class="status"></div>
   </div>
 
-  <!-- Adicionar Canal -->
+  <!-- 2. Importar Lista .M3U Existente -->
   <div class="card">
-    <h2>2. Adicionar / Editar Canal</h2>
+    <h2>2. Importar Lista .M3U Existente (Arquivo do PC ou URL)</h2>
+    <div class="grid-2">
+      <div>
+        <label>Subir arquivo .m3u / .m3u8 do computador</label>
+        <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" onchange="importarArquivoM3u(this)" />
+      </div>
+      <div>
+        <label>Ou importar direto de um link .m3u</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="url" id="m3uUrlInput" placeholder="https://.../brazil.m3u" />
+          <button onclick="importarUrlM3u()">Importar URL</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 10px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
+        <input type="checkbox" id="substituirLista" style="width: auto;" />
+        Substituir lista atual (desmarcado = adiciona aos canais já existentes)
+      </label>
+    </div>
+  </div>
+
+  <!-- 3. Adicionar Canal Manualmente -->
+  <div class="card">
+    <h2>3. Adicionar Canal Individual</h2>
     <div class="grid-3">
       <div>
         <label>Número do Canal</label>
@@ -131,11 +155,14 @@
     </div>
   </div>
 
-  <!-- Lista de Canais -->
+  <!-- 4. Lista de Canais -->
   <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h2 style="border:none; margin:0;">3. Canais Cadastrados (<span id="totalCanais">0</span>)</h2>
-      <button onclick="publicarNoGitHub()">Salvar e Publicar no Servidor (GitHub)</button>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <h2 style="border:none; margin:0;">4. Canais Cadastrados (<span id="totalCanais">0</span>)</h2>
+      <div style="display: flex; gap: 10px;">
+        <button class="danger" style="padding: 10px 14px; font-size: 0.9rem;" onclick="limparLista()">Limpar Lista</button>
+        <button onclick="publicarNoGitHub()">Salvar e Publicar no Servidor (GitHub)</button>
+      </div>
     </div>
     <table>
       <thead>
@@ -188,6 +215,90 @@
     };
   }
 
+  // Parser de arquivos .M3U / .M3U8
+  function parseM3uText(text) {
+    const lines = text.split(/\r?\n/);
+    const imported = [];
+    let currentName = '';
+    let currentLogo = '';
+    let currentGroup = 'Geral';
+
+    for (let rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+
+      if (line.startsWith('#EXTINF:')) {
+        currentName = line.substring(line.lastIndexOf(',') + 1).trim();
+        const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+        const groupMatch = line.match(/group-title="([^"]*)"/i);
+        currentLogo = logoMatch ? logoMatch[1].trim() : '';
+        currentGroup = (groupMatch && groupMatch[1].trim()) ? groupMatch[1].trim() : 'Geral';
+      } else if (!line.startsWith('#')) {
+        if (currentName) {
+          imported.push({
+            name: currentName,
+            group: currentGroup,
+            url: line,
+            logo: currentLogo
+          });
+          currentName = '';
+          currentLogo = '';
+          currentGroup = 'Geral';
+        }
+      }
+    }
+    return imported;
+  }
+
+  function aplicarImportacao(novosCanais) {
+    if (!novosCanais.length) {
+      return showStatus('Nenhum canal válido encontrado no arquivo .m3u.', true);
+    }
+    const substituir = document.getElementById('substituirLista').checked;
+    if (substituir) {
+      canais = [];
+    }
+    let nextNum = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
+    for (const item of novosCanais) {
+      canais.push({
+        number: nextNum++,
+        name: item.name,
+        group: item.group,
+        url: item.url,
+        logo: item.logo
+      });
+    }
+    renderTabela();
+    showStatus(`${novosCanais.length} canais importados com sucesso! Clique em "Salvar e Publicar no Servidor (GitHub)" para enviar ao app.`);
+  }
+
+  function importarArquivoM3u(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseM3uText(reader.result);
+      aplicarImportacao(parsed);
+      input.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  async function importarUrlM3u() {
+    const url = document.getElementById('m3uUrlInput').value.trim();
+    if (!url) return showStatus('Cole a URL da lista .m3u primeiro.', true);
+    showStatus('Baixando lista .m3u...');
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      const parsed = parseM3uText(text);
+      aplicarImportacao(parsed);
+    } catch (e) {
+      showStatus('Erro ao baixar URL .m3u (bloqueio CORS ou link inválido): ' + e.message, true);
+    }
+  }
+
   async function carregarDoGitHub() {
     const user = document.getElementById('ghUser').value.trim();
     const repo = document.getElementById('ghRepo').value.trim();
@@ -201,7 +312,7 @@
         canais = [];
         fileSha = null;
         renderTabela();
-        return showStatus('Arquivo canais.json ainda não existe. Adicione canais e clique em Publicar.');
+        return showStatus('Arquivo canais.json ainda não existe. Importe sua lista .m3u e clique em Publicar.');
       }
       const data = await res.json();
       fileSha = data.sha;
@@ -230,7 +341,6 @@
       const safeName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '');
       const path = `logos/${safeName}`;
 
-      // Verifica se já existe para pegar SHA
       let sha = null;
       const check = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, { headers: getHeaders() });
       if (check.ok) { const d = await check.json(); sha = d.sha; }
@@ -279,6 +389,13 @@
   function removerCanal(index) {
     canais.splice(index, 1);
     renderTabela();
+  }
+
+  function limparLista() {
+    if (confirm('Deseja remover todos os canais da tabela?')) {
+      canais = [];
+      renderTabela();
+    }
   }
 
   function renderTabela() {
