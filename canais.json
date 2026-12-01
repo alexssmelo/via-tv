@@ -1,14 +1,7 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-01T18:55:32.100Z",
+  "updated_at": "2026-12-01T19:43:58.773Z",
   "channels": [
-    {
-      "number": 1,
-      "name": "YouTube -Rádio Bandeirantes",
-      "group": "Geral",
-      "url": "https://www.youtube.com/watch?v=dcmJN1AYND8",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"
-    },
     {
       "number": 2,
       "name": "Canal Sete (1080p)",
