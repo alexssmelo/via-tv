@@ -87,4 +87,429 @@
   <p>Digite a senha administrativa para gerenciar os canais do Via TV.</p>
   <form onsubmit="verificarSenha(event)">
     <input type="password" id="senhaInput" placeholder="Digite a senha..." required autofocus style="text-align: center; font-size: 1.1rem; letter-spacing: 2px;" />
-    <button type="submit" style="width: 100%; margin-top
+    <button type="submit" style="width: 100%; margin-top: 14px;">Entrar no Painel</button>
+  </form>
+  <div id="loginError">Senha incorreta. Tente novamente.</div>
+</div>
+
+<!-- PAINEL ADMINISTRATIVO (LIBERADO APÓS SENHA) -->
+<div id="painelPrincipal" class="container">
+  <!-- 1. Configuração GitHub -->
+  <div class="card">
+    <h2>1. Configuração do Servidor (GitHub)</h2>
+    <div class="grid-3">
+      <div>
+        <label>Usuário GitHub</label>
+        <input type="text" id="ghUser" placeholder="ex: alexssmelo" />
+      </div>
+      <div>
+        <label>Nome do Repositório</label>
+        <input type="text" id="ghRepo" value="via-tv" />
+      </div>
+      <div>
+        <label>Token de Acesso (PAT)</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+      </div>
+    </div>
+    <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button onclick="salvarConfig()">Salvar Configuração Local</button>
+      <button class="secondary" onclick="carregarDoGitHub()">Carregar Lista Atual do GitHub</button>
+    </div>
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <!-- 2. Importar Lista .M3U Existente -->
+  <div class="card">
+    <h2>2. Importar Lista .M3U Existente (Arquivo do PC ou URL)</h2>
+    <div class="grid-2">
+      <div>
+        <label>Subir arquivo .m3u / .m3u8 do computador</label>
+        <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" onchange="importarArquivoM3u(this)" />
+      </div>
+      <div>
+        <label>Ou importar direto de um link .m3u</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="url" id="m3uUrlInput" placeholder="https://.../brazil.m3u" />
+          <button onclick="importarUrlM3u()">Importar URL</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 10px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
+        <input type="checkbox" id="substituirLista" style="width: auto;" />
+        Substituir lista atual (desmarcado = adiciona aos canais já existentes)
+      </label>
+    </div>
+  </div>
+
+  <!-- 3. Adicionar Canal Manualmente -->
+  <div class="card">
+    <h2>3. Adicionar Canal Individual</h2>
+    <div class="grid-3">
+      <div>
+        <label>Número do Canal</label>
+        <input type="number" id="chNumber" placeholder="1" />
+      </div>
+      <div>
+        <label>Nome do Canal</label>
+        <input type="text" id="chName" placeholder="Ex: Globo HD" />
+      </div>
+      <div>
+        <label>Categoria</label>
+        <input type="text" id="chGroup" list="gruposSugeridos" placeholder="Abertos" />
+        <datalist id="gruposSugeridos">
+          <option value="Abertos">
+          <option value="Esportes">
+          <option value="Filmes e Séries">
+          <option value="Notícias">
+          <option value="Infantil">
+          <option value="Variedades">
+        </datalist>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top: 12px;">
+      <div>
+        <label>URL do Stream (.m3u8 / .ts / mp4)</label>
+        <input type="url" id="chUrl" placeholder="http://servidor.com/live/canal.m3u8" />
+      </div>
+      <div>
+        <label>Logo do Canal (Subir imagem PNG/JPG ou colar URL)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="chLogo" placeholder="URL da logo ou selecione arquivo ->" />
+          <input type="file" id="logoFile" accept="image/*" style="width: 140px;" onchange="uploadLogo(this)" />
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 14px;">
+      <button onclick="adicionarCanal()">+ Adicionar Canal à Lista</button>
+    </div>
+  </div>
+
+  <!-- 4. Lista de Canais -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <h2 style="border:none; margin:0;">4. Canais Cadastrados (<span id="totalCanais">0</span>)</h2>
+      <div style="display: flex; gap: 10px;">
+        <button class="danger" style="padding: 10px 14px; font-size: 0.9rem;" onclick="limparLista()">Limpar Lista</button>
+        <button onclick="publicarNoGitHub()">Salvar e Publicar no Servidor (GitHub)</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nº</th>
+          <th>Logo</th>
+          <th>Canal</th>
+          <th>Categoria</th>
+          <th>Stream</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaCanais"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // SENHA DE ACESSO AO PAINEL WEB (Altere aqui se desejar)
+  const SENHA_PAINEL = "2026";
+
+  let canais = [];
+  let fileSha = null;
+
+  window.onload = () => {
+    if (sessionStorage.getItem('viatv_auth') === 'ok') {
+      liberarPainel();
+    }
+  };
+
+  function verificarSenha(event) {
+    event.preventDefault();
+    const digitada = document.getElementById('senhaInput').value;
+    if (digitada === SENHA_PAINEL) {
+      sessionStorage.setItem('viatv_auth', 'ok');
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('senhaInput').value = '';
+      liberarPainel();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function liberarPainel() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('painelPrincipal').style.display = 'grid';
+    document.getElementById('btnBloquear').style.display = 'inline-block';
+
+    document.getElementById('ghUser').value = localStorage.getItem('viatv_user') || '';
+    document.getElementById('ghRepo').value = localStorage.getItem('viatv_repo') || 'via-tv';
+    document.getElementById('ghToken').value = localStorage.getItem('viatv_token') || '';
+    if (document.getElementById('ghUser').value && document.getElementById('ghToken').value) {
+      carregarDoGitHub();
+    }
+  }
+
+  function bloquearPainel() {
+    sessionStorage.removeItem('viatv_auth');
+    document.getElementById('painelPrincipal').style.display = 'none';
+    document.getElementById('btnBloquear').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'block';
+  }
+
+  function showStatus(msg, isError = false) {
+    const box = document.getElementById('statusBox');
+    box.textContent = msg;
+    box.className = 'status ' + (isError ? 'err' : 'ok');
+  }
+
+  function salvarConfig() {
+    localStorage.setItem('viatv_user', document.getElementById('ghUser').value.trim());
+    localStorage.setItem('viatv_repo', document.getElementById('ghRepo').value.trim());
+    localStorage.setItem('viatv_token', document.getElementById('ghToken').value.trim());
+    showStatus('Configurações salvas no navegador!');
+  }
+
+  function getHeaders() {
+    const token = document.getElementById('ghToken').value.trim();
+    return {
+      'Authorization': `token ${token}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  function parseM3uText(text) {
+    const lines = text.split(/\r?\n/);
+    const imported = [];
+    let currentName = '';
+    let currentLogo = '';
+    let currentGroup = 'Geral';
+
+    for (let rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+
+      if (line.startsWith('#EXTINF:')) {
+        currentName = line.substring(line.lastIndexOf(',') + 1).trim();
+        const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+        const groupMatch = line.match(/group-title="([^"]*)"/i);
+        currentLogo = logoMatch ? logoMatch[1].trim() : '';
+        currentGroup = (groupMatch && groupMatch[1].trim()) ? groupMatch[1].trim() : 'Geral';
+      } else if (!line.startsWith('#')) {
+        if (currentName) {
+          imported.push({
+            name: currentName,
+            group: currentGroup,
+            url: line,
+            logo: currentLogo
+          });
+          currentName = '';
+          currentLogo = '';
+          currentGroup = 'Geral';
+        }
+      }
+    }
+    return imported;
+  }
+
+  function aplicarImportacao(novosCanais) {
+    if (!novosCanais.length) {
+      return showStatus('Nenhum canal válido encontrado no arquivo .m3u.', true);
+    }
+    const substituir = document.getElementById('substituirLista').checked;
+    if (substituir) {
+      canais = [];
+    }
+    let nextNum = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
+    for (const item of novosCanais) {
+      canais.push({
+        number: nextNum++,
+        name: item.name,
+        group: item.group,
+        url: item.url,
+        logo: item.logo
+      });
+    }
+    renderTabela();
+    showStatus(`${novosCanais.length} canais importados com sucesso! Clique em "Salvar e Publicar no Servidor (GitHub)" para enviar ao app.`);
+  }
+
+  function importarArquivoM3u(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseM3uText(reader.result);
+      aplicarImportacao(parsed);
+      input.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  async function importarUrlM3u() {
+    const url = document.getElementById('m3uUrlInput').value.trim();
+    if (!url) return showStatus('Cole a URL da lista .m3u primeiro.', true);
+    showStatus('Baixando lista .m3u...');
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      const parsed = parseM3uText(text);
+      aplicarImportacao(parsed);
+    } catch (e) {
+      showStatus('Erro ao baixar URL .m3u (bloqueio CORS ou link inválido): ' + e.message, true);
+    }
+  }
+
+  async function carregarDoGitHub() {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    if (!user || !repo) return showStatus('Preencha usuário e repositório.', true);
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
+        headers: getHeaders()
+      });
+      if (res.status === 404) {
+        canais = [];
+        fileSha = null;
+        renderTabela();
+        return showStatus('Arquivo canais.json ainda não existe. Importe sua lista .m3u e clique em Publicar.');
+      }
+      const data = await res.json();
+      fileSha = data.sha;
+      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      const parsed = JSON.parse(decoded);
+      canais = parsed.channels || [];
+      renderTabela();
+      showStatus(`Lista carregada com sucesso (${canais.length} canais).`);
+    } catch (e) {
+      showStatus('Erro ao carregar do GitHub: ' + e.message, true);
+    }
+  }
+
+  async function uploadLogo(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    if (!user || !repo || !token) return showStatus('Configure Usuário, Repositório e Token antes de subir imagens.', true);
+
+    showStatus('Enviando logo para o GitHub...');
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64Content = reader.result.split(',')[1];
+      const safeName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '');
+      const path = `logos/${safeName}`;
+
+      let sha = null;
+      const check = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, { headers: getHeaders() });
+      if (check.ok) { const d = await check.json(); sha = d.sha; }
+
+      const body = { message: `Upload logo ${safeName}`, content: base64Content };
+      if (sha) body.sha = sha;
+
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        const publicUrl = `https://${user}.github.io/${repo}/${path}`;
+        document.getElementById('chLogo').value = publicUrl;
+        showStatus('Logo enviada com sucesso!');
+      } else {
+        showStatus('Falha ao enviar logo. Verifique as permissões do Token.', true);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function adicionarCanal() {
+    const number = parseInt(document.getElementById('chNumber').value) || (canais.length + 1);
+    const name = document.getElementById('chName').value.trim();
+    const group = document.getElementById('chGroup').value.trim() || 'Geral';
+    const url = document.getElementById('chUrl').value.trim();
+    const logo = document.getElementById('chLogo').value.trim();
+
+    if (!name || !url) return showStatus('Informe ao menos o Nome e a URL do Stream.', true);
+
+    canais.push({ number, name, group, url, logo });
+    canais.sort((a, b) => a.number - b.number);
+    renderTabela();
+
+    document.getElementById('chNumber').value = number + 1;
+    document.getElementById('chName').value = '';
+    document.getElementById('chUrl').value = '';
+    document.getElementById('chLogo').value = '';
+    document.getElementById('logoFile').value = '';
+    showStatus('Canal adicionado na lista! Clique em "Salvar e Publicar no Servidor" para atualizar o app.');
+  }
+
+  function removerCanal(index) {
+    canais.splice(index, 1);
+    renderTabela();
+  }
+
+  function limparLista() {
+    if (confirm('Deseja remover todos os canais da tabela?')) {
+      canais = [];
+      renderTabela();
+    }
+  }
+
+  function renderTabela() {
+    const tbody = document.getElementById('tabelaCanais');
+    document.getElementById('totalCanais').textContent = canais.length;
+    tbody.innerHTML = canais.map((c, i) => `
+      <tr>
+        <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
+        <td><img src="${c.logo || 'https://via.placeholder.com/42?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/42?text=TV'"/></td>
+        <td>${c.name}</td>
+        <td>${c.group}</td>
+        <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#aaa;">${c.url}</td>
+        <td><button class="danger" onclick="removerCanal(${i})">Excluir</button></td>
+      </tr>
+    `).join('');
+  }
+
+  async function publicarNoGitHub() {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    if (!user || !repo || !token) return showStatus('Preencha as configurações do GitHub primeiro.', true);
+
+    showStatus('Publicando lista no GitHub Pages...');
+    const payload = {
+      app: "Via TV",
+      updated_at: new Date().toISOString(),
+      channels: canais
+    };
+    const jsonString = JSON.stringify(payload, null, 2);
+    const base64Content = btoa(unescape(encodeURIComponent(jsonString)));
+
+    const body = {
+      message: `Atualiza canais.json (${canais.length} canais)`,
+      content: base64Content
+    };
+    if (fileSha) body.sha = fileSha;
+
+    const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(body)
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      fileSha = data.content.sha;
+      showStatus(`Publicado com sucesso! URL para o app: https://${user}.github.io/${repo}/canais.json`);
+    } else {
+      showStatus('Erro ao publicar no GitHub. Verifique seu Token.', true);
+    }
+  }
+</script>
+</body>
+</html>
