@@ -34,11 +34,12 @@
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
     @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-    input, select {
+    input, select, textarea {
       width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
       background: #141414; color: #fff; font-size: 0.95rem;
     }
-    input:focus, select:focus { outline: none; border-color: var(--primary-light); }
+    textarea { resize: vertical; min-height: 92px; font-family: monospace; font-size: 0.85rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); }
     button {
       background: var(--primary); color: #fff; border: none; padding: 10px 18px;
       border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.95rem;
@@ -46,16 +47,20 @@
     }
     button:hover { background: var(--primary-light); }
     button.secondary { background: #333; }
-    button.danger { background: var(--red); padding: 6px 12px; font-size: 0.8rem; }
+    button.edit { background: #1E3A8A; padding: 6px 10px; font-size: 0.8rem; margin-right: 4px; }
+    button.danger { background: var(--red); padding: 6px 10px; font-size: 0.8rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2c2c2c; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2c2c2c; vertical-align: middle; }
     th { color: var(--muted); font-size: 0.85rem; }
     .logo-preview { width: 42px; height: 42px; object-fit: contain; background: #000; border-radius: 6px; padding: 2px; }
+    .badge {
+      display: inline-block; background: rgba(179, 136, 255, 0.18); color: #D1C4E9;
+      border: 1px solid #7B1FA2; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: bold;
+    }
     .status { padding: 10px; border-radius: 6px; margin-top: 10px; display: none; font-size: 0.9rem; }
     .status.ok { display: block; background: rgba(0, 168, 89, 0.2); border: 1px solid var(--green); }
     .status.err { display: block; background: rgba(229, 57, 53, 0.2); border: 1px solid var(--red); }
 
-    /* Tela de Bloqueio (Login) */
     #loginScreen {
       max-width: 400px;
       margin: 80px auto;
@@ -81,7 +86,6 @@
   </div>
 </header>
 
-<!-- TELA DE BLOQUEIO POR SENHA -->
 <div id="loginScreen">
   <h2>Acesso Restrito</h2>
   <p>Digite a senha administrativa para gerenciar os canais do Via TV.</p>
@@ -92,7 +96,6 @@
   <div id="loginError">Senha incorreta. Tente novamente.</div>
 </div>
 
-<!-- PAINEL ADMINISTRATIVO (LIBERADO APÓS SENHA) -->
 <div id="painelPrincipal" class="container">
   <!-- 1. Configuração GitHub -->
   <div class="card">
@@ -134,17 +137,22 @@
         </div>
       </div>
     </div>
-    <div style="margin-top: 10px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+    <div style="margin-top: 10px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
+        <input type="checkbox" id="agruparDuplicados" checked style="width: auto;" />
+        Agrupar canais com mesmo nome como redundância automática
+      </label>
       <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
         <input type="checkbox" id="substituirLista" style="width: auto;" />
-        Substituir lista atual (desmarcado = adiciona aos canais já existentes)
+        Substituir lista atual
       </label>
     </div>
   </div>
 
-  <!-- 3. Adicionar Canal Manualmente -->
+  <!-- 3. Adicionar / Editar Canal com Redundância -->
   <div class="card">
-    <h2>3. Adicionar Canal Individual</h2>
+    <h2 id="formTitle">3. Adicionar Canal (Com Links de Redundância)</h2>
+    <input type="hidden" id="editIndex" value="-1" />
     <div class="grid-3">
       <div>
         <label>Número do Canal</label>
@@ -169,8 +177,8 @@
     </div>
     <div class="grid-2" style="margin-top: 12px;">
       <div>
-        <label>URL do Stream (.m3u8 / .ts / mp4)</label>
-        <input type="url" id="chUrl" placeholder="http://servidor.com/live/canal.m3u8" />
+        <label>URLs do Stream — Cole 1 link por linha (Ordem de Redundância: 1º Principal, 2º Backup, 3º Backup...)</label>
+        <textarea id="chUrls" placeholder="http://servidor1.com/live/canal.m3u8&#10;http://servidor2.com/backup/canal.m3u8&#10;http://servidor3.com/backup2/canal.m3u8"></textarea>
       </div>
       <div>
         <label>Logo do Canal (Subir imagem PNG/JPG ou colar URL)</label>
@@ -178,10 +186,14 @@
           <input type="text" id="chLogo" placeholder="URL da logo ou selecione arquivo ->" />
           <input type="file" id="logoFile" accept="image/*" style="width: 140px;" onchange="uploadLogo(this)" />
         </div>
+        <small style="color: #888; display: block; margin-top: 8px;">
+          Dica: Se o link 1 falhar no app, o Via TV pula automaticamente para o link 2, 3, etc.
+        </small>
       </div>
     </div>
-    <div style="margin-top: 14px;">
-      <button onclick="adicionarCanal()">+ Adicionar Canal à Lista</button>
+    <div style="margin-top: 14px; display: flex; gap: 10px;">
+      <button id="btnSalvarCanal" onclick="salvarCanal()">+ Adicionar Canal à Lista</button>
+      <button id="btnCancelarEdicao" class="secondary" style="display:none;" onclick="cancelarEdicao()">Cancelar Edição</button>
     </div>
   </div>
 
@@ -201,7 +213,7 @@
           <th>Logo</th>
           <th>Canal</th>
           <th>Categoria</th>
-          <th>Stream</th>
+          <th>Redundância</th>
           <th>Ação</th>
         </tr>
       </thead>
@@ -211,9 +223,7 @@
 </div>
 
 <script>
-  // SENHA DE ACESSO AO PAINEL WEB (Altere aqui se desejar)
-  const SENHA_PAINEL = "via2026";
-
+  const SENHA_PAINEL = "2026";
   let canais = [];
   let fileSha = null;
 
@@ -278,6 +288,23 @@
     };
   }
 
+  function normalizeChannel(c, fallbackNum) {
+    let urls = [];
+    if (Array.isArray(c.urls) && c.urls.length > 0) {
+      urls = c.urls.filter(u => u && u.trim());
+    } else if (c.url && c.url.trim()) {
+      urls = [c.url.trim()];
+    }
+    return {
+      number: c.number || fallbackNum,
+      name: c.name || `Canal ${fallbackNum}`,
+      group: c.group || 'Geral',
+      url: urls[0] || '',
+      urls: urls,
+      logo: c.logo || ''
+    };
+  }
+
   function parseM3uText(text) {
     const lines = text.split(/\r?\n/);
     const imported = [];
@@ -317,21 +344,34 @@
       return showStatus('Nenhum canal válido encontrado no arquivo .m3u.', true);
     }
     const substituir = document.getElementById('substituirLista').checked;
+    const agrupar = document.getElementById('agruparDuplicados').checked;
     if (substituir) {
       canais = [];
     }
     let nextNum = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
+
     for (const item of novosCanais) {
+      if (agrupar) {
+        const existente = canais.find(c => c.name.toLowerCase() === item.name.toLowerCase());
+        if (existente) {
+          if (!existente.urls.includes(item.url)) {
+            existente.urls.push(item.url);
+          }
+          if (!existente.logo && item.logo) existente.logo = item.logo;
+          continue;
+        }
+      }
       canais.push({
         number: nextNum++,
         name: item.name,
         group: item.group,
         url: item.url,
+        urls: [item.url],
         logo: item.logo
       });
     }
     renderTabela();
-    showStatus(`${novosCanais.length} canais importados com sucesso! Clique em "Salvar e Publicar no Servidor (GitHub)" para enviar ao app.`);
+    showStatus(`Importação concluída! Total na tabela: ${canais.length} canais. Clique em "Salvar e Publicar".`);
   }
 
   function importarArquivoM3u(input) {
@@ -357,7 +397,7 @@
       const parsed = parseM3uText(text);
       aplicarImportacao(parsed);
     } catch (e) {
-      showStatus('Erro ao baixar URL .m3u (bloqueio CORS ou link inválido): ' + e.message, true);
+      showStatus('Erro ao baixar URL .m3u: ' + e.message, true);
     }
   }
 
@@ -374,13 +414,13 @@
         canais = [];
         fileSha = null;
         renderTabela();
-        return showStatus('Arquivo canais.json ainda não existe. Importe sua lista .m3u e clique em Publicar.');
+        return showStatus('Arquivo canais.json ainda não existe. Cadastre canais e clique em Publicar.');
       }
       const data = await res.json();
       fileSha = data.sha;
       const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
       const parsed = JSON.parse(decoded);
-      canais = parsed.channels || [];
+      canais = (parsed.channels || []).map((c, idx) => normalizeChannel(c, idx + 1));
       renderTabela();
       showStatus(`Lista carregada com sucesso (${canais.length} canais).`);
     } catch (e) {
@@ -427,25 +467,65 @@
     reader.readAsDataURL(file);
   }
 
-  function adicionarCanal() {
+  function salvarCanal() {
+    const editIndex = parseInt(document.getElementById('editIndex').value);
     const number = parseInt(document.getElementById('chNumber').value) || (canais.length + 1);
     const name = document.getElementById('chName').value.trim();
     const group = document.getElementById('chGroup').value.trim() || 'Geral';
-    const url = document.getElementById('chUrl').value.trim();
+    const rawUrls = document.getElementById('chUrls').value;
+    const urls = rawUrls.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
     const logo = document.getElementById('chLogo').value.trim();
 
-    if (!name || !url) return showStatus('Informe ao menos o Nome e a URL do Stream.', true);
+    if (!name || urls.length === 0) {
+      return showStatus('Informe ao menos o Nome e 1 URL de Stream.', true);
+    }
 
-    canais.push({ number, name, group, url, logo });
+    const canalObj = {
+      number,
+      name,
+      group,
+      url: urls[0],
+      urls: urls,
+      logo
+    };
+
+    if (editIndex >= 0) {
+      canais[editIndex] = canalObj;
+      showStatus(`Canal "${name}" atualizado com ${urls.length} link(s)! Clique em Publicar para enviar ao app.`);
+    } else {
+      canais.push(canalObj);
+      showStatus(`Canal "${name}" adicionado com ${urls.length} link(s)!`);
+    }
+
     canais.sort((a, b) => a.number - b.number);
+    cancelarEdicao();
     renderTabela();
+  }
 
-    document.getElementById('chNumber').value = number + 1;
+  function editarCanal(index) {
+    const c = canais[index];
+    document.getElementById('editIndex').value = index;
+    document.getElementById('formTitle').textContent = `3. Editando Canal: ${c.name}`;
+    document.getElementById('chNumber').value = c.number;
+    document.getElementById('chName').value = c.name;
+    document.getElementById('chGroup').value = c.group;
+    document.getElementById('chUrls').value = (c.urls && c.urls.length ? c.urls : [c.url]).join('\n');
+    document.getElementById('chLogo').value = c.logo || '';
+    document.getElementById('btnSalvarCanal').textContent = 'Salvar Alterações no Canal';
+    document.getElementById('btnCancelarEdicao').style.display = 'inline-block';
+    document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function cancelarEdicao() {
+    document.getElementById('editIndex').value = '-1';
+    document.getElementById('formTitle').textContent = '3. Adicionar Canal (Com Links de Redundância)';
+    document.getElementById('chNumber').value = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
     document.getElementById('chName').value = '';
-    document.getElementById('chUrl').value = '';
+    document.getElementById('chUrls').value = '';
     document.getElementById('chLogo').value = '';
     document.getElementById('logoFile').value = '';
-    showStatus('Canal adicionado na lista! Clique em "Salvar e Publicar no Servidor" para atualizar o app.');
+    document.getElementById('btnSalvarCanal').textContent = '+ Adicionar Canal à Lista';
+    document.getElementById('btnCancelarEdicao').style.display = 'none';
   }
 
   function removerCanal(index) {
@@ -463,16 +543,23 @@
   function renderTabela() {
     const tbody = document.getElementById('tabelaCanais');
     document.getElementById('totalCanais').textContent = canais.length;
-    tbody.innerHTML = canais.map((c, i) => `
-      <tr>
-        <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
-        <td><img src="${c.logo || 'https://via.placeholder.com/42?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/42?text=TV'"/></td>
-        <td>${c.name}</td>
-        <td>${c.group}</td>
-        <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#aaa;">${c.url}</td>
-        <td><button class="danger" onclick="removerCanal(${i})">Excluir</button></td>
-      </tr>
-    `).join('');
+    tbody.innerHTML = canais.map((c, i) => {
+      const totalLinks = (c.urls && c.urls.length) ? c.urls.length : 1;
+      const labelLinks = totalLinks > 1 ? `${totalLinks} fontes (Failover)` : '1 fonte';
+      return `
+        <tr>
+          <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
+          <td><img src="${c.logo || 'https://via.placeholder.com/42?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/42?text=TV'"/></td>
+          <td>${c.name}</td>
+          <td>${c.group}</td>
+          <td><span class="badge">${labelLinks}</span></td>
+          <td>
+            <button class="edit" onclick="editarCanal(${i})">Editar / Links</button>
+            <button class="danger" onclick="removerCanal(${i})">Excluir</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
   }
 
   async function publicarNoGitHub() {
