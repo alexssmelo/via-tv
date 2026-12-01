@@ -1,7 +1,14 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-01T19:43:58.773Z",
+  "updated_at": "2026-12-01T22:01:01.180Z",
   "channels": [
+    {
+      "number": 1,
+      "name": "SPORT TV",
+      "group": "Esportes",
+      "url": "https://nx.thesolidentertainment.tech:2336/P99ITaBG5xrtnq0IXqKt/a/playlist.m3u8",
+      "logo": ""
+    },
     {
       "number": 2,
       "name": "Canal Sete (1080p)",
