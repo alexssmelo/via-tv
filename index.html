@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Via TV - Painel Gerenciador de Canais</title>
+  <style>
+    :root {
+      --primary: #5E239D;
+      --primary-light: #7B1FA2;
+      --bg: #121212;
+      --card: #1E1E1E;
+      --text: #FFFFFF;
+      --muted: #AAAAAA;
+      --green: #00A859;
+      --blue: #1E3A8A;
+      --red: #E53935;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--card);
+      padding: 16px 24px;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--green), var(--blue), var(--red), var(--primary)) 1;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; color: #fff; }
+    header span { color: #B388FF; font-weight: bold; }
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .card { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid #2c2c2c; }
+    h2 { margin-top: 0; font-size: 1.1rem; color: #D1C4E9; border-bottom: 1px solid #333; padding-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
+      background: #141414; color: #fff; font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary-light); }
+    button {
+      background: var(--primary); color: #fff; border: none; padding: 10px 18px;
+      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    button:hover { background: var(--primary-light); }
+    button.secondary { background: #333; }
+    button.danger { background: var(--red); padding: 6px 12px; font-size: 0.8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2c2c2c; }
+    th { color: var(--muted); font-size: 0.85rem; }
+    .logo-preview { width: 42px; height: 42px; object-fit: contain; background: #000; border-radius: 6px; padding: 2px; }
+    .status { padding: 10px; border-radius: 6px; margin-top: 10px; display: none; font-size: 0.9rem; }
+    .status.ok { display: block; background: rgba(0, 168, 89, 0.2); border: 1px solid var(--green); }
+    .status.err { display: block; background: rgba(229, 57, 53, 0.2); border: 1px solid var(--red); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>VIA <span>TV</span> — Painel de Canais</h1>
+  <small style="color:#aaa;">Via Telecom</small>
+</header>
+
+<div class="container">
+  <!-- Configuração GitHub -->
+  <div class="card">
+    <h2>1. Configuração do Servidor (GitHub)</h2>
+    <div class="grid-3">
+      <div>
+        <label>Usuário GitHub</label>
+        <input type="text" id="ghUser" placeholder="ex: alexssmelo" />
+      </div>
+      <div>
+        <label>Nome do Repositório</label>
+        <input type="text" id="ghRepo" value="via-tv" />
+      </div>
+      <div>
+        <label>Token de Acesso (PAT)</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+      </div>
+    </div>
+    <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button onclick="salvarConfig()">Salvar Configuração Local</button>
+      <button class="secondary" onclick="carregarDoGitHub()">Carregar Lista Atual do GitHub</button>
+    </div>
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <!-- Adicionar Canal -->
+  <div class="card">
+    <h2>2. Adicionar / Editar Canal</h2>
+    <div class="grid-3">
+      <div>
+        <label>Número do Canal</label>
+        <input type="number" id="chNumber" placeholder="1" />
+      </div>
+      <div>
+        <label>Nome do Canal</label>
+        <input type="text" id="chName" placeholder="Ex: Globo HD" />
+      </div>
+      <div>
+        <label>Categoria</label>
+        <input type="text" id="chGroup" list="gruposSugeridos" placeholder="Abertos" />
+        <datalist id="gruposSugeridos">
+          <option value="Abertos">
+          <option value="Esportes">
+          <option value="Filmes e Séries">
+          <option value="Notícias">
+          <option value="Infantil">
+          <option value="Variedades">
+        </datalist>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top: 12px;">
+      <div>
+        <label>URL do Stream (.m3u8 / .ts / mp4)</label>
+        <input type="url" id="chUrl" placeholder="http://servidor.com/live/canal.m3u8" />
+      </div>
+      <div>
+        <label>Logo do Canal (Subir imagem PNG/JPG ou colar URL)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="chLogo" placeholder="URL da logo ou selecione arquivo ->" />
+          <input type="file" id="logoFile" accept="image/*" style="width: 140px;" onchange="uploadLogo(this)" />
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 14px;">
+      <button onclick="adicionarCanal()">+ Adicionar Canal à Lista</button>
+    </div>
+  </div>
+
+  <!-- Lista de Canais -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="border:none; margin:0;">3. Canais Cadastrados (<span id="totalCanais">0</span>)</h2>
+      <button onclick="publicarNoGitHub()">Salvar e Publicar no Servidor (GitHub)</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nº</th>
+          <th>Logo</th>
+          <th>Canal</th>
+          <th>Categoria</th>
+          <th>Stream</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaCanais"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  let canais = [];
+  let fileSha = null;
+
+  window.onload = () => {
+    document.getElementById('ghUser').value = localStorage.getItem('viatv_user') || '';
+    document.getElementById('ghRepo').value = localStorage.getItem('viatv_repo') || 'via-tv';
+    document.getElementById('ghToken').value = localStorage.getItem('viatv_token') || '';
+    if (document.getElementById('ghUser').value && document.getElementById('ghToken').value) {
+      carregarDoGitHub();
+    }
+  };
+
+  function showStatus(msg, isError = false) {
+    const box = document.getElementById('statusBox');
+    box.textContent = msg;
+    box.className = 'status ' + (isError ? 'err' : 'ok');
+  }
+
+  function salvarConfig() {
+    localStorage.setItem('viatv_user', document.getElementById('ghUser').value.trim());
+    localStorage.setItem('viatv_repo', document.getElementById('ghRepo').value.trim());
+    localStorage.setItem('viatv_token', document.getElementById('ghToken').value.trim());
+    showStatus('Configurações salvas no navegador!');
+  }
+
+  function getHeaders() {
+    const token = document.getElementById('ghToken').value.trim();
+    return {
+      'Authorization': `token ${token}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  async function carregarDoGitHub() {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    if (!user || !repo) return showStatus('Preencha usuário e repositório.', true);
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
+        headers: getHeaders()
+      });
+      if (res.status === 404) {
+        canais = [];
+        fileSha = null;
+        renderTabela();
+        return showStatus('Arquivo canais.json ainda não existe. Adicione canais e clique em Publicar.');
+      }
+      const data = await res.json();
+      fileSha = data.sha;
+      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      const parsed = JSON.parse(decoded);
+      canais = parsed.channels || [];
+      renderTabela();
+      showStatus(`Lista carregada com sucesso (${canais.length} canais).`);
+    } catch (e) {
+      showStatus('Erro ao carregar do GitHub: ' + e.message, true);
+    }
+  }
+
+  async function uploadLogo(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    if (!user || !repo || !token) return showStatus('Configure Usuário, Repositório e Token antes de subir imagens.', true);
+
+    showStatus('Enviando logo para o GitHub...');
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64Content = reader.result.split(',')[1];
+      const safeName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '');
+      const path = `logos/${safeName}`;
+
+      // Verifica se já existe para pegar SHA
+      let sha = null;
+      const check = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, { headers: getHeaders() });
+      if (check.ok) { const d = await check.json(); sha = d.sha; }
+
+      const body = { message: `Upload logo ${safeName}`, content: base64Content };
+      if (sha) body.sha = sha;
+
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        const publicUrl = `https://${user}.github.io/${repo}/${path}`;
+        document.getElementById('chLogo').value = publicUrl;
+        showStatus('Logo enviada com sucesso!');
+      } else {
+        showStatus('Falha ao enviar logo. Verifique as permissões do Token.', true);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function adicionarCanal() {
+    const number = parseInt(document.getElementById('chNumber').value) || (canais.length + 1);
+    const name = document.getElementById('chName').value.trim();
+    const group = document.getElementById('chGroup').value.trim() || 'Geral';
+    const url = document.getElementById('chUrl').value.trim();
+    const logo = document.getElementById('chLogo').value.trim();
+
+    if (!name || !url) return showStatus('Informe ao menos o Nome e a URL do Stream.', true);
+
+    canais.push({ number, name, group, url, logo });
+    canais.sort((a, b) => a.number - b.number);
+    renderTabela();
+
+    document.getElementById('chNumber').value = number + 1;
+    document.getElementById('chName').value = '';
+    document.getElementById('chUrl').value = '';
+    document.getElementById('chLogo').value = '';
+    document.getElementById('logoFile').value = '';
+    showStatus('Canal adicionado na lista! Clique em "Salvar e Publicar no Servidor" para atualizar o app.');
+  }
+
+  function removerCanal(index) {
+    canais.splice(index, 1);
+    renderTabela();
+  }
+
+  function renderTabela() {
+    const tbody = document.getElementById('tabelaCanais');
+    document.getElementById('totalCanais').textContent = canais.length;
+    tbody.innerHTML = canais.map((c, i) => `
+      <tr>
+        <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
+        <td><img src="${c.logo || 'https://via.placeholder.com/42?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/42?text=TV'"/></td>
+        <td>${c.name}</td>
+        <td>${c.group}</td>
+        <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#aaa;">${c.url}</td>
+        <td><button class="danger" onclick="removerCanal(${i})">Excluir</button></td>
+      </tr>
+    `).join('');
+  }
+
+  async function publicarNoGitHub() {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    if (!user || !repo || !token) return showStatus('Preencha as configurações do GitHub primeiro.', true);
+
+    showStatus('Publicando lista no GitHub Pages...');
+    const payload = {
+      app: "Via TV",
+      updated_at: new Date().toISOString(),
+      channels: canais
+    };
+    const jsonString = JSON.stringify(payload, null, 2);
+    const base64Content = btoa(unescape(encodeURIComponent(jsonString)));
+
+    const body = {
+      message: `Atualiza canais.json (${canais.length} canais)`,
+      content: base64Content
+    };
+    if (fileSha) body.sha = fileSha;
+
+    const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(body)
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      fileSha = data.content.sha;
+      showStatus(`Publicado com sucesso! URL para o app: https://${user}.github.io/${repo}/canais.json`);
+    } else {
+      showStatus('Erro ao publicar no GitHub. Verifique seu Token.', true);
+    }
+  }
+</script>
+</body>
+</html>
