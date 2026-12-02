@@ -1,20 +1,20 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-02T15:41:48.495Z",
+  "updated_at": "2026-12-02T19:16:27.313Z",
   "channels": [
     {
       "number": 1,
-      "name": "24H | CHAPOLIN",
+      "name": "GLOBO PA | TV LIBERAL",
       "group": "Geral",
-      "url": "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/438899",
+      "url": "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/432144",
       "urls": [
-        "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/438899"
+        "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/432144"
       ],
       "logo": "",
-      "active": false,
+      "active": true,
       "adult": false,
-      "health": "offline",
-      "okCount": 0
+      "health": "untested",
+      "okCount": 1
     },
     {
       "number": 2,
@@ -1507,20 +1507,6 @@
       "url": "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/54",
       "urls": [
         "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/54"
-      ],
-      "logo": "",
-      "active": true,
-      "adult": false,
-      "health": "offline",
-      "okCount": 0
-    },
-    {
-      "number": 109,
-      "name": "GLOBO PA | TV LIBERAL",
-      "group": "Geral",
-      "url": "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/432144",
-      "urls": [
-        "http://www.thesolidentertainment.tech:80/pr@solid/45.187.140.246/432144"
       ],
       "logo": "",
       "active": true,
