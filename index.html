@@ -29,7 +29,7 @@
     }
     header h1 { margin: 0; font-size: 1.4rem; color: #fff; }
     header span { color: #B388FF; font-weight: bold; }
-    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .container { max-width: 1220px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
     .card { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid #2c2c2c; }
     h2 { margin-top: 0; font-size: 1.1rem; color: #D1C4E9; border-bottom: 1px solid #333; padding-bottom: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -66,6 +66,7 @@
     .badge-ok { background: rgba(0, 168, 89, 0.2); color: #4ADE80; border: 1px solid var(--green); }
     .badge-warn { background: rgba(245, 158, 11, 0.2); color: #FBBF24; border: 1px solid var(--yellow); }
     .badge-err { background: rgba(229, 57, 53, 0.2); color: #F87171; border: 1px solid var(--red); }
+    .badge-adult { background: var(--red); color: #FFFFFF; border: 1px solid #FF8A80; font-size: 0.72rem; margin-left: 6px; padding: 2px 7px; }
     .badge-muted { background: #2a2a2a; color: #aaa; border: 1px solid #444; }
     .row-disabled { opacity: 0.5; background: rgba(229, 57, 53, 0.06); }
     .status { padding: 10px; border-radius: 6px; margin-top: 10px; display: none; font-size: 0.9rem; }
@@ -198,7 +199,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
       <h2 style="border:none; margin:0;">Monitoramento ao Vivo (Canais Assistidos Agora)</h2>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <input type="url" id="telemetryUrl" placeholder="URL API Telemetria (ex: http://seu-servidor:5050/api/viatv ou Firebase)" style="width: 340px; padding: 7px 10px; font-size: 0.85rem;" />
+        <input type="url" id="telemetryUrl" placeholder="URL Proxy / Telemetria (ex: http://seu-servidor:5050)" style="width: 340px; padding: 7px 10px; font-size: 0.85rem;" />
         <button class="secondary" style="padding: 7px 12px;" onclick="atualizarMonitoramento()">Atualizar Agora</button>
       </div>
     </div>
@@ -223,7 +224,7 @@
     </div>
 
     <div id="liveViewersList" style="margin-top: 12px; font-size: 0.9rem; color: #ccc;">
-      Configure uma URL de telemetria (servidor Flask ou Firebase) para visualizar quais canais os clientes estão assistindo em tempo real.
+      Configure uma URL de proxy/telemetria para visualizar streams HTTP no navegador e audiência em tempo real.
     </div>
   </div>
 
@@ -293,7 +294,7 @@
 
   <!-- 3. Adicionar / Editar Canal -->
   <div class="card">
-    <h2 id="formTitle">3. Adicionar / Editar Canal (Com Redundância)</h2>
+    <h2 id="formTitle">3. Adicionar / Editar Canal (Com Redundância e Controle +18)</h2>
     <input type="hidden" id="editIndex" value="-1" />
     <div class="grid-3">
       <div>
@@ -302,11 +303,11 @@
       </div>
       <div>
         <label>Nome do Canal</label>
-        <input type="text" id="chName" placeholder="Ex: Globo HD" />
+        <input type="text" id="chName" placeholder="Ex: Globo HD" oninput="autoDetectarAdultoNoForm()" />
       </div>
       <div>
         <label>Categoria</label>
-        <input type="text" id="chGroup" list="gruposSugeridos" placeholder="Abertos" />
+        <input type="text" id="chGroup" list="gruposSugeridos" placeholder="Abertos" oninput="autoDetectarAdultoNoForm()" />
         <datalist id="gruposSugeridos">
           <option value="Abertos">
           <option value="Esportes">
@@ -314,6 +315,7 @@
           <option value="Notícias">
           <option value="Infantil">
           <option value="Variedades">
+          <option value="Adultos +18">
         </datalist>
       </div>
     </div>
@@ -328,10 +330,16 @@
           <input type="text" id="chLogo" placeholder="URL da logo ou selecione arquivo ->" />
           <input type="file" id="logoFile" accept="image/*" style="width: 140px;" onchange="uploadLogo(this)" />
         </div>
-        <label style="display: flex; align-items: center; gap: 6px; margin-top: 12px; cursor: pointer;">
-          <input type="checkbox" id="chActive" checked style="width: auto;" />
-          Canal Ativo (visível no aplicativo dos clientes)
-        </label>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px;">
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
+            <input type="checkbox" id="chActive" checked style="width: auto;" />
+            Canal Ativo (visível no app)
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; color: #F87171; font-weight: bold;">
+            <input type="checkbox" id="chAdult" style="width: auto;" />
+            🔒 +18 Adulto (Exige PIN no app)
+          </label>
+        </div>
       </div>
     </div>
     <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -371,10 +379,25 @@
 
 <script>
   const SENHA_PAINEL = "2026";
+  const ADULT_KEYWORDS = ["xxx", "18+", "+18", "adult", "adulto", "porn", "sexy", "erotic", "hot"];
   let canais = [];
   let fileSha = null;
   let viewersPorCanal = {};
   let hlsInstance = null;
+
+  function detectarConteudoAdulto(nome, grupo, flagExplicita = false) {
+    if (flagExplicita) return true;
+    const texto = `${(nome || "").toLowerCase()} ${(grupo || "").toLowerCase()}`;
+    return ADULT_KEYWORDS.some(kw => texto.includes(kw));
+  }
+
+  function autoDetectarAdultoNoForm() {
+    const nome = document.getElementById('chName').value;
+    const grupo = document.getElementById('chGroup').value;
+    if (detectarConteudoAdulto(nome, grupo, false)) {
+      document.getElementById('chAdult').checked = true;
+    }
+  }
 
   window.onload = () => {
     if (sessionStorage.getItem('viatv_auth') === 'ok') {
@@ -458,6 +481,13 @@
 
     const video = document.getElementById('previewVideo');
     const log = document.getElementById('playerLog');
+    const proxyBase = document.getElementById('telemetryUrl').value.trim();
+
+    let streamUrl = url;
+    if (proxyBase && proxyBase.startsWith('http') && !proxyBase.includes('firebaseio.com')) {
+      streamUrl = `${proxyBase.replace(/\/$/, '')}/stream?url=${encodeURIComponent(url)}`;
+    }
+
     log.style.color = '#FBBF24';
     log.textContent = `Carregando Fonte ${idx + 1}/${total}: ${url}`;
 
@@ -466,15 +496,15 @@
       hlsInstance = null;
     }
 
-    const isHttpEmHttps = window.location.protocol === 'https:' && url.startsWith('http://');
+    const isHttpEmHttps = window.location.protocol === 'https:' && streamUrl.startsWith('http://');
     if (isHttpEmHttps) {
       log.style.color = '#F87171';
-      log.textContent = `Aviso: Navegadores bloqueiam stream HTTP (${url}) dentro de página HTTPS (Mixed Content). Ele abrirá normalmente no app Android, ou libere "Conteúdo inseguro" nas permissões do site no navegador.`;
+      log.textContent = `Aviso: Navegadores bloqueiam stream HTTP (${url}) dentro de página HTTPS. Use o Proxy Ubuntu ou libere "Conteúdo inseguro" nas configurações do site no navegador.`;
     }
 
     if (Hls.isSupported() && (url.includes('.m3u8') || !url.match(/\.(mp4|webm|ogg)(\?|$)/i))) {
       hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
-      hlsInstance.loadSource(url);
+      hlsInstance.loadSource(streamUrl);
       hlsInstance.attachMedia(video);
       hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
         log.style.color = '#4ADE80';
@@ -488,7 +518,7 @@
         }
       });
     } else {
-      video.src = url;
+      video.src = streamUrl;
       video.onloadeddata = () => {
         log.style.color = '#4ADE80';
         log.textContent = `✓ Vídeo direto lido com sucesso (Fonte ${idx + 1}): ${url}`;
@@ -543,14 +573,17 @@
     } else if (c.url && c.url.trim()) {
       urls = [c.url.trim()];
     }
+    const name = c.name || `Canal ${fallbackNum}`;
+    const group = c.group || 'Geral';
     return {
       number: c.number || fallbackNum,
-      name: c.name || `Canal ${fallbackNum}`,
-      group: c.group || 'Geral',
+      name,
+      group,
       url: urls[0] || '',
       urls: urls,
       logo: c.logo || '',
       active: c.active !== false,
+      adult: detectarConteudoAdulto(name, group, Boolean(c.adult)),
       health: c.health || 'untested',
       okCount: c.okCount ?? urls.length
     };
@@ -646,7 +679,13 @@
         currentGroup = (groupMatch && groupMatch[1].trim()) ? groupMatch[1].trim() : 'Geral';
       } else if (!line.startsWith('#')) {
         if (currentName) {
-          imported.push({ name: currentName, group: currentGroup, url: line, logo: currentLogo });
+          imported.push({
+            name: currentName,
+            group: currentGroup,
+            url: line,
+            logo: currentLogo,
+            adult: detectarConteudoAdulto(currentName, currentGroup, false)
+          });
           currentName = ''; currentLogo = ''; currentGroup = 'Geral';
         }
       }
@@ -670,6 +709,7 @@
         if (existente) {
           if (!existente.urls.includes(item.url)) existente.urls.push(item.url);
           if (!existente.logo && item.logo) existente.logo = item.logo;
+          if (item.adult) existente.adult = true;
           existente.health = 'untested';
           continue;
         }
@@ -682,6 +722,7 @@
         urls: [item.url],
         logo: item.logo,
         active: true,
+        adult: Boolean(item.adult),
         health: 'untested',
         okCount: 1
       });
@@ -782,11 +823,12 @@
     const urls = document.getElementById('chUrls').value.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
     const logo = document.getElementById('chLogo').value.trim();
     const active = document.getElementById('chActive').checked;
+    const adult = document.getElementById('chAdult').checked;
 
     if (!name || urls.length === 0) return showStatus('Informe ao menos o Nome e 1 URL de Stream.', true);
 
     const canalObj = {
-      number, name, group, url: urls[0], urls, logo, active, health: 'untested', okCount: urls.length
+      number, name, group, url: urls[0], urls, logo, active, adult, health: 'untested', okCount: urls.length
     };
 
     if (editIndex >= 0) {
@@ -809,6 +851,7 @@
     document.getElementById('chUrls').value = (c.urls && c.urls.length ? c.urls : [c.url]).join('\n');
     document.getElementById('chLogo').value = c.logo || '';
     document.getElementById('chActive').checked = c.active !== false;
+    document.getElementById('chAdult').checked = Boolean(c.adult);
     document.getElementById('btnSalvarCanal').textContent = 'Salvar Alterações no Canal';
     document.getElementById('btnCancelarEdicao').style.display = 'inline-block';
     document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth' });
@@ -816,18 +859,24 @@
 
   function cancelarEdicao() {
     document.getElementById('editIndex').value = '-1';
-    document.getElementById('formTitle').textContent = '3. Adicionar / Editar Canal (Com Redundância)';
+    document.getElementById('formTitle').textContent = '3. Adicionar / Editar Canal (Com Redundância e Controle +18)';
     document.getElementById('chNumber').value = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
     document.getElementById('chName').value = '';
     document.getElementById('chUrls').value = '';
     document.getElementById('chLogo').value = '';
     document.getElementById('chActive').checked = true;
+    document.getElementById('chAdult').checked = false;
     document.getElementById('btnSalvarCanal').textContent = '+ Adicionar Canal à Lista';
     document.getElementById('btnCancelarEdicao').style.display = 'none';
   }
 
   function alternarAtivo(index) {
     canais[index].active = !canais[index].active;
+    renderTabela();
+  }
+
+  function alternarAdulto(index) {
+    canais[index].adult = !canais[index].adult;
     renderTabela();
   }
 
@@ -889,18 +938,20 @@
       if (c.health === 'offline') statusBadge = `<span class="badge badge-err">Sem Resposta</span>`;
 
       const stateBadge = c.active === false ? `<span class="badge badge-err" style="margin-left:4px;">Desativado</span>` : '';
+      const adultBadge = c.adult ? `<span class="badge badge-adult">+18</span>` : '';
       const assistindo = viewersPorCanal[c.name] || 0;
 
       return `
         <tr class="${c.active === false ? 'row-disabled' : ''}">
           <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
           <td><img src="${c.logo || 'https://via.placeholder.com/40?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/40?text=TV'"/></td>
-          <td>${c.name}</td>
+          <td>${c.name}${adultBadge}</td>
           <td>${c.group}</td>
           <td>${statusBadge}${stateBadge}</td>
           <td><strong>${assistindo}</strong></td>
           <td style="white-space:nowrap;">
             <button class="play-btn" onclick="abrirPlayerCanal(${i})" title="Testar fluxo ao vivo">▶ Play</button>
+            <button class="secondary" style="padding:6px 8px; font-size:0.78rem; ${c.adult ? 'background:#991B1B;color:#fff;' : ''}" onclick="alternarAdulto(${i})" title="Alternar trava +18">${c.adult ? '🔒 +18' : 'Livre'}</button>
             <button class="secondary" style="padding:6px 9px; font-size:0.8rem;" onclick="alternarAtivo(${i})">${c.active === false ? 'Ativar' : 'Desativar'}</button>
             <button class="edit" onclick="editarCanal(${i})">Editar</button>
             <button class="danger" onclick="removerCanal(${i})">Excluir</button>
