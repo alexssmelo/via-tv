@@ -1,6 +1,6 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-02T11:29:00.439Z",
+  "updated_at": "2026-12-02T12:12:11.854Z",
   "channels": [
     {
       "number": 1,
@@ -1545,7 +1545,7 @@
         "http://www.thesolidentertainment.tech/solid1/12395110/52"
       ],
       "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
-      "active": false,
+      "active": true,
       "health": "offline",
       "okCount": 0
     },
