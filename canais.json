@@ -1,6 +1,6 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-02T12:12:11.854Z",
+  "updated_at": "2026-12-02T12:18:50.562Z",
   "channels": [
     {
       "number": 1,
@@ -1207,7 +1207,7 @@
         "http://www.thesolidentertainment.tech/solid1/12395110/68"
       ],
       "logo": "https://hplay.com.br/canais/logos/espn.png",
-      "active": false,
+      "active": true,
       "health": "offline",
       "okCount": 0
     },
@@ -1220,7 +1220,7 @@
         "http://www.thesolidentertainment.tech/solid1/12395110/69"
       ],
       "logo": "https://hplay.com.br/canais/logos/espn2.png",
-      "active": false,
+      "active": true,
       "health": "offline",
       "okCount": 0
     },
@@ -2611,7 +2611,7 @@
         "http://www.thesolidentertainment.tech/solid1/12395110/55"
       ],
       "logo": "https://play.hplay.tv/canais/newlogo/pfc2.png",
-      "active": false,
+      "active": true,
       "health": "offline",
       "okCount": 0
     },
@@ -2689,7 +2689,7 @@
         "http://www.thesolidentertainment.tech/solid1/12395110/26"
       ],
       "logo": "https://play.hplay.tv/canais/newlogo/pfc.png",
-      "active": false,
+      "active": true,
       "health": "offline",
       "okCount": 0
     },
