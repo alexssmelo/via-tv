@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel VOD — Via TV (Filmes & Séries)</title>
+  <style>
+    :root {
+      --bg: #0e0e12; --surface: #1a1a22; --surface-2: #242430;
+      --purple: #5e239d; --purple-light: #9c4dcc; --green: #00a859;
+      --red: #e53935; --text: #ffffff; --muted: #9ca3af; --border: #2e2e3d;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--surface); padding: 16px 20px; border-radius: 12px;
+      border-bottom: 3px solid var(--purple); margin-bottom: 16px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    .card { background: var(--surface); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+    .switch-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-2); padding: 14px 16px; border-radius: 10px;
+      border: 1px solid var(--purple); margin-bottom: 16px;
+    }
+    .switch-box input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
+    .btn { padding: 10px 16px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; }
+    .btn-primary { background: var(--purple); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); padding: 6px 10px; font-size: 12px; }
+    .btn-edit { background: #2563eb; padding: 6px 10px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--purple-light); font-size: 12px; }
+    .status { padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 13px; display: none; }
+    .status.ok { display: block; background: rgba(0, 168, 89, 0.2); border: 1px solid var(--green); color: #6ee7b7; }
+    .status.err { display: block; background: rgba(229, 57, 53, 0.2); border: 1px solid var(--red); color: #fca5a5; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>VIA TV — Gerenciador VOD (Filmes & Séries)</h1>
+    <div style="display:flex; gap:8px">
+      <a href="index.html" class="btn btn-primary" style="text-decoration:none">← Voltar aos Canais</a>
+      <button class="btn btn-primary" onclick="carregarVod()">↻ Recarregar</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="grid-3">
+      <div><label>Usuário GitHub</label><input type="text" id="ghOwner" value="alexssmelo" /></div>
+      <div><label>Repositório</label><input type="text" id="ghRepo" value="via-tv" /></div>
+      <div><label>Token GitHub (PAT)</label><input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" /></div>
+    </div>
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <div class="switch-box">
+    <div>
+      <strong style="font-size:15px; display:block">Habilitar aba "Filmes & Séries" no Aplicativo</strong>
+      <span style="font-size:12px; color:var(--muted)">Controla a chave <code>enabled</code> no arquivo <code>vod.json</code>.</span>
+    </div>
+    <input type="checkbox" id="vodEnabled" checked />
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Adicionar / Editar Título</h3>
+    <input type="hidden" id="editIdx" value="-1" />
+    <div class="grid-3">
+      <div><label>Título</label><input type="text" id="vTitle" placeholder="Ex: Tropa de Elite (2007)" /></div>
+      <div><label>Categoria</label><input type="text" id="vCat" placeholder="Ex: Nacionais, Ação, Séries" /></div>
+      <div><label>Ano</label><input type="number" id="vYear" placeholder="2007" /></div>
+    </div>
+    <div class="grid-2" style="margin-top:10px">
+      <div><label>URL do Vídeo (Drive /view, Photos ou .mp4)</label><input type="text" id="vUrl" placeholder="https://..." /></div>
+      <div><label>URL da Capa (Opcional)</label><input type="text" id="vPoster" placeholder="https://..." /></div>
+    </div>
+    <div style="display:flex; gap:16px; align-items:center; margin-top:12px; flex-wrap:wrap">
+      <label style="display:flex; align-items:center; gap:6px; margin:0"><input type="checkbox" id="vAdult" style="width:16px;height:16px" /> +18</label>
+      <label style="display:flex; align-items:center; gap:6px; margin:0"><input type="checkbox" id="vActive" checked style="width:16px;height:16px" /> Ativo</label>
+      <button class="btn btn-primary" onclick="salvarItem()">+ Salvar na Lista</button>
+      <button class="btn btn-green" onclick="publicarVod()">☁ Salvar e Publicar vod.json</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Catálogo VOD (<span id="countVod">0</span>)</h3>
+    <table>
+      <thead><tr><th>Título</th><th>Categoria</th><th>Ano</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="tbodyVod"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  let listaDeFilmes = [];
+  let shaVod = null;
+  const tk = document.getElementById("ghToken");
+  tk.value = localStorage.getItem("viatv_gh_token") || "";
+  tk.addEventListener("change", () => localStorage.setItem("viatv_gh_token", tk.value.trim()));
+
+  function msg(txt, ok = true) {
+    const el = document.getElementById("statusBox");
+    el.textContent = txt;
+    el.className = "status " + (ok ? "ok" : "err");
+  }
+
+  function apiUrl() {
+    return `https://api.github.com/repos/${document.getElementById("ghOwner").value.trim()}/${document.getElementById("ghRepo").value.trim()}/contents/vod.json`;
+  }
+
+  function headers() {
+    const h = { "Accept": "application/vnd.github.v3+json" };
+    if (tk.value.trim()) h["Authorization"] = `Bearer ${tk.value.trim()}`;
+    return h;
+  }
+
+  async function carregarVod() {
+    try {
+      const res = await fetch(`${apiUrl()}?t=${Date.now()}`, { headers: headers() });
+      if (!res.ok) return msg("vod.json ainda não existe. Adicione um filme e clique em Publicar.", true);
+      const data = await res.json();
+      shaVod = data.sha;
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+      document.getElementById("vodEnabled").checked = Array.isArray(parsed) ? true : (parsed.enabled !== false);
+      listaDeFilmes = Array.isArray(parsed) ? parsed : (parsed.items || []);
+      render();
+      msg("vod.json carregado com sucesso!", true);
+    } catch (e) { msg("Erro: " + e.message, false); }
+  }
+
+  function render() {
+    document.getElementById("countVod").textContent = listaDeFilmes.length;
+    const tb = document.getElementById("tbodyVod");
+    tb.innerHTML = "";
+    listaDeFilmes.forEach((v, i) => {
+      tb.innerHTML += `<tr>
+        <td><strong>${v.title}</strong></td><td>${v.category}</td><td>${v.year || "-"}</td>
+        <td>${v.active !== false ? "✅ Ativo" : "⛔ Inativo"}</td>
+        <td>
+          <button class="btn btn-edit" onclick="editar(${i})">Editar</button>
+          <button class="btn btn-red" onclick="excluir(${i})">Excluir</button>
+        </td>
+      </tr>`;
+    });
+  }
+
+  function salvarItem() {
+    const idx = parseInt(document.getElementById("editIdx").value);
+    const obj = {
+      id: idx >= 0 ? listaDeFilmes[idx].id : (listaDeFilmes.length + 1),
+      title: document.getElementById("vTitle").value.trim(),
+      category: document.getElementById("vCat").value.trim() || "Filmes",
+      year: parseInt(document.getElementById("vYear").value) || 0,
+      url: document.getElementById("vUrl").value.trim(),
+      poster: document.getElementById("vPoster").value.trim(),
+      adult: document.getElementById("vAdult").checked,
+      active: document.getElementById("vActive").checked
+    };
+    if (!obj.title || !obj.url) return alert("Informe Título e URL!");
+    if (idx >= 0) listaDeFilmes[idx] = obj; else listaDeFilmes.push(obj);
+    document.getElementById("editIdx").value = "-1";
+    document.getElementById("vTitle").value = "";
+    document.getElementById("vUrl").value = "";
+    render();
+  }
+
+  function editar(i) {
+    const v = listaDeFilmes[i];
+    document.getElementById("editIdx").value = i;
+    document.getElementById("vTitle").value = v.title;
+    document.getElementById("vCat").value = v.category;
+    document.getElementById("vYear").value = v.year || "";
+    document.getElementById("vUrl").value = v.url;
+    document.getElementById("vPoster").value = v.poster || "";
+    document.getElementById("vAdult").checked = !!v.adult;
+    document.getElementById("vActive").checked = v.active !== false;
+  }
+
+  function excluir(i) { if (confirm("Remover?")) { listaDeFilmes.splice(i, 1); render(); } }
+
+  async function publicarVod() {
+    if (!tk.value.trim()) return alert("Informe o Token do GitHub!");
+    try {
+      const payload = {
+        enabled: document.getElementById("vodEnabled").checked,
+        items: listaDeFilmes
+      };
+      const body = {
+        message: "Atualiza vod.json",
+        content: btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))))
+      };
+      if (shaVod) body.sha = shaVod;
+      const res = await fetch(apiUrl(), {
+        method: "PUT",
+        headers: { ...headers(), "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.message);
+      shaVod = d.content.sha;
+      msg("vod.json publicado no GitHub com sucesso!", true);
+    } catch (e) { msg("Erro ao publicar: " + e.message, false); }
+  }
+
+  window.addEventListener("DOMContentLoaded", carregarVod);
+</script>
+</body>
+</html>
