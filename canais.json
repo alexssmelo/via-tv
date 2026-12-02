@@ -1,174 +1,318 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-01T22:01:03.385Z",
+  "updated_at": "2026-12-02T11:24:31.770Z",
   "channels": [
     {
       "number": 1,
       "name": "SPORT TV",
       "group": "Esportes",
       "url": "https://nx.thesolidentertainment.tech:2336/P99ITaBG5xrtnq0IXqKt/a/playlist.m3u8",
-      "logo": ""
+      "urls": [
+        "https://nx.thesolidentertainment.tech:2336/P99ITaBG5xrtnq0IXqKt/a/playlist.m3u8"
+      ],
+      "logo": "",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 2,
       "name": "Canal Sete (1080p)",
       "group": "General",
       "url": "http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8",
-      "logo": "https://i.imgur.com/0cq0BPp.png"
+      "urls": [
+        "http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/0cq0BPp.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     },
     {
       "number": 3,
       "name": "Canal UOL (1080p)",
       "group": "General",
       "url": "https://video24.mais.uol.com.br/live/6146.m3u8",
-      "logo": "https://conteudo.imguol.com.br/c/play/logo_canaluol_2024.svg"
+      "urls": [
+        "https://video24.mais.uol.com.br/live/6146.m3u8"
+      ],
+      "logo": "https://conteudo.imguol.com.br/c/play/logo_canaluol_2024.svg",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 4,
       "name": "Chroma TV (480p)",
       "group": "Entertainment",
       "url": "https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8",
-      "logo": "https://i.imgur.com/SnaIMgj.png"
+      "urls": [
+        "https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/SnaIMgj.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 5,
       "name": "Cinturao Verde",
       "group": "General",
       "url": "https://play.redecinturaoverde.com.br/playlist.m3u8",
-      "logo": "https://eswqkrogupaisirwcsys.supabase.co/storage/v1/object/public/mbc-media/canais/1775688612576-u0628igjimf.png"
+      "urls": [
+        "https://play.redecinturaoverde.com.br/playlist.m3u8"
+      ],
+      "logo": "https://eswqkrogupaisirwcsys.supabase.co/storage/v1/object/public/mbc-media/canais/1775688612576-u0628igjimf.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 6,
       "name": "Conexao TV (720p)",
       "group": "General",
       "url": "https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8",
-      "logo": "https://i.imgur.com/CJ9SPsZ.png"
+      "urls": [
+        "https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/CJ9SPsZ.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 7,
       "name": "ESPN 4 (Brazil) (1080p)",
       "group": "Sports",
       "url": "http://181.78.197.59:8000/play/a07n/index.m3u8",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png"
+      "urls": [
+        "http://181.78.197.59:8000/play/a07n/index.m3u8"
+      ],
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     },
     {
       "number": 8,
       "name": "ESPN (Brazil) (1080p)",
       "group": "Sports",
       "url": "http://181.78.197.59:8000/play/a07z/index.m3u8",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png"
+      "urls": [
+        "http://181.78.197.59:8000/play/a07z/index.m3u8"
+      ],
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     },
     {
       "number": 9,
       "name": "Fala Litoral (480p)",
       "group": "General",
       "url": "https://5c483b9d1019c.streamlock.net/falalitoraltv/falalitoraltv/playlist.m3u8",
-      "logo": "https://i.imgur.com/NF6PL8O.png"
+      "urls": [
+        "https://5c483b9d1019c.streamlock.net/falalitoraltv/falalitoraltv/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/NF6PL8O.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 10,
       "name": "Fonte TV",
       "group": "Religious",
       "url": "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8",
-      "logo": "https://i.imgur.com/7q2BmNc.png"
+      "urls": [
+        "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8"
+      ],
+      "logo": "https://i.imgur.com/7q2BmNc.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 11,
       "name": "MBC Brasil TV",
       "group": "General",
       "url": "https://play.mbcbrasil.tv.br/playlist.m3u8",
-      "logo": "https://eswqkrogupaisirwcsys.supabase.co/storage/v1/object/public/mbc-media/canais/1775702325773-d10vtu076za.png"
+      "urls": [
+        "https://play.mbcbrasil.tv.br/playlist.m3u8"
+      ],
+      "logo": "https://eswqkrogupaisirwcsys.supabase.co/storage/v1/object/public/mbc-media/canais/1775702325773-d10vtu076za.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 12,
       "name": "Nova Era TV (1080p) [Not 24/7]",
       "group": "Undefined",
       "url": "http://wz3.dnip.com.br:1935/novaeratv/novaeratv.sdp/live.m3u8",
-      "logo": "https://i.imgur.com/IK3F9Uq.png"
+      "urls": [
+        "http://wz3.dnip.com.br:1935/novaeratv/novaeratv.sdp/live.m3u8"
+      ],
+      "logo": "https://i.imgur.com/IK3F9Uq.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     },
     {
       "number": 13,
       "name": "TV Clube (720p)",
       "group": "Undefined",
       "url": "https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8",
-      "logo": "https://i.imgur.com/CpXjcyE.png"
+      "urls": [
+        "https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/CpXjcyE.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 14,
       "name": "TV Comunitaria (360p)",
       "group": "General",
       "url": "https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=",
-      "logo": "https://i.imgur.com/uxefHY3.png"
+      "urls": [
+        "https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR="
+      ],
+      "logo": "https://i.imgur.com/uxefHY3.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 15,
       "name": "TV Mais Marica (1080p)",
       "group": "General",
       "url": "https://5cf4a2c2512a2.streamlock.net/tvmaismarica/tvmaismarica/playlist.m3u8",
-      "logo": "https://i.imgur.com/lgCRX7q.png"
+      "urls": [
+        "https://5cf4a2c2512a2.streamlock.net/tvmaismarica/tvmaismarica/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/lgCRX7q.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 16,
       "name": "TV Pantanal MS (360p) [Not 24/7]",
       "group": "Undefined",
       "url": "https://5a2b083e9f360.streamlock.net/tvpantanal/tvpantanal.sdp/playlist.m3u8",
-      "logo": "https://i.imgur.com/0FOmktl.png"
+      "urls": [
+        "https://5a2b083e9f360.streamlock.net/tvpantanal/tvpantanal.sdp/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/0FOmktl.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 17,
       "name": "TV Passo Fundo (720p)",
       "group": "General",
       "url": "https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8",
-      "logo": "https://i.imgur.com/QFE6TiV.png"
+      "urls": [
+        "https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/QFE6TiV.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 18,
       "name": "TV Sim Cachoeiro (720p)",
       "group": "News",
       "url": "https://5cf4a2c2512a2.streamlock.net/8104/8104/playlist.m3u8",
-      "logo": "https://i.imgur.com/t5oUK3C.png"
+      "urls": [
+        "https://5cf4a2c2512a2.streamlock.net/8104/8104/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/t5oUK3C.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 19,
       "name": "TV Sim Sao Mateus (720p)",
       "group": "News",
       "url": "https://5cf4a2c2512a2.streamlock.net/8236/8236/playlist.m3u8",
-      "logo": "https://i.imgur.com/t5oUK3C.png"
+      "urls": [
+        "https://5cf4a2c2512a2.streamlock.net/8236/8236/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/t5oUK3C.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 20,
       "name": "TV Sul de Minas (720p)",
       "group": "General",
       "url": "https://5cf4a2c2512a2.streamlock.net/tvsuldeminas/tvsuldeminas/playlist.m3u8",
-      "logo": "https://i.imgur.com/hPh8cxK.png"
+      "urls": [
+        "https://5cf4a2c2512a2.streamlock.net/tvsuldeminas/tvsuldeminas/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/hPh8cxK.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 21,
       "name": "TV Terceiro Anjo (360p)",
       "group": "Religious",
       "url": "https://streamer1.streamhost.org/salive/GMI3anjoh/playlist.m3u8",
-      "logo": "https://i.imgur.com/PExKWNv.png"
+      "urls": [
+        "https://streamer1.streamhost.org/salive/GMI3anjoh/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/PExKWNv.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     },
     {
       "number": 22,
       "name": "TV UFG (720p) [Not 24/7]",
       "group": "Education",
       "url": "http://flash.softhost.com.br:1935/ufg/tvufgweb/playlist.m3u8",
-      "logo": "https://i.imgur.com/Yp3dbJo.png"
+      "urls": [
+        "http://flash.softhost.com.br:1935/ufg/tvufgweb/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/Yp3dbJo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     },
     {
       "number": 23,
       "name": "TV Vicosa (480p)",
       "group": "Entertainment",
       "url": "http://wz4.dnip.com.br/fratevitv/fratevitv.sdp/playlist.m3u8",
-      "logo": "https://i.imgur.com/TZF55f9.png"
+      "urls": [
+        "http://wz4.dnip.com.br/fratevitv/fratevitv.sdp/playlist.m3u8"
+      ],
+      "logo": "https://i.imgur.com/TZF55f9.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     },
     {
       "number": 24,
       "name": "Unisul TV (720p)",
       "group": "Culture;Education",
       "url": "https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token=",
-      "logo": "https://i.imgur.com/N0TvAFz.png"
+      "urls": [
+        "https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token="
+      ],
+      "logo": "https://i.imgur.com/N0TvAFz.png",
+      "active": true,
+      "health": "online",
+      "okCount": 1
     }
   ]
 }
