@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Via TV - Painel Gerenciador e Monitoramento</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15"></script>
   <style>
     :root {
       --primary: #5E239D;
@@ -51,6 +52,8 @@
     button.secondary { background: #333; }
     button.success { background: var(--green); }
     button.warning { background: #B45309; }
+    button.play-btn { background: #0D9488; padding: 6px 10px; font-size: 0.8rem; }
+    button.play-btn:hover { background: #14B8A6; }
     button.edit { background: #1E3A8A; padding: 6px 10px; font-size: 0.8rem; }
     button.danger { background: var(--red); padding: 6px 10px; font-size: 0.8rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; }
@@ -86,6 +89,68 @@
     #loginScreen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
     #loginError { color: var(--red); font-size: 0.85rem; margin-top: 10px; display: none; }
     #painelPrincipal { display: none; }
+
+    /* Modal Player de Teste */
+    #playerModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .player-box {
+      background: #181818;
+      border: 1px solid #3b2659;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 780px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+    }
+    .player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    #previewVideo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+    }
+    .source-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .source-pill {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      color: #ddd;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .source-pill.active {
+      background: var(--primary);
+      border-color: #B388FF;
+      color: #fff;
+    }
+    #playerLog {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #111;
+      color: #ccc;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
@@ -97,6 +162,24 @@
     <button id="btnBloquear" class="secondary" style="display:none; padding: 6px 12px; font-size: 0.8rem;" onclick="bloquearPainel()">Bloquear Painel</button>
   </div>
 </header>
+
+<!-- MODAL DE TESTE DE FLUXO (PLAYER EMBUTIDO) -->
+<div id="playerModal" onclick="if(event.target === this) fecharPlayer()">
+  <div class="player-box">
+    <div class="player-header">
+      <div>
+        <strong id="playerTitulo" style="font-size: 1.1rem; color: #fff;">Testando Canal</strong>
+        <div id="playerSubtitulo" style="font-size: 0.8rem; color: #B388FF;"></div>
+      </div>
+      <button class="danger" style="padding: 8px 14px; font-size: 0.9rem;" onclick="fecharPlayer()">Fechar ✕</button>
+    </div>
+
+    <video id="previewVideo" controls autoplay playsinline></video>
+
+    <div class="source-pills" id="playerFontes"></div>
+    <div id="playerLog">Aguardando carregamento do fluxo...</div>
+  </div>
+</div>
 
 <div id="loginScreen">
   <h2>Acesso Restrito</h2>
@@ -251,8 +334,9 @@
         </label>
       </div>
     </div>
-    <div style="margin-top: 14px; display: flex; gap: 10px;">
+    <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
       <button id="btnSalvarCanal" onclick="salvarCanal()">+ Adicionar Canal à Lista</button>
+      <button type="button" class="play-btn" style="padding: 10px 16px; font-size: 0.9rem;" onclick="testarUrlDigitada()">▶ Testar Stream Digitado</button>
       <button id="btnCancelarEdicao" class="secondary" style="display:none;" onclick="cancelarEdicao()">Cancelar Edição</button>
     </div>
   </div>
@@ -290,6 +374,7 @@
   let canais = [];
   let fileSha = null;
   let viewersPorCanal = {};
+  let hlsInstance = null;
 
   window.onload = () => {
     if (sessionStorage.getItem('viatv_auth') === 'ok') {
@@ -332,6 +417,103 @@
     document.getElementById('loginScreen').style.display = 'block';
   }
 
+  /* ================= PLAYER DE TESTE EMBUTIDO ================= */
+  function abrirPlayerCanal(index) {
+    const c = canais[index];
+    if (!c) return;
+    const urls = (c.urls && c.urls.length) ? c.urls : [c.url];
+    abrirPlayerComFontes(`${String(c.number).padStart(2, '0')} • ${c.name}`, c.group, urls);
+  }
+
+  function testarUrlDigitada() {
+    const rawUrls = document.getElementById('chUrls').value;
+    const urls = rawUrls.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
+    const nome = document.getElementById('chName').value.trim() || 'Teste Manual';
+    if (!urls.length) {
+      return showStatus('Cole pelo menos 1 URL no campo de stream antes de clicar em Play.', true);
+    }
+    abrirPlayerComFontes(nome, 'Pré-visualização do Formulário', urls);
+  }
+
+  function abrirPlayerComFontes(titulo, subtitulo, urls) {
+    document.getElementById('playerTitulo').textContent = titulo;
+    document.getElementById('playerSubtitulo').textContent = subtitulo;
+    document.getElementById('playerModal').style.display = 'flex';
+
+    const pillsDiv = document.getElementById('playerFontes');
+    pillsDiv.innerHTML = urls.map((u, idx) => `
+      <button type="button" class="source-pill ${idx === 0 ? 'active' : ''}" id="pill_${idx}" onclick="tocarFonte(${idx}, '${u.replace(/'/g, "\\'")}', ${urls.length})">
+        ▶ Fonte ${idx + 1}
+      </button>
+    `).join('');
+
+    tocarFonte(0, urls[0], urls.length);
+  }
+
+  function tocarFonte(idx, url, total) {
+    for (let i = 0; i < total; i++) {
+      const btn = document.getElementById(`pill_${i}`);
+      if (btn) btn.classList.toggle('active', i === idx);
+    }
+
+    const video = document.getElementById('previewVideo');
+    const log = document.getElementById('playerLog');
+    log.style.color = '#FBBF24';
+    log.textContent = `Carregando Fonte ${idx + 1}/${total}: ${url}`;
+
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+
+    const isHttpEmHttps = window.location.protocol === 'https:' && url.startsWith('http://');
+    if (isHttpEmHttps) {
+      log.style.color = '#F87171';
+      log.textContent = `Aviso: Navegadores bloqueiam stream HTTP (${url}) dentro de página HTTPS (Mixed Content). Ele abrirá normalmente no app Android, ou libere "Conteúdo inseguro" nas permissões do site no navegador.`;
+    }
+
+    if (Hls.isSupported() && (url.includes('.m3u8') || !url.match(/\.(mp4|webm|ogg)(\?|$)/i))) {
+      hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+      hlsInstance.loadSource(url);
+      hlsInstance.attachMedia(video);
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        log.style.color = '#4ADE80';
+        log.textContent = `✓ Fluxo lido com sucesso (Fonte ${idx + 1}): ${url}`;
+        video.play().catch(() => {});
+      });
+      hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+        if (data.fatal) {
+          log.style.color = '#F87171';
+          log.textContent = `✕ Falha ao ler Fonte ${idx + 1} (${data.details}). Teste a próxima fonte ou verifique CORS/HTTP.`;
+        }
+      });
+    } else {
+      video.src = url;
+      video.onloadeddata = () => {
+        log.style.color = '#4ADE80';
+        log.textContent = `✓ Vídeo direto lido com sucesso (Fonte ${idx + 1}): ${url}`;
+      };
+      video.onerror = () => {
+        log.style.color = '#F87171';
+        log.textContent = `✕ Erro ao abrir vídeo direto na Fonte ${idx + 1}: ${url}`;
+      };
+      video.play().catch(() => {});
+    }
+  }
+
+  function fecharPlayer() {
+    const video = document.getElementById('previewVideo');
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+    document.getElementById('playerModal').style.display = 'none';
+  }
+  /* ============================================================ */
+
   function showStatus(msg, isError = false, boxId = 'statusBox') {
     const box = document.getElementById(boxId);
     box.textContent = msg;
@@ -369,17 +551,15 @@
       urls: urls,
       logo: c.logo || '',
       active: c.active !== false,
-      health: c.health || 'untested', // 'online' | 'partial' | 'offline' | 'untested'
+      health: c.health || 'untested',
       okCount: c.okCount ?? urls.length
     };
   }
 
-  // Testa se uma URL de stream responde dentro de 5 segundos
   async function testarStreamUrl(url) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     try {
-      // Se houver backend/proxy configurado na telemetria, tenta usar rota /check-stream
       const telBase = document.getElementById('telemetryUrl').value.trim();
       if (telBase && telBase.startsWith('http') && !telBase.includes('firebaseio.com')) {
         const res = await fetch(`${telBase.replace(/\/$/, '')}/check?url=${encodeURIComponent(url)}`, {
@@ -391,8 +571,6 @@
           return Boolean(data.online);
         }
       }
-
-      // Fallback direto pelo navegador
       await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
       clearTimeout(timer);
       return true;
@@ -722,6 +900,7 @@
           <td>${statusBadge}${stateBadge}</td>
           <td><strong>${assistindo}</strong></td>
           <td style="white-space:nowrap;">
+            <button class="play-btn" onclick="abrirPlayerCanal(${i})" title="Testar fluxo ao vivo">▶ Play</button>
             <button class="secondary" style="padding:6px 9px; font-size:0.8rem;" onclick="alternarAtivo(${i})">${c.active === false ? 'Ativar' : 'Desativar'}</button>
             <button class="edit" onclick="editarCanal(${i})">Editar</button>
             <button class="danger" onclick="removerCanal(${i})">Excluir</button>
@@ -738,7 +917,6 @@
     if (!user || !repo || !token) return showStatus('Preencha as configurações do GitHub primeiro.', true);
 
     showStatus('Publicando lista no GitHub Pages...');
-    // Publica apenas os canais ativos para o aplicativo do cliente, mantendo todos salvos no JSON
     const payload = {
       app: "Via TV",
       updated_at: new Date().toISOString(),
