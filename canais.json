@@ -1,6 +1,6 @@
 {
   "app": "Via TV",
-  "updated_at": "2026-12-02T11:27:26.001Z",
+  "updated_at": "2026-12-02T11:28:56.211Z",
   "channels": [
     {
       "number": 1,
@@ -235,6 +235,4504 @@
       "active": true,
       "health": "online",
       "okCount": 1
+    },
+    {
+      "number": 25,
+      "name": "24H | CHAPOLIN",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438899",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438899"
+      ],
+      "logo": "https://f.i.uol.com.br/fotografia/2014/05/02/389026-400x600-1.jpeg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 26,
+      "name": "24H | CHAVES",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438897",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438897"
+      ],
+      "logo": "https://www.imagenspng.com.br/wp-content/uploads/2015/02/chaves-20-300x300.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 27,
+      "name": "O CAO COVARDE",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438900",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438900"
+      ],
+      "logo": "https://i.pinimg.com/236x/73/c4/47/73c4476295394778fcd6174b08e0ae37.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 28,
+      "name": "24H | DOIS HOMENS E MEIO",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438905",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438905"
+      ],
+      "logo": "https://br.web.img2.acsta.net/pictures/19/08/22/20/00/3316585.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 29,
+      "name": "24H | ESCOLINHA PROF. RAIMUNDO",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438912",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438912"
+      ],
+      "logo": "https://m.media-amazon.com/images/M/MV5BY2QyNDlhYjMtNDQ1OS00ZmU3LWE0OGUtYzQ4YjM2OTIxOTdkXkEyXkFqcGc@._V1_.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 30,
+      "name": "24H | OS FLINSTONES",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438903",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438903"
+      ],
+      "logo": "https://i.pinimg.com/474x/02/6e/64/026e6440e4d0eef03243b61c57e445a2.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 31,
+      "name": "24H | OS JETSONS",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438902",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438902"
+      ],
+      "logo": "https://e7.pngegg.com/pngimages/394/377/png-clipart-judy-jetson-george-jetson-wilma-flintstone-jane-jetson-elroy-jetson-others-miscellaneous-child-thumbnail.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 32,
+      "name": "24H | OS SIMPSONS",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438901",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438901"
+      ],
+      "logo": "https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/79/96/51/19694367.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 33,
+      "name": "24H | TODO MUNDO ODEIA O CHRIS",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438731",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438731"
+      ],
+      "logo": "https://media.themoviedb.org/t/p/w500/4DIOtxZvWVvqxHf6BXFxrDud5gO.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 34,
+      "name": "24H | UM MALUCO NO PEDACO",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/438738",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/438738"
+      ],
+      "logo": "https://m.media-amazon.com/images/M/MV5BYzhlMDVmNTgtZjkwOS00NGYwLTllMWEtYjY2OWNkMDliMTAyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 35,
+      "name": "A&E",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/82",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/82"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/aie.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 36,
+      "name": "ADESSO TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6545",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6545"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/adessotv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 37,
+      "name": "ADULT SWIM",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6777",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6777"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/adultoswim.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 38,
+      "name": "AGRO É NOSSO",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6316",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6316"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/agroenosso.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 39,
+      "name": "AGRO+",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6563",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6563"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/agroplus.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 40,
+      "name": "AGROBRASIL",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/151",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/151"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/agrobrasiltv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 41,
+      "name": "AGROCANAL",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/225",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/225"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/agrocanal.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 42,
+      "name": "AGROPLUS",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6298",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6298"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/agroplusplus.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 43,
+      "name": "AMC",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/83",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/83"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/amc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 44,
+      "name": "ANIMAL PLANET",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6583",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6583"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/animalplanettt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 45,
+      "name": "ARTE 1",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6724",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6724"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/arte1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 46,
+      "name": "ATITUDE NEW",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/204",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/204"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/atitutenew.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 47,
+      "name": "AUGE TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6313",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6313"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/augetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 48,
+      "name": "AXN",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/84",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/84"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/axn.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 49,
+      "name": "BAND BAHIA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/175",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/175"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/band.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 50,
+      "name": "BAND NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1300",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1300"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/bandnews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 51,
+      "name": "BAND PE | TV TRIBUNA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/226",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/226"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/band.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 52,
+      "name": "BAND PR",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/230",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/230"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/band.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 53,
+      "name": "BAND RS",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/229",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/229"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/band.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 54,
+      "name": "BAND SC",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/228",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/228"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/band.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 55,
+      "name": "BAND SP",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/131",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/131"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/band.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 56,
+      "name": "BAND SPORTS",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6733",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6733"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/bandsports.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 57,
+      "name": "BIS",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7425",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7425"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 58,
+      "name": "BLITS TV",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/blitstv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 59,
+      "name": "BR SUPER",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6721",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6721"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/brsuper.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 60,
+      "name": "CANAL DO BOI",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/115",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/115"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/canaldoboi.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 61,
+      "name": "CANAL GOV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/188",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/188"
+      ],
+      "logo": "http://arquivos.hplay.tv/canais/logo/canalgov.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 62,
+      "name": "CANAL RURAL",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/150",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/150"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/canalrural.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 63,
+      "name": "CANAL SUMMIT TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6541",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6541"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/summittv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 64,
+      "name": "CANÇAO NOVA",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/43",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/43"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cancaonova.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 65,
+      "name": "CARAVANA PLAY",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6309",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6309"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/caravanaplay.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 66,
+      "name": "CARTOON NETWORK",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6711",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6711"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cartoonnetwork.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 67,
+      "name": "CARTOONITO",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/86",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/86"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cartoonito.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 68,
+      "name": "CazéTV 1",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1048147",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1048147"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cazetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 69,
+      "name": "CazéTV 2",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1048148",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1048148"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cazetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 70,
+      "name": "CazéTV 3",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1048149",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1048149"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cazetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 71,
+      "name": "CHEF TV",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6739",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6739"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/cheftv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 72,
+      "name": "CINE BRASIL TV",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6745",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6745"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cinebrasiltv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 73,
+      "name": "CINEMAX",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/90",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/90"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cinemax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 74,
+      "name": "CLOUDING TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/155",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/155"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cloudingtv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 75,
+      "name": "CNN BRASIL",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/902",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/902"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cnnbrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 76,
+      "name": "CNN INTERNACIONAL",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6715",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6715"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/cnninternacional.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 77,
+      "name": "COMBATE",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/91",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/91"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/combate.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 78,
+      "name": "COMEDY CENTRAL",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7406",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7406"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/comedycentral.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 79,
+      "name": "CURTA",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7421",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7421"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/curta.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 80,
+      "name": "DEMAIS TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/160",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/160"
+      ],
+      "logo": "http://arquivos.hplay.tv/canais/logo/dmaistv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 81,
+      "name": "DISCOVERY CHANNEL",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6618",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6618"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoverychannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 82,
+      "name": "DISCOVERY H&H",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6779",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6779"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoveryhh.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 83,
+      "name": "DISCOVERY HGTV",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/118",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/118"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoveryhgtv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 84,
+      "name": "DISCOVERY ID",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6778",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6778"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoveryid.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 85,
+      "name": "DISCOVERY KIDS",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/99",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/99"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoverykids.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 86,
+      "name": "DISCOVERY SCIENCE",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/126",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/126"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoveryscience.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 87,
+      "name": "DISCOVERY THEATER",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6780",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6780"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoverytheater.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 88,
+      "name": "DISCOVERY TLC",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/124",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/124"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoverytlc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 89,
+      "name": "DISCOVERY TURBO",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6617",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6617"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoveryturbo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 90,
+      "name": "DISCOVERY WORLD",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6781",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6781"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/discoveryworld.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 91,
+      "name": "Disney+ (01)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19776",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19776"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 92,
+      "name": "Disney+ (02)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19777",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19777"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 93,
+      "name": "Disney+ (03)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19778",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19778"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 94,
+      "name": "Disney+ (04)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19779",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19779"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 95,
+      "name": "Disney+ (05)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19780",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19780"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 96,
+      "name": "Disney+ (06)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/19781",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/19781"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 97,
+      "name": "Disney+ (Mosaico)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/248648",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/248648"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 98,
+      "name": "E!",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7419",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7419"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/e.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 99,
+      "name": "ESPN",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/68",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/68"
+      ],
+      "logo": "https://hplay.com.br/canais/logos/espn.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 100,
+      "name": "ESPN 2",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/69",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/69"
+      ],
+      "logo": "https://hplay.com.br/canais/logos/espn2.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 101,
+      "name": "ESPN 3",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/70",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/70"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/espn3.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 102,
+      "name": "ESPN 4",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/71",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/71"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/espn4.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 103,
+      "name": "ESPN 5",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/72",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/72"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/espn5.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 104,
+      "name": "ESPN 6",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/73",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/73"
+      ],
+      "logo": "https://hplay.com.br/canais/logos/espn6.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 105,
+      "name": "EURONEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6581",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6581"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/euronews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 106,
+      "name": "FILM & ARTS",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/102",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/102"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/filmeearts.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 107,
+      "name": "FILM+ FAMILY",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6767",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6767"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/filmplusfamily.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 108,
+      "name": "FISH TV",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1320",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1320"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/fishtv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 109,
+      "name": "FOLHA DO CAMPO",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/195",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/195"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/folhadocampo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 110,
+      "name": "FOOD NETWORK",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/117",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/117"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/foodnetwork.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 111,
+      "name": "FOX NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6638",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6638"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/foxnewschannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 112,
+      "name": "FUEL TV",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6723",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6723"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/fueltv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 113,
+      "name": "GEEKDOT TV",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/135",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/135"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/geekdot.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 114,
+      "name": "GLN TV",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/147",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/147"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/glntv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 115,
+      "name": "GLOBO BA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/172",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/172"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globotvbahia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 116,
+      "name": "GLOBO BA | JUAZEIRO",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7299",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7299"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globotvbahia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 117,
+      "name": "GLOBO BA | SUBAÉ",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7298",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7298"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globotvbahia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 118,
+      "name": "GLOBO BA | TV SANTA CRUZ",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7411",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7411"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globotvbahia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 119,
+      "name": "GLOBO BA | TV SUDOESTE",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7426",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7426"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globotvbahia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 120,
+      "name": "GLOBO BA | VITORIA DA CONQUISTA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/136460",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/136460"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globotvbahia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 121,
+      "name": "GLOBO MA | TV MIRANTE SAO LUIS",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1083983",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1083983"
+      ],
+      "logo": "https://arquivos.hplay.tv/canais/logo/sexprivé.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 122,
+      "name": "GLOBO NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/54",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/54"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globonews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 123,
+      "name": "GLOBO PE | CARUARU",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7379",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7379"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 124,
+      "name": "GLOBO PE | RECIFE",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/11",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/11"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 125,
+      "name": "GLOBO PR | RPC CURITIBA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/52",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/52"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 126,
+      "name": "GLOBO RS | RBS POA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/10",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/10"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 127,
+      "name": "GLOBO SC | CHAPECO",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/9",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/9"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/globonsc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 128,
+      "name": "GLOBO SC | JOINVILLE",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1303",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1303"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/globonsc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 129,
+      "name": "GLOBO SERGIPE",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/4902",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/4902"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 130,
+      "name": "GLOBO SP",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7410",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7410"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 131,
+      "name": "GLOOB",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/58",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/58"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/gloob.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 132,
+      "name": "GLOOBINHO",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/59",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/59"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/gloobinho.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 133,
+      "name": "GNT",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7420",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7420"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/gnt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 134,
+      "name": "HALLO ANIME",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6738",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6738"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/halloanime.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 135,
+      "name": "HALLO CLASSIC",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6764",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6764"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/halloclassic.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 136,
+      "name": "HALLO DOC",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6759",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6759"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hallodoc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 137,
+      "name": "HALLO MOVIES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6774",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6774"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hallomovies.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 138,
+      "name": "HALLO MUSIC",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6760",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6760"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hallomusic.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 139,
+      "name": "HALLO SERIES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6765",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6765"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/halloseries.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 140,
+      "name": "HBO",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/108",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/108"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hbo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 141,
+      "name": "HBO 2",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/109",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/109"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hbo2.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 142,
+      "name": "HBO FAMILY",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/110",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/110"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hbofamily.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 143,
+      "name": "HBO MUNDI",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6775",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6775"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hbomundi.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 144,
+      "name": "HBO PLUS",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/176",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/176"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hboplus.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 145,
+      "name": "HBO POP",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6636",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6636"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hbopop.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 146,
+      "name": "HBO SIGNATURE",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/184",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/184"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hbosignature.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 147,
+      "name": "HBO XTREME",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/127",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/127"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/hboxtreme.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 148,
+      "name": "HISTORY CHANNEL",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6712",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6712"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/historychannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 149,
+      "name": "HISTORY CHANNEL 2",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6713",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6713"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/historychannel2.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 150,
+      "name": "ICONIC",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6756",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6756"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/iconic.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 151,
+      "name": "IGREJA UNIVERSAL",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/9134",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/9134"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/igrejauniversal.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 152,
+      "name": "INSPIRE FILMES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6757",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6757"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/inspirefilmes.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 153,
+      "name": "ISTV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6747",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6747"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/istv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 154,
+      "name": "JOVEM PAN NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/42",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/42"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/jpnews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 155,
+      "name": "KIDS MAIS",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/200",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/200"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/kidsmais.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 156,
+      "name": "KIDS TV",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/143",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/143"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/kidstv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 157,
+      "name": "LATINA SAT",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6762",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6762"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/latinasat.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 158,
+      "name": "LEO E LULLY",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6736",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6736"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/leoelullytv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 159,
+      "name": "LIDER TV",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/211",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/211"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/lidertv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 160,
+      "name": "LIFETIME",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6716",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6716"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/lifetime.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 161,
+      "name": "LMC",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6769",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6769"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/lmc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 162,
+      "name": "MAX 1",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18029",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18029"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 163,
+      "name": "MAX 10",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18038",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18038"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 164,
+      "name": "MAX 11",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18039",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18039"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 165,
+      "name": "MAX 12",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18040",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18040"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 166,
+      "name": "MAX 13",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18041",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18041"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 167,
+      "name": "MAX 14",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18042",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18042"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 168,
+      "name": "MAX 15",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18043",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18043"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 169,
+      "name": "MAX 16",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18044",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18044"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 170,
+      "name": "MAX 17",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18045",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18045"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 171,
+      "name": "MAX 18",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18046",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18046"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 172,
+      "name": "MAX 2",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18030",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18030"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 173,
+      "name": "MAX 3",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18031",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18031"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 174,
+      "name": "MAX 4",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18032",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18032"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 175,
+      "name": "MAX 5",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18033",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18033"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 176,
+      "name": "MAX 6",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18034",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18034"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 177,
+      "name": "MAX 7",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18035",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18035"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 178,
+      "name": "MAX 8",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18036",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18036"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 179,
+      "name": "MAX 9",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18037",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18037"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 180,
+      "name": "MAX Multiview (Mosaico)",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18028",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18028"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/canais/hbomax.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 181,
+      "name": "MEGAPIX",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7405",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7405"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/megapix.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 182,
+      "name": "MODO VIAGEM",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/62",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/62"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/modoviagem.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 183,
+      "name": "MTV",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7423",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7423"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 184,
+      "name": "MTV LIVE",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7424",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7424"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 185,
+      "name": "MULTISHOW",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/903",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/903"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/multishow.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 186,
+      "name": "MUSIC BOX BRASIL",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6579",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6579"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/musicboxbrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 187,
+      "name": "NHK WORLD",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6753",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6753"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/nhkworld.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 188,
+      "name": "NICK JR",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7407",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7407"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 189,
+      "name": "NICKELODEON",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7408",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7408"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 190,
+      "name": "SPORTYNET+ 1",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7428",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7428"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/nossofutebol.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 191,
+      "name": "SPORTYNET+ 2",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/136462",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/136462"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/nossofutebol.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 192,
+      "name": "SPORTYNET+ 3",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/136463",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/136463"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/nossofutebol.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 193,
+      "name": "SPORTYNET+ 4",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/136464",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/136464"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/nossofutebol.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 194,
+      "name": "NSPORTS",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/248902",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/248902"
+      ],
+      "logo": "https://vivo.com.br/content/dam/vivo-sites/vivo-com-br/homepage/imagens/logos/logo-nsports-252x252.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 195,
+      "name": "OFF",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7418",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7418"
+      ],
+      "logo": "https://s04.video.glbimg.com/x720/7339140.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 196,
+      "name": "OMEGA CHANNEL",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6631",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6631"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/omegachannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 197,
+      "name": "OMEGA CULT",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6633",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6633"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/omegacult.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 198,
+      "name": "OMEGA MUSIC",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6634",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6634"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/omegamusic.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 199,
+      "name": "OMEGA PLUS",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6632",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6632"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/omegaplus.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 200,
+      "name": "PARAMOUNT NETWORK",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7403",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7403"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/paramountchannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 201,
+      "name": "PARAMOUNT+ 1",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7429",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7429"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2021/03/paramount-plus-logo-0.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 202,
+      "name": "PARAMOUNT+ 2",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18047",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18047"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2021/03/paramount-plus-logo-0.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 203,
+      "name": "PARAMOUNT+ 3",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18048",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18048"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2021/03/paramount-plus-logo-0.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 204,
+      "name": "PARAMOUNT+ 4",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/18049",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/18049"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2021/03/paramount-plus-logo-0.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 205,
+      "name": "PARAMOUNT+ 5",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/248639",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/248639"
+      ],
+      "logo": "https://logodownload.org/wp-content/uploads/2021/03/paramount-plus-logo-0.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 206,
+      "name": "PIX TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6758",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6758"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pixtv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 207,
+      "name": "PREMIERE 2",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/55",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/55"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc2.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 208,
+      "name": "PREMIERE 3",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1301",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1301"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc3.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 209,
+      "name": "PREMIERE 4",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/78",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/78"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc4.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 210,
+      "name": "PREMIERE 5",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/79",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/79"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc5.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 211,
+      "name": "PREMIERE 6",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/80",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/80"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc6.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 212,
+      "name": "PREMIERE 7",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/81",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/81"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc7.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 213,
+      "name": "PREMIERE CLUBES",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/26",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/26"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 214,
+      "name": "PRIME BOX BRAZIL",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6746",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6746"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/primeboxbrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 215,
+      "name": "PRIME VIDEO 1",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/20464",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/20464"
+      ],
+      "logo": "https://img.icons8.com/ios_filled/512/amazon-prime-video.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 216,
+      "name": "PRIME VIDEO 2",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/20465",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/20465"
+      ],
+      "logo": "https://img.icons8.com/ios_filled/512/amazon-prime-video.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 217,
+      "name": "PRIME VIDEO 3",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/20466",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/20466"
+      ],
+      "logo": "https://img.icons8.com/ios_filled/512/amazon-prime-video.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 218,
+      "name": "PRIME VIDEO 4",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1079860",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1079860"
+      ],
+      "logo": "https://img.icons8.com/ios_filled/512/amazon-prime-video.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 219,
+      "name": "PRIMER TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6622",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6622"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/primertv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 220,
+      "name": "QTAL CHANNEL ?",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/199",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/199"
+      ],
+      "logo": "https://play.hplay.tv/canais/qtalchannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 221,
+      "name": "RA TIM BUM",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6737",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6737"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvratimbum.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 222,
+      "name": "RADIO EXITOSA",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6755",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6755"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/radioexitosa.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 223,
+      "name": "RAI ITALIA",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6752",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6752"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/raiitalia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 224,
+      "name": "RECORD BA | SALVADOR",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/174",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/174"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 225,
+      "name": "RECORD BRASILIA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7192",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7192"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 226,
+      "name": "RECORD BA | CABRALIA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7189",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7189"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 227,
+      "name": "RECORD NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/51",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/51"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/recordnews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 228,
+      "name": "RECORD PE | GUARARAPES",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/182",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/182"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 229,
+      "name": "RECORD PR",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6782",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6782"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 230,
+      "name": "RECORD RS",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/50",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/50"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 231,
+      "name": "RECORD SC | CHAPECO",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/437122",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/437122"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 232,
+      "name": "RECORD SC | FLORIPA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/49",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/49"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 233,
+      "name": "RECORD SP",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/227",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/227"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 234,
+      "name": "RED BULL TV",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/171",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/171"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redbulltv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 235,
+      "name": "REDE BRASIL",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/25",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/25"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redebrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 236,
+      "name": "REDE CNT",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6749",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6749"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redecnt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 237,
+      "name": "REDE GENESIS",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6750",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6750"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redegenesis.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 238,
+      "name": "REDE GOSPEL",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/36",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/36"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redegospel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 239,
+      "name": "REDE MAIS FAMILIA",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/901",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/901"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/regemaisfamilia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 240,
+      "name": "REDE QDM",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6621",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6621"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redeqdm.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 241,
+      "name": "REDE RECON",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/210",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/210"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rederecon.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 242,
+      "name": "REDE SPTV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6630",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6630"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redesptv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 243,
+      "name": "REDE SUPER",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/33",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/33"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redesuper.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 244,
+      "name": "REDE TV",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/31",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/31"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 245,
+      "name": "REDE TV MAIS",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/9133",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/9133"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redemaistv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 246,
+      "name": "REDE TV | NORDESTE",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/183",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/183"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 247,
+      "name": "REDE TV | PR",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/133",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/133"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 248,
+      "name": "REDE TV | RS TV PAMPA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/32",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/32"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 249,
+      "name": "REDE UTV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6720",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6720"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redeutv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 250,
+      "name": "REDE VIDA",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/34",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/34"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/redevida.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 251,
+      "name": "RETRO CARTON",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7422",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7422"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 252,
+      "name": "RIT",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/206",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/206"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rittv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 253,
+      "name": "RS NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1279",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1279"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rsnews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 254,
+      "name": "RS SPORTS",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/138",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/138"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rssports.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 255,
+      "name": "RS SPORTS 2",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/167",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/167"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rssports2.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 256,
+      "name": "RS SPORTS 3",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/168",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/168"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rssports3.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 257,
+      "name": "RS SPORTS 4",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/169",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/169"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rssports4.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 258,
+      "name": "RS SPORTS 5",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/170",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/170"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/rssports5.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 259,
+      "name": "RS TV",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1280",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1280"
+      ],
+      "logo": "https://painel.oestelivesc.com/arquivos/logos/hplay/rsnews/0%20-%20RS%20TV.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 260,
+      "name": "RUNTIME",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1317",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1317"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urban.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 261,
+      "name": "RUNTIME | AÇÃO",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1299",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1299"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urban.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 262,
+      "name": "RUNTIME | COMEDIA",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1325",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1325"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urban.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 263,
+      "name": "SABOR E ARTE",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6740",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6740"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/saborearte.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 264,
+      "name": "SBT BAHIA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/173",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/173"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sbt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 265,
+      "name": "SBT PE | TV JORNAL",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/162",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/162"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sbt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 266,
+      "name": "SBT PR",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/231",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/231"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sbt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 267,
+      "name": "SBT RS",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1276",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1276"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sbt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 268,
+      "name": "SBT SC",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/48",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/48"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sbt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 269,
+      "name": "SDP TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/222",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/222"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sdptv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 270,
+      "name": "SERIES CLASSIC",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6748",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6748"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/seriesclassic.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 271,
+      "name": "SESC TV",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/139",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/139"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sesctv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 272,
+      "name": "SOLO FERTIL",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/215",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/215"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/solofertil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 273,
+      "name": "SONY CHANNEL",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1318",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1318"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sonychannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 274,
+      "name": "SONY MOVIES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6714",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6714"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sonymovies.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 275,
+      "name": "SPACE",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/179",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/179"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/space.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 276,
+      "name": "SPORTV",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/30",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/30"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sportv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 277,
+      "name": "SPORTV 2",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/29",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/29"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sportv2.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 278,
+      "name": "SPORTV 3",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/28",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/28"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sportv3.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 279,
+      "name": "SPORTV 4",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/27",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/27"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/sportv4.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 280,
+      "name": "SPOT",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6763",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6763"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/spot.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 281,
+      "name": "STUDIO UNIVERSAL",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7401",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7401"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/studiouniversalnews.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 282,
+      "name": "TCM",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6639",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6639"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tcm.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 283,
+      "name": "TELECINE ACTION",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7268",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7268"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telecineaction.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 284,
+      "name": "TELECINE CULT",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7264",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7264"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telecinecult.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 285,
+      "name": "TELECINE FUN",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7265",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7265"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telecinefun.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 286,
+      "name": "TELECINE PIPOCA",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7269",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7269"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telecinepipoca.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 287,
+      "name": "TELECINE PREMIUM",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7266",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7266"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telecinepremium.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 288,
+      "name": "TELECINE TOUCH",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7267",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7267"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telecinetouch.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 289,
+      "name": "TELESUR",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6754",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6754"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/telesur.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 290,
+      "name": "TENDA TV",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/203",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/203"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tendatv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 291,
+      "name": "TERRA VIVA",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6564",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6564"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/terraviva.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 292,
+      "name": "TNT",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/180",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/180"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tnt.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 293,
+      "name": "TNT NOVELAS",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6637",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6637"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tntnovelas.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 294,
+      "name": "TNT SERIES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1319",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1319"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tntseries.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 295,
+      "name": "TOONCAST",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/145",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/145"
+      ],
+      "logo": "https://piratetv.pro/wp-content/themes/Pirate%20TV%20PRO%20theme/assets/images/canais/Tooncast.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 296,
+      "name": "TOP ACTION",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6771",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6771"
+      ],
+      "logo": "https://play.hplay.tv/canais/topaction.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 297,
+      "name": "TOP EMOTION",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6772",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6772"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/topmottion.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 298,
+      "name": "TOP FILM",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6770",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6770"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/topfilm.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 299,
+      "name": "TRACE BRASIL",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6726",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6726"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tracebrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 300,
+      "name": "TRACE LATINA",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6728",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6728"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tracelatina.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 301,
+      "name": "TRACE SPORTS",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6730",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6730"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tracesports.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 302,
+      "name": "TRACE URBAN",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6729",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6729"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/traceurban.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 303,
+      "name": "TRAVEL BOX BRASIL",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6578",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6578"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/travelboxbrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 304,
+      "name": "TRACE TOCA",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6727",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6727"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tracetoca.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 305,
+      "name": "TV  ASSEMBLEIA",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6718",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6718"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvassembleia.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 306,
+      "name": "TV A FOLHA",
+      "group": "CANAIS | MUSICAL",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6590",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6590"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvafolha.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 307,
+      "name": "TV ALVARENGA",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6591",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6591"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvalvarenga.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 308,
+      "name": "TV APARECIDA",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/47",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/47"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvaparecida.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 309,
+      "name": "TV ARACATI",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6281",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6281"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvaracati.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 310,
+      "name": "TV BRASIL",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/21",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/21"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvbrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 311,
+      "name": "TV CAMARA",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/157",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/157"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvcamara.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 312,
+      "name": "TV CARIOCA INTERNACIONAL",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6592",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6592"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvcariocainternacional.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 313,
+      "name": "TV CHANNEL NETWORK",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6303",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6303"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvchannelnetwork.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 314,
+      "name": "TV CLUBE",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6280",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6280"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/clubtv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 315,
+      "name": "TV CULTURA",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/22",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/22"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvcultura.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 316,
+      "name": "TV ESCOLA",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6717",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6717"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvescola.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 317,
+      "name": "TV EVANGELIZAR",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/193",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/193"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvevangelizar.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 318,
+      "name": "TV GAZETA",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6576",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6576"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvgazeta.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 319,
+      "name": "TV JUSTIÇA",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/24",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/24"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvjustica.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 320,
+      "name": "TV LITORAL LESTE",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6297",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6297"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvlitoralleste.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 321,
+      "name": "TV LITORAL | RN",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6310",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6310"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/tvlitoralrn.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 322,
+      "name": "TV LONDRES",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/218",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/218"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvlondres.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 323,
+      "name": "TV MAIS BRASIL",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6629",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6629"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvmaisbrasil.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 324,
+      "name": "TV MIL AGRO",
+      "group": "CANAIS | AGRONEGOCIOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6751",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6751"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvmilagro.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 325,
+      "name": "TV MON",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/205",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/205"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvmon.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 326,
+      "name": "TV MUNDO MAIOR",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/208",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/208"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvmundomaior.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 327,
+      "name": "TV NOVA | NORDESTE",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/159",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/159"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvnovanordeste.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 328,
+      "name": "TV NOVO TEMPO",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/125",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/125"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/novotempo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 329,
+      "name": "TV PADRE CICERO",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6315",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6315"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvpadrecicero.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 330,
+      "name": "TV PAI ETERNO",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/40",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/40"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvpaieterno.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 331,
+      "name": "TV PARANA",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/158",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/158"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvparana.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 332,
+      "name": "TV SECULO XXI",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/46",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/46"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/seculoxxl.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 333,
+      "name": "TV SENADO",
+      "group": "CANAIS | PUBLICOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6562",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6562"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvsenado.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 334,
+      "name": "TV TERCEIRO ANJO",
+      "group": "CANAIS | RELIGIOSOS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1313",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1313"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/terceiroanjo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 335,
+      "name": "TV+ PET",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/187",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/187"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvmaispet.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 336,
+      "name": "TVBC | BALNEARIO CAMBORIU",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1326",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1326"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/tvbc.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 337,
+      "name": "TVC | POTIRAGUA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7415",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7415"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tvpotiragua.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 338,
+      "name": "TVD NEWS",
+      "group": "CANAIS | NOTICIAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7430",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7430"
+      ],
+      "logo": "https://tvdnews.com.br/wp-content/uploads/2024/08/logo-tvd.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 339,
+      "name": "TVE | BAHIA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/9135",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/9135"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/tve.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 340,
+      "name": "UFC FIGHT PASS 1",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/248644",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/248644"
+      ],
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UFC_Logo.svg/1024px-UFC_Logo.svg.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 341,
+      "name": "UFC FIGHT PASS 2",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/248645",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/248645"
+      ],
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UFC_Logo.svg/1024px-UFC_Logo.svg.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 342,
+      "name": "UFC FIGHT PASS 3",
+      "group": "CANAIS | ESPORTE ONDMAND",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/428995",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/428995"
+      ],
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UFC_Logo.svg/1024px-UFC_Logo.svg.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 343,
+      "name": "UFC FIGHT PASS TV",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7417",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7417"
+      ],
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UFC_Logo.svg/1024px-UFC_Logo.svg.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 344,
+      "name": "ULTRA",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6766",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6766"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/ultratv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 345,
+      "name": "UNIQUE PLANALTO",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6768",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6768"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/uniqueplanalto.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 346,
+      "name": "UNIQUE SPORTS",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6731",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6731"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/uniquesports.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 347,
+      "name": "UNIQUE TV",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6722",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6722"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/uniquetv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 348,
+      "name": "UNIVERSAL TV",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7402",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7402"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/universaltv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 349,
+      "name": "URBAN DOCS",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6561",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6561"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbandocs.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 350,
+      "name": "URBAN KIDS",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6735",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6735"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbankids.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 351,
+      "name": "URBAN MOVIES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6744",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6744"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbanmovies.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 352,
+      "name": "URBAN OTAKU",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6761",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6761"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/otaku.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 353,
+      "name": "URBAN RETRO",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6742",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6742"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbanretro.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 354,
+      "name": "URBAN SERIES",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6743",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6743"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbanseries.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 355,
+      "name": "URBAN TRAVEL",
+      "group": "CANAIS | DOCUMENTARIO",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6719",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6719"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbantravel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 356,
+      "name": "URBAN TURBO",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6734",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6734"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/urbanturbo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 357,
+      "name": "USA",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7404",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7404"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/usanew.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 358,
+      "name": "GLOBO PLAY NOVELAS",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7413",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7413"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/viva.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 359,
+      "name": "VIVAX",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/140",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/140"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/vivaxtv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 360,
+      "name": "VRT CHANNEL",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6306",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6306"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/vrtchannel.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 361,
+      "name": "WARNER CHANNEL",
+      "group": "CANAIS | FILMES/SERIES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/53",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/53"
+      ],
+      "logo": "http://play.hplay.tv/canais/newlogo/warnertv.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 362,
+      "name": "WOOHOO",
+      "group": "CANAIS | CULTURA E VARIEDADES",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6577",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6577"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/woohoo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 363,
+      "name": "YUPI",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/6773",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/6773"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/yupi.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 364,
+      "name": "ZOOMOO KIDS",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/7409",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/7409"
+      ],
+      "logo": "",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 365,
+      "name": "24H | EU A PATROA E AS CRIANÇAS",
+      "group": "CANAIS | 24 HORAS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1094966",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1094966"
+      ],
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQFDXslP83cNJzjQfFQz3gYgqH5zvoQph-4Q&s",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 366,
+      "name": "X SPORTS",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1096829",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1096829"
+      ],
+      "logo": "https://set.org.br/wp-content/uploads/2025/08/Xsports.jpg",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 367,
+      "name": "PREMIERE 8",
+      "group": "CANAIS | ESPORTE",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1097787",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1097787"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/pfc3.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 368,
+      "name": "RECORD BA | ITABUNA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1097796",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1097796"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/record.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 369,
+      "name": "GLOBO BRASILIA",
+      "group": "CANAIS | REGIONAIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1097797",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1097797"
+      ],
+      "logo": "https://play.hplay.tv/canais/newlogo/globo.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
+    },
+    {
+      "number": 370,
+      "name": "TV MAISCHETI",
+      "group": "CANAIS | INFANTIS",
+      "url": "http://www.thesolidentertainment.tech/solid1/12395110/1098646",
+      "urls": [
+        "http://www.thesolidentertainment.tech/solid1/12395110/1098646"
+      ],
+      "logo": "https://i.ibb.co/LdqBc1z5/LOGO512.png",
+      "active": false,
+      "health": "offline",
+      "okCount": 0
     }
   ]
 }
