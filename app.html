@@ -6,257 +6,839 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Via TV" />
-  <meta name="theme-color" content="#0e0e12" />
-  <title>Via TV — TV ao Vivo & Filmes</title>
+  <meta name="theme-color" content="#09090b" />
+  <title>Via TV — Streaming & TV ao Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
   <style>
     :root {
-      --bg: #0e0e12;
-      --surface: #1a1a22;
-      --surface-2: #242430;
-      --purple: #5e239d;
-      --purple-light: #9c4dcc;
-      --green: #00a859;
-      --red: #e53935;
-      --text: #ffffff;
-      --muted: #9ca3af;
-      --border: #2e2e3d;
+      --bg-app: #09090b;
+      --bg-panel: #121216;
+      --bg-card: #18181f;
+      --bg-card-hover: #202029;
+      --bg-input: #14141a;
+      --accent: #7c3aed;
+      --accent-hover: #8b5cf6;
+      --accent-soft: rgba(124, 58, 237, 0.16);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(124, 58, 237, 0.45);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --status-live: #ef4444;
+      --status-ok: #10b981;
+      --status-warn: #f59e0b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
-    body.light {
-      --bg: #f3f4f8;
-      --surface: #ffffff;
-      --surface-2: #e5e7eb;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #d1d5db;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Tela de Login / Assinante */
-    .auth-overlay {
-      position: fixed; inset: 0; background: #0e0e12; z-index: 2000;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+    body.theme-light {
+      --bg-app: #f4f4f6;
+      --bg-panel: #ffffff;
+      --bg-card: #f8f8fa;
+      --bg-card-hover: #efeff4;
+      --bg-input: #f1f1f5;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(124, 58, 237, 0.45);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
     }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================= TELA DE AUTENTICAÇÃO ================= */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1b132b 0%, #09090b 65%);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
     .auth-card {
-      background: #1a1a22; border: 1px solid #5e239d; border-radius: 16px;
-      padding: 26px 22px; width: 100%; max-width: 360px; text-align: center;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      max-width: 380px;
+      background: rgba(24, 24, 31, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-    .auth-card img { height: 48px; margin-bottom: 10px; object-fit: contain; }
-    .auth-card h2 { margin: 0 0 6px; color: #fff; font-size: 22px; }
-    .auth-card p { margin: 0 0 16px; color: #9ca3af; font-size: 13px; }
-    .auth-card input {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2e2e3d;
-      background: #242430; color: #fff; font-size: 16px; text-align: center;
-      margin-bottom: 10px; outline: none;
-    }
-    .auth-card input:focus { border-color: #9c4dcc; }
-    .auth-error { color: #e53935; font-size: 12px; margin-bottom: 10px; min-height: 16px; }
-    .auth-btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
-      background: #5e239d; color: #fff; font-weight: bold; font-size: 15px; cursor: pointer;
-    }
-    .auth-btn:hover { background: #7b32c9; }
 
-    /* Topo */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 14px; background: var(--surface); border-bottom: 2px solid var(--purple);
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
       flex-shrink: 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { height: 32px; object-fit: contain; }
-    .brand-text strong { font-size: 17px; letter-spacing: 0.5px; display: block; }
-    .brand-text span { font-size: 11px; color: var(--purple-light); font-weight: 600; }
-    .top-actions { display: flex; gap: 6px; }
-    .icon-btn {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 15px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .icon-btn.locked { color: var(--green); border-color: var(--green); }
-    .icon-btn.unlocked { color: var(--red); border-color: var(--red); }
 
-    /* Layout Principal (Responsivo Celular / Desktop) */
-    .main-layout { display: flex; flex: 1; overflow: hidden; flex-direction: column; }
-    @media (min-width: 860px) {
-      .main-layout { flex-direction: row-reverse; }
-      .player-pane { width: 58%; border-left: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; }
-      .list-pane { width: 42%; display: flex; flex-direction: column; overflow: hidden; }
-    }
-    @media (max-width: 859px) {
-      .player-pane { width: 100%; flex-shrink: 0; }
-      .list-pane { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .auth-card h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
     }
 
-    /* Player */
-    .video-wrapper {
-      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    .auth-card p {
+      margin: 6px 0 20px;
+      font-size: 13px;
+      color: #a1a1aa;
+      line-height: 1.5;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #101015;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .auth-input:focus {
+      border-color: var(--accent-hover);
+    }
+
+    .auth-error {
+      color: #f87171;
+      font-size: 12px;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* ================= NAVBAR SUPERIOR ================= */
+    .navbar {
+      height: 58px;
+      padding: 0 18px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
+
+    .subscriber-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-center {
+      display: flex;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .nav-center.hidden {
+      display: none;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tool-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .tool-btn.is-locked {
+      color: var(--status-ok);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .tool-btn.is-unlocked {
+      color: var(--status-live);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    /* ================= WORKSPACE PRINCIPAL ================= */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    @media (min-width: 920px) {
+      .workspace {
+        flex-direction: row;
+      }
+      .sidebar-catalog {
+        width: 390px;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-panel);
+        flex-shrink: 0;
+      }
+      .stage-player {
+        flex: 1;
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 919px) {
+      .stage-player {
+        order: 1;
+        flex-shrink: 0;
+        background: var(--bg-panel);
+      }
+      .sidebar-catalog {
+        order: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .navbar {
+        padding: 0 12px;
+      }
+      .nav-tab span {
+        display: none;
+      }
+    }
+
+    /* ================= PLAYER STAGE ================= */
+    .player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
       overflow: hidden;
     }
-    @media (min-width: 860px) {
-      .video-wrapper { border-radius: 12px; border: 2px solid var(--purple); }
-    }
-    video, iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
-    .now-playing-bar {
-      padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    @media (min-width: 860px) {
-      .now-playing-bar { margin-top: 12px; border-radius: 10px; border: 1px solid var(--border); }
-    }
-    .badge-live { background: var(--red); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
-    .badge-vod { background: var(--purple); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
-    .np-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .np-sub { font-size: 12px; color: var(--muted); }
 
-    /* Abas TV / Filmes */
-    .section-tabs { display: flex; gap: 8px; padding: 8px 12px 4px; background: var(--surface); }
-    .section-tabs.hidden { display: none; }
-    .sec-btn {
-      flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    @media (min-width: 920px) {
+      .player-frame {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
     }
-    .sec-btn.active { background: var(--purple); color: #fff; border-color: var(--purple-light); }
 
-    /* Categorias */
-    .cat-bar {
-      display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: var(--surface);
-      border-bottom: 1px solid var(--border); flex-shrink: 0; scrollbar-width: none;
+    video, iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #000;
     }
-    .cat-bar::-webkit-scrollbar { display: none; }
-    .cat-chip {
-      padding: 6px 12px; border-radius: 8px; background: var(--bg); color: var(--text);
-      font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; border: 1px solid var(--border);
-    }
-    .cat-chip.active { background: var(--purple); color: #fff; border-color: var(--purple-light); }
 
-    /* Busca e Lista */
-    .search-box { padding: 8px 12px; flex-shrink: 0; }
-    .search-box input {
-      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 14px; outline: none;
+    .stream-banner {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
     }
-    .search-box input:focus { border-color: var(--purple-light); }
-    .items-list { flex: 1; overflow-y: auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 8px; }
-    .item-card {
-      display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px;
-      background: var(--surface); border: 1px solid var(--border); cursor: pointer; transition: 0.15s;
-    }
-    .item-card.playing { background: rgba(94, 35, 157, 0.25); border: 2px solid var(--purple-light); }
-    .item-num { color: var(--purple-light); font-weight: 800; font-size: 14px; width: 28px; text-align: center; flex-shrink: 0; }
-    .item-logo { width: 38px; height: 38px; border-radius: 6px; background: #000; object-fit: contain; padding: 3px; flex-shrink: 0; }
-    .item-poster { width: 38px; height: 52px; border-radius: 6px; background: #000; object-fit: cover; flex-shrink: 0; }
-    .item-info { flex: 1; min-width: 0; }
-    .item-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .adult-tag { background: var(--red); color: #fff; font-size: 10px; font-weight: bold; padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
 
-    /* Modal PIN */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    .stream-banner.visible {
+      display: flex;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface); border: 1px solid var(--purple); border-radius: 12px;
-      padding: 20px; width: 100%; max-width: 340px;
+
+    .stream-banner strong {
+      font-size: 14px;
+      color: #fff;
     }
-    .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
-    .modal-box p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
-    .modal-box input {
-      width: 100%; padding: 10px; font-size: 18px; text-align: center; letter-spacing: 6px;
-      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+
+    .stream-banner span {
+      font-size: 12px;
+      color: #a1a1aa;
+      max-width: 420px;
+      line-height: 1.45;
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-    .btn { padding: 9px 14px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; }
-    .btn-primary { background: var(--purple); color: #fff; }
-    .btn-ghost { background: transparent; color: var(--muted); }
+
+    .now-playing {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 920px) {
+      .now-playing {
+        margin-top: 14px;
+        padding: 14px 18px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+    }
+
+    .np-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .pill-live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .pill-vod {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid var(--border-strong);
+    }
+
+    .np-group {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .np-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= CATÁLOGO / SIDEBAR ================= */
+    .catalog-controls {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-panel);
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .categories-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-pill:hover {
+      color: var(--text-primary);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .catalog-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .catalog-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .catalog-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 3px;
+    }
+
+    .media-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .media-row:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .media-row.is-active {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+    }
+
+    .ch-index {
+      width: 26px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .media-row.is-active .ch-index {
+      color: var(--accent-hover);
+    }
+
+    .thumb-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      background: #0d0d11;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .thumb-box.is-poster {
+      height: 52px;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .thumb-box.is-poster img {
+      object-fit: cover;
+      padding: 0;
+    }
+
+    .media-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .media-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .media-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .tag-adult {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    /* ================= MODAL PIN ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2500;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-panel h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .modal-panel p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .pin-field {
+      width: 100%;
+      padding: 11px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <!-- TELA DE BLOQUEIO / CÓDIGO DO ASSINANTE -->
-  <div id="authScreen" class="auth-overlay">
+  <!-- TELA DE ACESSO DO ASSINANTE -->
+  <div id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <img src="logo.png" alt="Via TV" onerror="this.style.display='none'" />
-      <h2>VIA TV</h2>
-      <p id="authSubtitle">Verificando acesso...</p>
+      <div class="auth-brand">
+        <div class="brand-mark">VTV</div>
+        <div>
+          <h2>Via TV</h2>
+          <span style="font-size:12px;color:#a1a1aa;">Acesso do Assinante</span>
+        </div>
+      </div>
+      <p id="authSubtitle">Validando credenciais de acesso...</p>
       <div id="authFormArea" style="display:none">
-        <input type="text" id="authCodeInput" placeholder="Código ou usuário:senha" onkeydown="if(event.key==='Enter') validarAcessoWeb()" />
+        <div class="field-group">
+          <label for="authCodeInput">Código ou Usuário:Senha</label>
+          <input type="text" id="authCodeInput" class="auth-input" placeholder="Ex: VIA2026" onkeydown="if(event.key==='Enter') validarAcessoWeb()" />
+        </div>
         <div id="authErrorMsg" class="auth-error"></div>
-        <button class="auth-btn" onclick="validarAcessoWeb()">Entrar</button>
+        <button class="btn-primary" onclick="validarAcessoWeb()">Acessar Programação</button>
       </div>
     </div>
   </div>
 
-  <!-- BARRA SUPERIOR -->
-  <div class="topbar">
-    <div class="brand">
-      <img src="logo.png" alt="Via TV" onerror="this.style.display='none'" />
-      <div class="brand-text">
-        <strong>VIA TV</strong>
-        <span id="subscriberTag">Web & Mobile Player</span>
+  <!-- NAVBAR SUPERIOR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand-mark" style="width:34px;height:34px;font-size:14px;">VTV</div>
+      <div class="brand-info">
+        <span class="brand-name">VIA TV</span>
+        <span id="subscriberTag" class="subscriber-meta">Web Player</span>
       </div>
     </div>
-    <div class="top-actions">
-      <button id="btnLock" class="icon-btn locked" title="Controle +18" onclick="alternarBloqueio()">🔒</button>
-      <button id="btnTheme" class="icon-btn" title="Alternar Tema" onclick="alternarTema()">☀️</button>
-      <button class="icon-btn" title="Atualizar Lista" onclick="carregarTudo()">↻</button>
-      <button id="btnLogout" class="icon-btn" title="Sair / Trocar Código" style="display:none" onclick="sairAssinante()">🚪</button>
-    </div>
-  </div>
 
-  <!-- CORPO PRINCIPAL -->
-  <div class="main-layout">
+    <div id="sectionTabs" class="nav-center hidden">
+      <button id="tabTv" class="nav-tab active" onclick="mudarSecao('tv')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        <span>TV ao Vivo</span>
+      </button>
+      <button id="tabVod" class="nav-tab" onclick="mudarSecao('vod')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        <span>Filmes & Séries</span>
+      </button>
+    </div>
+
+    <div class="nav-right">
+      <button id="btnLock" class="tool-btn is-locked" title="Controle Parental (+18)" onclick="alternarBloqueio()">
+        <svg id="iconLockSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+      <button id="btnTheme" class="tool-btn" title="Alternar Tema" onclick="alternarTema()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+      </button>
+      <button class="tool-btn" title="Atualizar Programação" onclick="carregarTudo()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button id="btnLogout" class="tool-btn" title="Sair / Trocar Código" style="display:none" onclick="sairAssinante()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+    <!-- SIDEBAR DE CANAIS / FILMES -->
+    <aside class="sidebar-catalog">
+      <div class="catalog-controls">
+        <div class="search-wrapper">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar canal ou número..." oninput="renderizarLista()" />
+        </div>
+        <div id="catBar" class="categories-strip"></div>
+      </div>
+
+      <div id="itemsList" class="catalog-list">
+        <div style="text-align:center; padding:32px; color:var(--text-muted); font-size:13px;">Carregando catálogo...</div>
+      </div>
+    </aside>
+
     <!-- ÁREA DO PLAYER -->
-    <div class="player-pane">
-      <div class="video-wrapper" id="videoWrapper">
+    <section class="stage-player">
+      <div class="player-frame">
         <video id="videoPlayer" controls playsinline autoplay></video>
         <iframe id="webFrame" style="display:none" allowfullscreen allow="autoplay; fullscreen"></iframe>
+        <div id="streamBanner" class="stream-banner">
+          <strong id="bannerTitle">Stream indisponível no navegador</strong>
+          <span id="bannerDesc">Este link usa protocolo HTTP sem certificado ou bloqueio de domínio (CORS) no navegador.</span>
+        </div>
       </div>
-      <div class="now-playing-bar">
+
+      <div class="now-playing">
         <div style="min-width:0; flex:1">
-          <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px">
-            <span id="npBadge" class="badge-live">AO VIVO</span>
-            <span id="npGroup" class="np-sub">Selecione um canal</span>
+          <div class="np-meta-row">
+            <span id="npBadge" class="pill-live">AO VIVO</span>
+            <span id="npGroup" class="np-group">Selecione um canal</span>
           </div>
           <div id="npTitle" class="np-title">Via TV</div>
         </div>
-        <button class="icon-btn" title="Tela Cheia" onclick="entrarTelaCheia()">⛶</button>
+        <button class="tool-btn" title="Tela Cheia" onclick="entrarTelaCheia()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
       </div>
-    </div>
-
-    <!-- ÁREA DE NAVEGAÇÃO E LISTA -->
-    <div class="list-pane">
-      <div id="sectionTabs" class="section-tabs hidden">
-        <button id="tabTv" class="sec-btn active" onclick="mudarSecao('tv')">📺 TV ao Vivo</button>
-        <button id="tabVod" class="sec-btn" onclick="mudarSecao('vod')">🎬 Filmes & Séries</button>
-      </div>
-
-      <div id="catBar" class="cat-bar"></div>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Buscar canal ou nº..." oninput="renderizarLista()" />
-      </div>
-
-      <div id="itemsList" class="items-list">
-        <div style="text-align:center; padding:30px; color:var(--muted)">Carregando programação...</div>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <!-- MODAL PIN PARENTAL -->
-  <div id="pinModal" class="modal-backdrop">
-    <div class="modal-box">
+  <div id="pinModal" class="modal-overlay">
+    <div class="modal-panel">
       <h3>Controle Parental (+18)</h3>
-      <p>Digite o PIN de 4 dígitos (Padrão: 0000):</p>
-      <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') confirmarPin()" />
-      <div id="pinError" style="color:var(--red); font-size:12px; margin-top:6px"></div>
-      <div class="modal-actions">
-        <button class="btn btn-ghost" onclick="fecharModalPin()">Cancelar</button>
-        <button class="btn btn-primary" onclick="confirmarPin()">Confirmar</button>
+      <p>Digite o PIN de 4 dígitos para liberar o catálogo adulto:</p>
+      <input type="password" id="pinInput" class="pin-field" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') confirmarPin()" />
+      <div id="pinError" style="color:#f87171; font-size:12px; margin-top:8px; min-height:16px;"></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="fecharModalPin()">Cancelar</button>
+        <button class="btn-primary" style="width:auto" onclick="confirmarPin()">Confirmar</button>
       </div>
     </div>
   </div>
@@ -268,6 +850,9 @@
 
   const ADULT_KEYWORDS = ["xxx", "18+", "+18", "adult", "adulto", "porn", "sexy", "erotic", "hot", "cinquenta tons"];
 
+  const SVG_TV_FALLBACK = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`;
+  const SVG_VOD_FALLBACK = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/></svg>`;
+
   let listaAssinantes = [];
   let exigirLogin = true;
 
@@ -278,7 +863,6 @@
   let categoriaTv = "Todos";
   let categoriaVod = "Todos";
   let canalAtual = null;
-  let fonteAtualIdx = 0;
   let filmeAtual = null;
   let bloqueado18 = true;
   let pinSalvo = localStorage.getItem("viatv_web_pin") || "0000";
@@ -287,8 +871,19 @@
 
   const videoEl = document.getElementById("videoPlayer");
   const webFrame = document.getElementById("webFrame");
+  const bannerEl = document.getElementById("streamBanner");
 
-  // ================= AUTENTICAÇÃO DE ASSINANTE =================
+  function mostrarAvisoStream(titulo, descricao) {
+    document.getElementById("bannerTitle").textContent = titulo;
+    document.getElementById("bannerDesc").textContent = descricao;
+    bannerEl.classList.add("visible");
+  }
+
+  function ocultarAvisoStream() {
+    bannerEl.classList.remove("visible");
+  }
+
+  // ================= AUTENTICAÇÃO =================
   function assinaturaValida(sub) {
     if (!sub || sub.active === false) return false;
     if (sub.expires) {
@@ -328,7 +923,7 @@
       carregarTudo();
     } else {
       localStorage.removeItem("viatv_sub_code");
-      document.getElementById("authSubtitle").textContent = "Digite seu código de assinante ou usuário:senha";
+      document.getElementById("authSubtitle").textContent = "Informe o código de acesso fornecido pela Via Telecom.";
       document.getElementById("authFormArea").style.display = "block";
       document.getElementById("authScreen").style.display = "flex";
       setTimeout(() => document.getElementById("authCodeInput").focus(), 100);
@@ -339,16 +934,16 @@
     const digitado = document.getElementById("authCodeInput").value.trim();
     const errEl = document.getElementById("authErrorMsg");
     if (!digitado) {
-      errEl.textContent = "Informe seu código de acesso.";
+      errEl.textContent = "Digite seu código de assinante.";
       return;
     }
     const encontrado = listaAssinantes.find(s => s.code.toLowerCase() === digitado.toLowerCase());
     if (!encontrado) {
-      errEl.textContent = "Código de assinante inválido.";
+      errEl.textContent = "Código inválido ou não encontrado.";
     } else if (encontrado.active === false) {
-      errEl.textContent = "Assinatura suspensa. Contate o suporte.";
+      errEl.textContent = "Acesso suspenso. Entre em contato com o suporte.";
     } else if (!assinaturaValida(encontrado)) {
-      errEl.textContent = "Assinatura vencida em " + encontrado.expires + ".";
+      errEl.textContent = "Assinatura expirada em " + encontrado.expires + ".";
     } else {
       localStorage.setItem("viatv_sub_code", encontrado.code);
       document.getElementById("subscriberTag").textContent = encontrado.name || "Assinante Ativo";
@@ -358,14 +953,12 @@
   }
 
   function sairAssinante() {
-    if (confirm("Deseja sair e trocar o código de assinante?")) {
-      localStorage.removeItem("viatv_sub_code");
-      limparPlayer();
-      location.reload();
-    }
+    localStorage.removeItem("viatv_sub_code");
+    limparPlayer();
+    location.reload();
   }
 
-  // ================= CANAIS & VOD =================
+  // ================= CARREGAMENTO DE DADOS =================
   function isAdulto(nome, grupo, flag) {
     if (flag === true) return true;
     const txt = `${(nome || "").toLowerCase()} ${(grupo || "").toLowerCase()}`;
@@ -403,7 +996,7 @@
         tocarCanal(primeiroSeguro, false);
       }
     } catch (e) {
-      document.getElementById("itemsList").innerHTML = `<div style="color:var(--red);text-align:center;padding:20px">Erro ao carregar canais: ${e.message}</div>`;
+      document.getElementById("itemsList").innerHTML = `<div style="color:#f87171;text-align:center;padding:24px;font-size:13px;">Falha ao carregar lista de canais.</div>`;
     }
 
     try {
@@ -448,7 +1041,7 @@
     document.getElementById("tabTv").classList.toggle("active", sec === "tv");
     document.getElementById("tabVod").classList.toggle("active", sec === "vod");
     document.getElementById("searchInput").value = "";
-    document.getElementById("searchInput").placeholder = sec === "tv" ? "Buscar canal ou nº..." : "Buscar filme ou série...";
+    document.getElementById("searchInput").placeholder = sec === "tv" ? "Buscar canal ou número..." : "Buscar filme ou série...";
     renderizarCategorias();
     renderizarLista();
   }
@@ -462,8 +1055,8 @@
     const selecionada = secaoAtual === "tv" ? categoriaTv : categoriaVod;
 
     grupos.forEach(cat => {
-      const chip = document.createElement("div");
-      chip.className = "cat-chip" + (cat === selecionada ? " active" : "");
+      const chip = document.createElement("button");
+      chip.className = "cat-pill" + (cat === selecionada ? " active" : "");
       chip.textContent = cat;
       chip.onclick = () => {
         if (secaoAtual === "tv") categoriaTv = cat; else categoriaVod = cat;
@@ -488,24 +1081,32 @@
       });
 
       if (!filtrados.length) {
-        container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted)">Nenhum canal encontrado.</div>`;
+        container.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);font-size:13px;">Nenhum canal encontrado.</div>`;
         return;
       }
 
       filtrados.forEach(ch => {
         const tocando = canalAtual && canalAtual.number === ch.number && canalAtual.name === ch.name;
-        const div = document.createElement("div");
-        div.className = "item-card" + (tocando ? " playing" : "");
-        div.innerHTML = `
-          <div class="item-num">${String(ch.number).padStart(2, "0")}</div>
-          <img class="item-logo" src="${ch.logo}" onerror="this.style.opacity='0.2'" />
-          <div class="item-info">
-            <div class="item-title">${ch.name}${ch.adult ? '<span class="adult-tag">+18</span>' : ''}</div>
-            <div class="item-meta">${ch.group}</div>
+        const row = document.createElement("div");
+        row.className = "media-row" + (tocando ? " is-active" : "");
+
+        const thumbHtml = ch.logo
+          ? `<img src="${ch.logo}" loading="lazy" onerror="this.parentElement.innerHTML='${SVG_TV_FALLBACK.replace(/"/g, "&quot;")}'" />`
+          : SVG_TV_FALLBACK;
+
+        row.innerHTML = `
+          <div class="ch-index">${String(ch.number).padStart(2, "0")}</div>
+          <div class="thumb-box">${thumbHtml}</div>
+          <div class="media-details">
+            <div class="media-name">
+              <span style="overflow:hidden;text-overflow:ellipsis">${ch.name}</span>
+              ${ch.adult ? '<span class="tag-adult">+18</span>' : ''}
+            </div>
+            <div class="media-sub">${ch.group}</div>
           </div>
         `;
-        div.onclick = () => tocarCanal(ch, true);
-        container.appendChild(div);
+        row.onclick = () => tocarCanal(ch, true);
+        container.appendChild(row);
       });
     } else {
       const filtrados = filmes.filter(v => {
@@ -516,28 +1117,36 @@
       });
 
       if (!filtrados.length) {
-        container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted)">Nenhum filme ou série encontrado.</div>`;
+        container.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);font-size:13px;">Nenhum título encontrado.</div>`;
         return;
       }
 
       filtrados.forEach(v => {
         const tocando = filmeAtual && filmeAtual.id === v.id && filmeAtual.title === v.title;
-        const div = document.createElement("div");
-        div.className = "item-card" + (tocando ? " playing" : "");
-        div.innerHTML = `
-          <img class="item-poster" src="${v.poster}" onerror="this.style.opacity='0.2'" />
-          <div class="item-info">
-            <div class="item-title">${v.title}${v.adult ? '<span class="adult-tag">+18</span>' : ''}</div>
-            <div class="item-meta">${v.category}${v.year ? ' • ' + v.year : ''}</div>
+        const row = document.createElement("div");
+        row.className = "media-row" + (tocando ? " is-active" : "");
+
+        const posterHtml = v.poster
+          ? `<img src="${v.poster}" loading="lazy" onerror="this.parentElement.innerHTML='${SVG_VOD_FALLBACK.replace(/"/g, "&quot;")}'" />`
+          : SVG_VOD_FALLBACK;
+
+        row.innerHTML = `
+          <div class="thumb-box is-poster">${posterHtml}</div>
+          <div class="media-details">
+            <div class="media-name">
+              <span style="overflow:hidden;text-overflow:ellipsis">${v.title}</span>
+              ${v.adult ? '<span class="tag-adult">+18</span>' : ''}
+            </div>
+            <div class="media-sub">${v.category}${v.year ? ' • ' + v.year : ''}</div>
           </div>
-          <span style="color:var(--purple-light);font-weight:bold">▶</span>
         `;
-        div.onclick = () => tocarFilme(v);
-        container.appendChild(div);
+        row.onclick = () => tocarFilme(v);
+        container.appendChild(row);
       });
     }
   }
 
+  // ================= REPRODUÇÃO DE MÍDIA =================
   function limparPlayer() {
     if (hlsInstance) {
       hlsInstance.destroy();
@@ -550,13 +1159,24 @@
   }
 
   function iniciarStreamVideo(url, onErro) {
+    ocultarAvisoStream();
     webFrame.style.display = "none";
     videoEl.style.display = "block";
     limparPlayer();
 
-    const isHls = url.includes(".m3u8") || !url.match(/\.(mp4|mkv|webm)(\?|$)/i);
+    if (location.protocol === "https:" && url.startsWith("http://")) {
+      mostrarAvisoStream(
+        "Stream HTTP bloqueado pelo navegador",
+        "Esta página está em HTTPS, mas o link do canal usa HTTP sem SSL. Use o aplicativo Android/TV Box ou hospede o player em HTTP/Proxy."
+      );
+      if (onErro) onErro();
+      return;
+    }
 
-    if (isHls && typeof Hls !== "undefined" && Hls.isSupported()) {
+    const isDirectTs = /\.ts(\?|$)/i.test(url);
+    const isDirectMp4 = /\.(mp4|mkv|webm)(\?|$)/i.test(url);
+
+    if (!isDirectTs && !isDirectMp4 && typeof Hls !== "undefined" && Hls.isSupported()) {
       hlsInstance = new Hls({
         enableWorker: true,
         maxBufferLength: 30,
@@ -565,14 +1185,25 @@
       hlsInstance.loadSource(url);
       hlsInstance.attachMedia(videoEl);
       hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        ocultarAvisoStream();
         videoEl.play().catch(() => {});
       });
       hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-        if (data.fatal && onErro) onErro();
+        if (data.fatal) {
+          mostrarAvisoStream(
+            "Falha ao reproduzir no navegador",
+            "O servidor de origem bloqueou a reprodução web (CORS) ou o sinal está temporariamente fora do ar."
+          );
+          if (onErro) onErro();
+        }
       });
     } else {
       videoEl.src = url;
-      videoEl.onerror = () => { if (onErro) onErro(); };
+      videoEl.onloadeddata = () => ocultarAvisoStream();
+      videoEl.onerror = () => {
+        mostrarAvisoStream("Formato não suportado pelo navegador", "Tente assistir este canal pelo aplicativo Via TV.");
+        if (onErro) onErro();
+      };
       videoEl.play().catch(() => {});
     }
   }
@@ -587,17 +1218,15 @@
     }
     filmeAtual = null;
     canalAtual = ch;
-    fonteAtualIdx = 0;
 
-    document.getElementById("npBadge").className = "badge-live";
+    document.getElementById("npBadge").className = "pill-live";
     document.getElementById("npBadge").textContent = "AO VIVO";
     document.getElementById("npGroup").textContent = ch.group;
-    document.getElementById("npTitle").textContent = `${String(ch.number).padStart(2, "0")} - ${ch.name}`;
+    document.getElementById("npTitle").textContent = `${String(ch.number).padStart(2, "0")} — ${ch.name}`;
 
     videoEl.muted = !comSom;
     const tentarFonte = (idx) => {
       if (idx >= ch.urls.length) return;
-      fonteAtualIdx = idx;
       iniciarStreamVideo(ch.urls[idx], () => tentarFonte(idx + 1));
     };
     tentarFonte(0);
@@ -614,10 +1243,11 @@
     }
     canalAtual = null;
     filmeAtual = v;
+    ocultarAvisoStream();
 
-    document.getElementById("npBadge").className = "badge-vod";
-    document.getElementById("npBadge").textContent = "FILME / SÉRIE";
-    document.getElementById("npGroup").textContent = v.year ? `${v.category} (${v.year})` : v.category;
+    document.getElementById("npBadge").className = "pill-vod";
+    document.getElementById("npBadge").textContent = "ON DEMAND";
+    document.getElementById("npGroup").textContent = v.year ? `${v.category} • ${v.year}` : v.category;
     document.getElementById("npTitle").textContent = v.title;
     videoEl.muted = false;
 
@@ -651,20 +1281,18 @@
   }
 
   function alternarTema() {
-    document.body.classList.toggle("light");
-    const isLight = document.body.classList.contains("light");
-    document.getElementById("btnTheme").textContent = isLight ? "🌙" : "☀️";
+    document.body.classList.toggle("theme-light");
   }
 
-  // ================= CONTROLE PARENTAL (+18) =================
+  // ================= CONTROLE PARENTAL =================
   function alternarBloqueio() {
     if (bloqueado18) {
       solicitarPin(() => desbloquear18());
     } else {
       bloqueado18 = true;
       const btn = document.getElementById("btnLock");
-      btn.textContent = "🔒";
-      btn.className = "icon-btn locked";
+      btn.className = "tool-btn is-locked";
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
       if ((canalAtual && canalAtual.adult) || (filmeAtual && filmeAtual.adult)) {
         const seguro = canais.find(c => !c.adult);
         if (seguro) tocarCanal(seguro, true);
@@ -677,8 +1305,8 @@
   function desbloquear18() {
     bloqueado18 = false;
     const btn = document.getElementById("btnLock");
-    btn.textContent = "🔓";
-    btn.className = "icon-btn unlocked";
+    btn.className = "tool-btn is-unlocked";
+    btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
     renderizarCategorias();
     renderizarLista();
   }
