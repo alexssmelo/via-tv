@@ -33,6 +33,32 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
+    /* Tela de Login / Assinante */
+    .auth-overlay {
+      position: fixed; inset: 0; background: #0e0e12; z-index: 2000;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .auth-card {
+      background: #1a1a22; border: 1px solid #5e239d; border-radius: 16px;
+      padding: 26px 22px; width: 100%; max-width: 360px; text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    }
+    .auth-card img { height: 48px; margin-bottom: 10px; object-fit: contain; }
+    .auth-card h2 { margin: 0 0 6px; color: #fff; font-size: 22px; }
+    .auth-card p { margin: 0 0 16px; color: #9ca3af; font-size: 13px; }
+    .auth-card input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2e2e3d;
+      background: #242430; color: #fff; font-size: 16px; text-align: center;
+      margin-bottom: 10px; outline: none;
+    }
+    .auth-card input:focus { border-color: #9c4dcc; }
+    .auth-error { color: #e53935; font-size: 12px; margin-bottom: 10px; min-height: 16px; }
+    .auth-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #5e239d; color: #fff; font-weight: bold; font-size: 15px; cursor: pointer;
+    }
+    .auth-btn:hover { background: #7b32c9; }
+
     /* Topo */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
@@ -151,19 +177,34 @@
 </head>
 <body>
 
+  <!-- TELA DE BLOQUEIO / CÓDIGO DO ASSINANTE -->
+  <div id="authScreen" class="auth-overlay">
+    <div class="auth-card">
+      <img src="logo.png" alt="Via TV" onerror="this.style.display='none'" />
+      <h2>VIA TV</h2>
+      <p id="authSubtitle">Verificando acesso...</p>
+      <div id="authFormArea" style="display:none">
+        <input type="text" id="authCodeInput" placeholder="Código ou usuário:senha" onkeydown="if(event.key==='Enter') validarAcessoWeb()" />
+        <div id="authErrorMsg" class="auth-error"></div>
+        <button class="auth-btn" onclick="validarAcessoWeb()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- BARRA SUPERIOR -->
   <div class="topbar">
     <div class="brand">
       <img src="logo.png" alt="Via TV" onerror="this.style.display='none'" />
       <div class="brand-text">
         <strong>VIA TV</strong>
-        <span>Web & Mobile Player</span>
+        <span id="subscriberTag">Web & Mobile Player</span>
       </div>
     </div>
     <div class="top-actions">
       <button id="btnLock" class="icon-btn locked" title="Controle +18" onclick="alternarBloqueio()">🔒</button>
       <button id="btnTheme" class="icon-btn" title="Alternar Tema" onclick="alternarTema()">☀️</button>
       <button class="icon-btn" title="Atualizar Lista" onclick="carregarTudo()">↻</button>
+      <button id="btnLogout" class="icon-btn" title="Sair / Trocar Código" style="display:none" onclick="sairAssinante()">🚪</button>
     </div>
   </div>
 
@@ -211,7 +252,7 @@
     <div class="modal-box">
       <h3>Controle Parental (+18)</h3>
       <p>Digite o PIN de 4 dígitos (Padrão: 0000):</p>
-      <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') confirmarPin()" />
       <div id="pinError" style="color:var(--red); font-size:12px; margin-top:6px"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="fecharModalPin()">Cancelar</button>
@@ -221,15 +262,19 @@
   </div>
 
 <script>
+  const URL_ASSINANTES = "https://alexssmelo.github.io/via-tv/assinantes.json";
   const URL_CANAIS = "https://alexssmelo.github.io/via-tv/canais.json";
   const URL_VOD = "https://alexssmelo.github.io/via-tv/vod.json";
 
   const ADULT_KEYWORDS = ["xxx", "18+", "+18", "adult", "adulto", "porn", "sexy", "erotic", "hot", "cinquenta tons"];
 
+  let listaAssinantes = [];
+  let exigirLogin = true;
+
   let canais = [];
   let filmes = [];
   let vodHabilitado = false;
-  let secaoAtual = "tv"; // 'tv' | 'vod'
+  let secaoAtual = "tv";
   let categoriaTv = "Todos";
   let categoriaVod = "Todos";
   let canalAtual = null;
@@ -243,6 +288,84 @@
   const videoEl = document.getElementById("videoPlayer");
   const webFrame = document.getElementById("webFrame");
 
+  // ================= AUTENTICAÇÃO DE ASSINANTE =================
+  function assinaturaValida(sub) {
+    if (!sub || sub.active === false) return false;
+    if (sub.expires) {
+      const hoje = new Date().toISOString().slice(0, 10);
+      if (sub.expires < hoje) return false;
+    }
+    return true;
+  }
+
+  async function verificarSessaoInicial() {
+    try {
+      const res = await fetch(`${URL_ASSINANTES}?t=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        exigirLogin = data.requireLogin !== false;
+        listaAssinantes = data.subscribers || [];
+      } else {
+        exigirLogin = false;
+      }
+    } catch (_) {
+      exigirLogin = false;
+    }
+
+    if (!exigirLogin) {
+      document.getElementById("authScreen").style.display = "none";
+      carregarTudo();
+      return;
+    }
+
+    document.getElementById("btnLogout").style.display = "flex";
+    const codigoSalvo = localStorage.getItem("viatv_sub_code") || "";
+    const encontrado = listaAssinantes.find(s => s.code.toLowerCase() === codigoSalvo.toLowerCase());
+
+    if (assinaturaValida(encontrado)) {
+      document.getElementById("subscriberTag").textContent = encontrado.name || "Assinante Ativo";
+      document.getElementById("authScreen").style.display = "none";
+      carregarTudo();
+    } else {
+      localStorage.removeItem("viatv_sub_code");
+      document.getElementById("authSubtitle").textContent = "Digite seu código de assinante ou usuário:senha";
+      document.getElementById("authFormArea").style.display = "block";
+      document.getElementById("authScreen").style.display = "flex";
+      setTimeout(() => document.getElementById("authCodeInput").focus(), 100);
+    }
+  }
+
+  function validarAcessoWeb() {
+    const digitado = document.getElementById("authCodeInput").value.trim();
+    const errEl = document.getElementById("authErrorMsg");
+    if (!digitado) {
+      errEl.textContent = "Informe seu código de acesso.";
+      return;
+    }
+    const encontrado = listaAssinantes.find(s => s.code.toLowerCase() === digitado.toLowerCase());
+    if (!encontrado) {
+      errEl.textContent = "Código de assinante inválido.";
+    } else if (encontrado.active === false) {
+      errEl.textContent = "Assinatura suspensa. Contate o suporte.";
+    } else if (!assinaturaValida(encontrado)) {
+      errEl.textContent = "Assinatura vencida em " + encontrado.expires + ".";
+    } else {
+      localStorage.setItem("viatv_sub_code", encontrado.code);
+      document.getElementById("subscriberTag").textContent = encontrado.name || "Assinante Ativo";
+      document.getElementById("authScreen").style.display = "none";
+      carregarTudo();
+    }
+  }
+
+  function sairAssinante() {
+    if (confirm("Deseja sair e trocar o código de assinante?")) {
+      localStorage.removeItem("viatv_sub_code");
+      limparPlayer();
+      location.reload();
+    }
+  }
+
+  // ================= CANAIS & VOD =================
   function isAdulto(nome, grupo, flag) {
     if (flag === true) return true;
     const txt = `${(nome || "").toLowerCase()} ${(grupo || "").toLowerCase()}`;
@@ -448,7 +571,6 @@
         if (data.fatal && onErro) onErro();
       });
     } else {
-      // Safari iOS reproduz .m3u8 e .mp4 nativamente no elemento <video>
       videoEl.src = url;
       videoEl.onerror = () => { if (onErro) onErro(); };
       videoEl.play().catch(() => {});
@@ -501,7 +623,6 @@
 
     const driveId = extrairDriveId(v.url);
     if (driveId) {
-      // No navegador web/iOS, o player /preview do Google Drive evita bloqueio de CORS e limite de download
       limparPlayer();
       videoEl.style.display = "none";
       webFrame.style.display = "block";
@@ -520,7 +641,7 @@
   function entrarTelaCheia() {
     if (videoEl.style.display !== "none") {
       if (videoEl.webkitEnterFullscreen) {
-        videoEl.webkitEnterFullscreen(); // Tela cheia nativa no iPhone
+        videoEl.webkitEnterFullscreen();
       } else if (videoEl.requestFullscreen) {
         videoEl.requestFullscreen();
       }
@@ -535,7 +656,7 @@
     document.getElementById("btnTheme").textContent = isLight ? "🌙" : "☀️";
   }
 
-  // Controle Parental (+18)
+  // ================= CONTROLE PARENTAL (+18) =================
   function alternarBloqueio() {
     if (bloqueado18) {
       solicitarPin(() => desbloquear18());
@@ -587,7 +708,7 @@
     }
   }
 
-  window.addEventListener("DOMContentLoaded", carregarTudo);
+  window.addEventListener("DOMContentLoaded", verificarSessaoInicial);
 </script>
 </body>
 </html>
