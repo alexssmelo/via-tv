@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Via TV" />
+  <meta name="theme-color" content="#0e0e12" />
+  <title>Via TV — TV ao Vivo & Filmes</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
+  <style>
+    :root {
+      --bg: #0e0e12;
+      --surface: #1a1a22;
+      --surface-2: #242430;
+      --purple: #5e239d;
+      --purple-light: #9c4dcc;
+      --green: #00a859;
+      --red: #e53935;
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --border: #2e2e3d;
+    }
+    body.light {
+      --bg: #f3f4f8;
+      --surface: #ffffff;
+      --surface-2: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Topo */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: var(--surface); border-bottom: 2px solid var(--purple);
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 32px; object-fit: contain; }
+    .brand-text strong { font-size: 17px; letter-spacing: 0.5px; display: block; }
+    .brand-text span { font-size: 11px; color: var(--purple-light); font-weight: 600; }
+    .top-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn.locked { color: var(--green); border-color: var(--green); }
+    .icon-btn.unlocked { color: var(--red); border-color: var(--red); }
+
+    /* Layout Principal (Responsivo Celular / Desktop) */
+    .main-layout { display: flex; flex: 1; overflow: hidden; flex-direction: column; }
+    @media (min-width: 860px) {
+      .main-layout { flex-direction: row-reverse; }
+      .player-pane { width: 58%; border-left: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; }
+      .list-pane { width: 42%; display: flex; flex-direction: column; overflow: hidden; }
+    }
+    @media (max-width: 859px) {
+      .player-pane { width: 100%; flex-shrink: 0; }
+      .list-pane { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    }
+
+    /* Player */
+    .video-wrapper {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+      overflow: hidden;
+    }
+    @media (min-width: 860px) {
+      .video-wrapper { border-radius: 12px; border: 2px solid var(--purple); }
+    }
+    video, iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+    .now-playing-bar {
+      padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    @media (min-width: 860px) {
+      .now-playing-bar { margin-top: 12px; border-radius: 10px; border: 1px solid var(--border); }
+    }
+    .badge-live { background: var(--red); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
+    .badge-vod { background: var(--purple); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
+    .np-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .np-sub { font-size: 12px; color: var(--muted); }
+
+    /* Abas TV / Filmes */
+    .section-tabs { display: flex; gap: 8px; padding: 8px 12px 4px; background: var(--surface); }
+    .section-tabs.hidden { display: none; }
+    .sec-btn {
+      flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .sec-btn.active { background: var(--purple); color: #fff; border-color: var(--purple-light); }
+
+    /* Categorias */
+    .cat-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: var(--surface);
+      border-bottom: 1px solid var(--border); flex-shrink: 0; scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      padding: 6px 12px; border-radius: 8px; background: var(--bg); color: var(--text);
+      font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; border: 1px solid var(--border);
+    }
+    .cat-chip.active { background: var(--purple); color: #fff; border-color: var(--purple-light); }
+
+    /* Busca e Lista */
+    .search-box { padding: 8px 12px; flex-shrink: 0; }
+    .search-box input {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 14px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--purple-light); }
+    .items-list { flex: 1; overflow-y: auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .item-card {
+      display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border); cursor: pointer; transition: 0.15s;
+    }
+    .item-card.playing { background: rgba(94, 35, 157, 0.25); border: 2px solid var(--purple-light); }
+    .item-num { color: var(--purple-light); font-weight: 800; font-size: 14px; width: 28px; text-align: center; flex-shrink: 0; }
+    .item-logo { width: 38px; height: 38px; border-radius: 6px; background: #000; object-fit: contain; padding: 3px; flex-shrink: 0; }
+    .item-poster { width: 38px; height: 52px; border-radius: 6px; background: #000; object-fit: cover; flex-shrink: 0; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .adult-tag { background: var(--red); color: #fff; font-size: 10px; font-weight: bold; padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
+
+    /* Modal PIN */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--purple); border-radius: 12px;
+      padding: 20px; width: 100%; max-width: 340px;
+    }
+    .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+    .modal-box p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .modal-box input {
+      width: 100%; padding: 10px; font-size: 18px; text-align: center; letter-spacing: 6px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .btn { padding: 9px 14px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; }
+    .btn-primary { background: var(--purple); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="Via TV" onerror="this.style.display='none'" />
+      <div class="brand-text">
+        <strong>VIA TV</strong>
+        <span>Web & Mobile Player</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnLock" class="icon-btn locked" title="Controle +18" onclick="alternarBloqueio()">🔒</button>
+      <button id="btnTheme" class="icon-btn" title="Alternar Tema" onclick="alternarTema()">☀️</button>
+      <button class="icon-btn" title="Atualizar Lista" onclick="carregarTudo()">↻</button>
+    </div>
+  </div>
+
+  <!-- CORPO PRINCIPAL -->
+  <div class="main-layout">
+    <!-- ÁREA DO PLAYER -->
+    <div class="player-pane">
+      <div class="video-wrapper" id="videoWrapper">
+        <video id="videoPlayer" controls playsinline autoplay></video>
+        <iframe id="webFrame" style="display:none" allowfullscreen allow="autoplay; fullscreen"></iframe>
+      </div>
+      <div class="now-playing-bar">
+        <div style="min-width:0; flex:1">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px">
+            <span id="npBadge" class="badge-live">AO VIVO</span>
+            <span id="npGroup" class="np-sub">Selecione um canal</span>
+          </div>
+          <div id="npTitle" class="np-title">Via TV</div>
+        </div>
+        <button class="icon-btn" title="Tela Cheia" onclick="entrarTelaCheia()">⛶</button>
+      </div>
+    </div>
+
+    <!-- ÁREA DE NAVEGAÇÃO E LISTA -->
+    <div class="list-pane">
+      <div id="sectionTabs" class="section-tabs hidden">
+        <button id="tabTv" class="sec-btn active" onclick="mudarSecao('tv')">📺 TV ao Vivo</button>
+        <button id="tabVod" class="sec-btn" onclick="mudarSecao('vod')">🎬 Filmes & Séries</button>
+      </div>
+
+      <div id="catBar" class="cat-bar"></div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar canal ou nº..." oninput="renderizarLista()" />
+      </div>
+
+      <div id="itemsList" class="items-list">
+        <div style="text-align:center; padding:30px; color:var(--muted)">Carregando programação...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PIN PARENTAL -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Controle Parental (+18)</h3>
+      <p>Digite o PIN de 4 dígitos (Padrão: 0000):</p>
+      <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div id="pinError" style="color:var(--red); font-size:12px; margin-top:6px"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="fecharModalPin()">Cancelar</button>
+        <button class="btn btn-primary" onclick="confirmarPin()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const URL_CANAIS = "https://alexssmelo.github.io/via-tv/canais.json";
+  const URL_VOD = "https://alexssmelo.github.io/via-tv/vod.json";
+
+  const ADULT_KEYWORDS = ["xxx", "18+", "+18", "adult", "adulto", "porn", "sexy", "erotic", "hot", "cinquenta tons"];
+
+  let canais = [];
+  let filmes = [];
+  let vodHabilitado = false;
+  let secaoAtual = "tv"; // 'tv' | 'vod'
+  let categoriaTv = "Todos";
+  let categoriaVod = "Todos";
+  let canalAtual = null;
+  let fonteAtualIdx = 0;
+  let filmeAtual = null;
+  let bloqueado18 = true;
+  let pinSalvo = localStorage.getItem("viatv_web_pin") || "0000";
+  let acaoAposPin = null;
+  let hlsInstance = null;
+
+  const videoEl = document.getElementById("videoPlayer");
+  const webFrame = document.getElementById("webFrame");
+
+  function isAdulto(nome, grupo, flag) {
+    if (flag === true) return true;
+    const txt = `${(nome || "").toLowerCase()} ${(grupo || "").toLowerCase()}`;
+    return ADULT_KEYWORDS.some(k => txt.includes(k));
+  }
+
+  function extrairDriveId(url) {
+    const m = (url || "").match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)|id=)([a-zA-Z0-9_-]{20,})/);
+    return m ? m[1] : null;
+  }
+
+  async function carregarTudo() {
+    try {
+      const resTv = await fetch(`${URL_CANAIS}?t=${Date.now()}`);
+      const jsonTv = await resTv.json();
+      const arrTv = Array.isArray(jsonTv) ? jsonTv : (jsonTv.channels || []);
+      canais = arrTv
+        .filter(c => c.active !== false)
+        .map((c, i) => {
+          const urls = Array.isArray(c.urls) && c.urls.length ? c.urls : (c.url ? [c.url] : []);
+          return {
+            number: c.number || (i + 1),
+            name: c.name || `Canal ${i + 1}`,
+            group: c.group || "Geral",
+            urls,
+            logo: c.logo || "",
+            adult: isAdulto(c.name, c.group, c.adult)
+          };
+        })
+        .filter(c => c.urls.length > 0)
+        .sort((a, b) => a.number - b.number);
+
+      if (!canalAtual && !filmeAtual && canais.length > 0) {
+        const primeiroSeguro = canais.find(c => !c.adult) || canais[0];
+        tocarCanal(primeiroSeguro, false);
+      }
+    } catch (e) {
+      document.getElementById("itemsList").innerHTML = `<div style="color:var(--red);text-align:center;padding:20px">Erro ao carregar canais: ${e.message}</div>`;
+    }
+
+    try {
+      const resVod = await fetch(`${URL_VOD}?t=${Date.now()}`);
+      if (resVod.ok) {
+        const jsonVod = await resVod.json();
+        const enabled = Array.isArray(jsonVod) ? true : (jsonVod.enabled !== false);
+        const arrVod = Array.isArray(jsonVod) ? jsonVod : (jsonVod.items || []);
+        filmes = arrVod
+          .filter(v => v.active !== false && v.url)
+          .map((v, i) => ({
+            id: v.id || (i + 1),
+            title: v.title || v.name || `Título ${i + 1}`,
+            category: v.category || v.group || "Filmes",
+            year: v.year || 0,
+            poster: v.poster || v.logo || "",
+            url: v.url.trim(),
+            adult: isAdulto(v.title, v.category, v.adult)
+          }));
+        vodHabilitado = enabled && filmes.length > 0;
+      } else {
+        vodHabilitado = false;
+      }
+    } catch (_) {
+      vodHabilitado = false;
+    }
+
+    const tabsEl = document.getElementById("sectionTabs");
+    if (vodHabilitado) {
+      tabsEl.classList.remove("hidden");
+    } else {
+      tabsEl.classList.add("hidden");
+      if (secaoAtual === "vod") secaoAtual = "tv";
+    }
+
+    renderizarCategorias();
+    renderizarLista();
+  }
+
+  function mudarSecao(sec) {
+    secaoAtual = sec;
+    document.getElementById("tabTv").classList.toggle("active", sec === "tv");
+    document.getElementById("tabVod").classList.toggle("active", sec === "vod");
+    document.getElementById("searchInput").value = "";
+    document.getElementById("searchInput").placeholder = sec === "tv" ? "Buscar canal ou nº..." : "Buscar filme ou série...";
+    renderizarCategorias();
+    renderizarLista();
+  }
+
+  function renderizarCategorias() {
+    const bar = document.getElementById("catBar");
+    bar.innerHTML = "";
+    const listaBase = secaoAtual === "tv" ? canais : filmes;
+    const visiveis = listaBase.filter(item => !bloqueado18 || !item.adult);
+    const grupos = ["Todos", ...new Set(visiveis.map(i => secaoAtual === "tv" ? i.group : i.category))];
+    const selecionada = secaoAtual === "tv" ? categoriaTv : categoriaVod;
+
+    grupos.forEach(cat => {
+      const chip = document.createElement("div");
+      chip.className = "cat-chip" + (cat === selecionada ? " active" : "");
+      chip.textContent = cat;
+      chip.onclick = () => {
+        if (secaoAtual === "tv") categoriaTv = cat; else categoriaVod = cat;
+        renderizarCategorias();
+        renderizarLista();
+      };
+      bar.appendChild(chip);
+    });
+  }
+
+  function renderizarLista() {
+    const container = document.getElementById("itemsList");
+    const busca = document.getElementById("searchInput").value.trim().toLowerCase();
+    container.innerHTML = "";
+
+    if (secaoAtual === "tv") {
+      const filtrados = canais.filter(ch => {
+        if (bloqueado18 && ch.adult) return false;
+        const okCat = categoriaTv === "Todos" || ch.group === categoriaTv;
+        const okBusca = !busca || ch.name.toLowerCase().includes(busca) || String(ch.number).includes(busca);
+        return okCat && okBusca;
+      });
+
+      if (!filtrados.length) {
+        container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted)">Nenhum canal encontrado.</div>`;
+        return;
+      }
+
+      filtrados.forEach(ch => {
+        const tocando = canalAtual && canalAtual.number === ch.number && canalAtual.name === ch.name;
+        const div = document.createElement("div");
+        div.className = "item-card" + (tocando ? " playing" : "");
+        div.innerHTML = `
+          <div class="item-num">${String(ch.number).padStart(2, "0")}</div>
+          <img class="item-logo" src="${ch.logo}" onerror="this.style.opacity='0.2'" />
+          <div class="item-info">
+            <div class="item-title">${ch.name}${ch.adult ? '<span class="adult-tag">+18</span>' : ''}</div>
+            <div class="item-meta">${ch.group}</div>
+          </div>
+        `;
+        div.onclick = () => tocarCanal(ch, true);
+        container.appendChild(div);
+      });
+    } else {
+      const filtrados = filmes.filter(v => {
+        if (bloqueado18 && v.adult) return false;
+        const okCat = categoriaVod === "Todos" || v.category === categoriaVod;
+        const okBusca = !busca || v.title.toLowerCase().includes(busca) || String(v.year).includes(busca);
+        return okCat && okBusca;
+      });
+
+      if (!filtrados.length) {
+        container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted)">Nenhum filme ou série encontrado.</div>`;
+        return;
+      }
+
+      filtrados.forEach(v => {
+        const tocando = filmeAtual && filmeAtual.id === v.id && filmeAtual.title === v.title;
+        const div = document.createElement("div");
+        div.className = "item-card" + (tocando ? " playing" : "");
+        div.innerHTML = `
+          <img class="item-poster" src="${v.poster}" onerror="this.style.opacity='0.2'" />
+          <div class="item-info">
+            <div class="item-title">${v.title}${v.adult ? '<span class="adult-tag">+18</span>' : ''}</div>
+            <div class="item-meta">${v.category}${v.year ? ' • ' + v.year : ''}</div>
+          </div>
+          <span style="color:var(--purple-light);font-weight:bold">▶</span>
+        `;
+        div.onclick = () => tocarFilme(v);
+        container.appendChild(div);
+      });
+    }
+  }
+
+  function limparPlayer() {
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+    videoEl.pause();
+    videoEl.removeAttribute("src");
+    videoEl.load();
+    webFrame.src = "about:blank";
+  }
+
+  function iniciarStreamVideo(url, onErro) {
+    webFrame.style.display = "none";
+    videoEl.style.display = "block";
+    limparPlayer();
+
+    const isHls = url.includes(".m3u8") || !url.match(/\.(mp4|mkv|webm)(\?|$)/i);
+
+    if (isHls && typeof Hls !== "undefined" && Hls.isSupported()) {
+      hlsInstance = new Hls({
+        enableWorker: true,
+        maxBufferLength: 30,
+        backBufferLength: 60
+      });
+      hlsInstance.loadSource(url);
+      hlsInstance.attachMedia(videoEl);
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        videoEl.play().catch(() => {});
+      });
+      hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+        if (data.fatal && onErro) onErro();
+      });
+    } else {
+      // Safari iOS reproduz .m3u8 e .mp4 nativamente no elemento <video>
+      videoEl.src = url;
+      videoEl.onerror = () => { if (onErro) onErro(); };
+      videoEl.play().catch(() => {});
+    }
+  }
+
+  function tocarCanal(ch, comSom) {
+    if (ch.adult && bloqueado18) {
+      solicitarPin(() => {
+        desbloquear18();
+        tocarCanal(ch, true);
+      });
+      return;
+    }
+    filmeAtual = null;
+    canalAtual = ch;
+    fonteAtualIdx = 0;
+
+    document.getElementById("npBadge").className = "badge-live";
+    document.getElementById("npBadge").textContent = "AO VIVO";
+    document.getElementById("npGroup").textContent = ch.group;
+    document.getElementById("npTitle").textContent = `${String(ch.number).padStart(2, "0")} - ${ch.name}`;
+
+    videoEl.muted = !comSom;
+    const tentarFonte = (idx) => {
+      if (idx >= ch.urls.length) return;
+      fonteAtualIdx = idx;
+      iniciarStreamVideo(ch.urls[idx], () => tentarFonte(idx + 1));
+    };
+    tentarFonte(0);
+    renderizarLista();
+  }
+
+  function tocarFilme(v) {
+    if (v.adult && bloqueado18) {
+      solicitarPin(() => {
+        desbloquear18();
+        tocarFilme(v);
+      });
+      return;
+    }
+    canalAtual = null;
+    filmeAtual = v;
+
+    document.getElementById("npBadge").className = "badge-vod";
+    document.getElementById("npBadge").textContent = "FILME / SÉRIE";
+    document.getElementById("npGroup").textContent = v.year ? `${v.category} (${v.year})` : v.category;
+    document.getElementById("npTitle").textContent = v.title;
+    videoEl.muted = false;
+
+    const driveId = extrairDriveId(v.url);
+    if (driveId) {
+      // No navegador web/iOS, o player /preview do Google Drive evita bloqueio de CORS e limite de download
+      limparPlayer();
+      videoEl.style.display = "none";
+      webFrame.style.display = "block";
+      webFrame.src = `https://drive.google.com/file/d/${driveId}/preview`;
+    } else if (v.url.includes("photos.google.com") || v.url.includes("/preview")) {
+      limparPlayer();
+      videoEl.style.display = "none";
+      webFrame.style.display = "block";
+      webFrame.src = v.url;
+    } else {
+      iniciarStreamVideo(v.url, null);
+    }
+    renderizarLista();
+  }
+
+  function entrarTelaCheia() {
+    if (videoEl.style.display !== "none") {
+      if (videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen(); // Tela cheia nativa no iPhone
+      } else if (videoEl.requestFullscreen) {
+        videoEl.requestFullscreen();
+      }
+    } else if (webFrame.requestFullscreen) {
+      webFrame.requestFullscreen();
+    }
+  }
+
+  function alternarTema() {
+    document.body.classList.toggle("light");
+    const isLight = document.body.classList.contains("light");
+    document.getElementById("btnTheme").textContent = isLight ? "🌙" : "☀️";
+  }
+
+  // Controle Parental (+18)
+  function alternarBloqueio() {
+    if (bloqueado18) {
+      solicitarPin(() => desbloquear18());
+    } else {
+      bloqueado18 = true;
+      const btn = document.getElementById("btnLock");
+      btn.textContent = "🔒";
+      btn.className = "icon-btn locked";
+      if ((canalAtual && canalAtual.adult) || (filmeAtual && filmeAtual.adult)) {
+        const seguro = canais.find(c => !c.adult);
+        if (seguro) tocarCanal(seguro, true);
+      }
+      renderizarCategorias();
+      renderizarLista();
+    }
+  }
+
+  function desbloquear18() {
+    bloqueado18 = false;
+    const btn = document.getElementById("btnLock");
+    btn.textContent = "🔓";
+    btn.className = "icon-btn unlocked";
+    renderizarCategorias();
+    renderizarLista();
+  }
+
+  function solicitarPin(callback) {
+    acaoAposPin = callback;
+    document.getElementById("pinInput").value = "";
+    document.getElementById("pinError").textContent = "";
+    document.getElementById("pinModal").classList.add("open");
+    setTimeout(() => document.getElementById("pinInput").focus(), 100);
+  }
+
+  function fecharModalPin() {
+    document.getElementById("pinModal").classList.remove("open");
+    acaoAposPin = null;
+  }
+
+  function confirmarPin() {
+    const digitado = document.getElementById("pinInput").value;
+    if (digitado === pinSalvo) {
+      const fn = acaoAposPin;
+      fecharModalPin();
+      if (fn) fn();
+    } else {
+      document.getElementById("pinError").textContent = "PIN incorreto.";
+      document.getElementById("pinInput").value = "";
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", carregarTudo);
+</script>
+</body>
+</html>
