@@ -3,994 +3,508 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Via TV - Painel Gerenciador e Monitoramento</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15"></script>
+  <title>Painel Via TV — Gerenciador de Canais & VOD</title>
   <style>
     :root {
-      --primary: #5E239D;
-      --primary-light: #7B1FA2;
-      --bg: #121212;
-      --card: #1E1E1E;
-      --text: #FFFFFF;
-      --muted: #AAAAAA;
-      --green: #00A859;
-      --yellow: #F59E0B;
-      --blue: #1E3A8A;
-      --red: #E53935;
+      --bg: #0e0e12;
+      --surface: #1a1a22;
+      --surface-2: #242430;
+      --purple: #5e239d;
+      --purple-light: #9c4dcc;
+      --green: #00a859;
+      --red: #e53935;
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --border: #2e2e3d;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 1100px; margin: 0 auto; }
     header {
-      background: var(--card);
-      padding: 16px 24px;
-      border-bottom: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--green), var(--blue), var(--red), var(--primary)) 1;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--surface); padding: 16px 20px; border-radius: 12px;
+      border-bottom: 3px solid var(--purple); margin-bottom: 16px;
     }
-    header h1 { margin: 0; font-size: 1.4rem; color: #fff; }
-    header span { color: #B388FF; font-weight: bold; }
-    .container { max-width: 1220px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
-    .card { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid #2c2c2c; }
-    h2 { margin-top: 0; font-size: 1.1rem; color: #D1C4E9; border-bottom: 1px solid #333; padding-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
-      background: #141414; color: #fff; font-size: 0.95rem;
+    header h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--purple); padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+    .card {
+      background: var(--surface); padding: 16px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 16px;
     }
-    textarea { resize: vertical; min-height: 92px; font-family: monospace; font-size: 0.85rem; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); }
-    button {
-      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem;
-      transition: 0.2s;
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 14px;
     }
-    button:hover { background: var(--primary-light); }
-    button.secondary { background: #333; }
-    button.success { background: var(--green); }
-    button.warning { background: #B45309; }
-    button.play-btn { background: #0D9488; padding: 6px 10px; font-size: 0.8rem; }
-    button.play-btn:hover { background: #14B8A6; }
-    button.edit { background: #1E3A8A; padding: 6px 10px; font-size: 0.8rem; }
-    button.danger { background: var(--red); padding: 6px 10px; font-size: 0.8rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2c2c2c; vertical-align: middle; }
-    th { color: var(--muted); font-size: 0.85rem; }
-    .logo-preview { width: 40px; height: 40px; object-fit: contain; background: #000; border-radius: 6px; padding: 2px; }
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 0.78rem; font-weight: bold;
+    input:focus, select:focus { outline: none; border-color: var(--purple-light); }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); color: var(--muted); font-weight: bold; cursor: pointer;
+      font-size: 15px; transition: 0.2s;
     }
-    .badge-ok { background: rgba(0, 168, 89, 0.2); color: #4ADE80; border: 1px solid var(--green); }
-    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #FBBF24; border: 1px solid var(--yellow); }
-    .badge-err { background: rgba(229, 57, 53, 0.2); color: #F87171; border: 1px solid var(--red); }
-    .badge-adult { background: var(--red); color: #FFFFFF; border: 1px solid #FF8A80; font-size: 0.72rem; margin-left: 6px; padding: 2px 7px; }
-    .badge-muted { background: #2a2a2a; color: #aaa; border: 1px solid #444; }
-    .row-disabled { opacity: 0.5; background: rgba(229, 57, 53, 0.06); }
-    .status { padding: 10px; border-radius: 6px; margin-top: 10px; display: none; font-size: 0.9rem; }
-    .status.ok { display: block; background: rgba(0, 168, 89, 0.2); border: 1px solid var(--green); }
-    .status.err { display: block; background: rgba(229, 57, 53, 0.2); border: 1px solid var(--red); }
-
-    .stat-box {
-      background: #151515; border: 1px solid #2e2e2e; border-radius: 8px; padding: 14px; text-align: center;
+    .tab-btn.active { background: var(--purple); color: #fff; border-color: var(--purple-light); }
+    .btn {
+      padding: 10px 16px; border: none; border-radius: 8px; font-weight: bold;
+      cursor: pointer; font-size: 14px; color: #fff; transition: 0.2s;
     }
-    .stat-box .num { font-size: 1.7rem; font-weight: 800; color: #fff; }
-    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-
-    .progress-wrap { width: 100%; background: #141414; border-radius: 6px; height: 10px; margin-top: 10px; overflow: hidden; display: none; }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green)); width: 0%; transition: width 0.2s; }
-
-    #loginScreen {
-      max-width: 400px; margin: 80px auto; background: var(--card); padding: 28px;
-      border-radius: 12px; border: 1px solid #333; text-align: center;
+    .btn-primary { background: var(--purple); }
+    .btn-primary:hover { background: var(--purple-light); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); padding: 6px 10px; font-size: 12px; }
+    .btn-edit { background: #2563eb; padding: 6px 10px; font-size: 12px; }
+    .switch-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-2); padding: 14px 16px; border-radius: 10px;
+      border: 1px solid var(--purple); margin-bottom: 16px;
     }
-    #loginScreen h2 { border: none; margin-bottom: 6px; font-size: 1.3rem; color: #fff; }
-    #loginScreen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-    #loginError { color: var(--red); font-size: 0.85rem; margin-top: 10px; display: none; }
-    #painelPrincipal { display: none; }
-
-    /* Modal Player de Teste */
-    #playerModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    .switch-box input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--purple-light); font-size: 12px; text-transform: uppercase; }
+    .thumb { width: 34px; height: 34px; object-fit: contain; background: #000; border-radius: 6px; }
+    .status {
+      padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 13px; display: none;
     }
-    .player-box {
-      background: #181818;
-      border: 1px solid #3b2659;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 780px;
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.7);
-    }
-    .player-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    #previewVideo {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 8px;
-    }
-    .source-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .source-pill {
-      background: #2a2a2a;
-      border: 1px solid #444;
-      color: #ddd;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .source-pill.active {
-      background: var(--primary);
-      border-color: #B388FF;
-      color: #fff;
-    }
-    #playerLog {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      padding: 8px 10px;
-      border-radius: 6px;
-      background: #111;
-      color: #ccc;
-      word-break: break-all;
-    }
+    .status.ok { display: block; background: rgba(0, 168, 89, 0.2); border: 1px solid var(--green); color: #6ee7b7; }
+    .status.err { display: block; background: rgba(229, 57, 53, 0.2); border: 1px solid var(--red); color: #fca5a5; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
+<div class="container">
+  <header>
+    <h1>VIA TV <span class="badge">Painel Administrativo</span></h1>
+    <button class="btn btn-primary" onclick="carregarDoGitHub()">↻ Carregar Dados do GitHub</button>
+  </header>
 
-<header>
-  <h1>VIA <span>TV</span> — Painel & Monitoramento</h1>
-  <div style="display: flex; align-items: center; gap: 12px;">
-    <small style="color:#aaa;">Via Telecom</small>
-    <button id="btnBloquear" class="secondary" style="display:none; padding: 6px 12px; font-size: 0.8rem;" onclick="bloquearPainel()">Bloquear Painel</button>
-  </div>
-</header>
-
-<!-- MODAL DE TESTE DE FLUXO (PLAYER EMBUTIDO) -->
-<div id="playerModal" onclick="if(event.target === this) fecharPlayer()">
-  <div class="player-box">
-    <div class="player-header">
-      <div>
-        <strong id="playerTitulo" style="font-size: 1.1rem; color: #fff;">Testando Canal</strong>
-        <div id="playerSubtitulo" style="font-size: 0.8rem; color: #B388FF;"></div>
-      </div>
-      <button class="danger" style="padding: 8px 14px; font-size: 0.9rem;" onclick="fecharPlayer()">Fechar ✕</button>
-    </div>
-
-    <video id="previewVideo" controls autoplay playsinline></video>
-
-    <div class="source-pills" id="playerFontes"></div>
-    <div id="playerLog">Aguardando carregamento do fluxo...</div>
-  </div>
-</div>
-
-<div id="loginScreen">
-  <h2>Acesso Restrito</h2>
-  <p>Digite a senha administrativa para gerenciar e monitorar o Via TV.</p>
-  <form onsubmit="verificarSenha(event)">
-    <input type="password" id="senhaInput" placeholder="Digite a senha..." required autofocus style="text-align: center; font-size: 1.1rem; letter-spacing: 2px;" />
-    <button type="submit" style="width: 100%; margin-top: 14px;">Entrar no Painel</button>
-  </form>
-  <div id="loginError">Senha incorreta. Tente novamente.</div>
-</div>
-
-<div id="painelPrincipal" class="container">
-
-  <!-- MONITORAMENTO DE AUDIÊNCIA EM TEMPO REAL -->
+  <!-- Configuração GitHub -->
   <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <h2 style="border:none; margin:0;">Monitoramento ao Vivo (Canais Assistidos Agora)</h2>
-      <div style="display: flex; gap: 8px; align-items: center;">
-        <input type="url" id="telemetryUrl" placeholder="URL Proxy / Telemetria (ex: http://seu-servidor:5050)" style="width: 340px; padding: 7px 10px; font-size: 0.85rem;" />
-        <button class="secondary" style="padding: 7px 12px;" onclick="atualizarMonitoramento()">Atualizar Agora</button>
-      </div>
-    </div>
-
-    <div class="grid-4" style="margin-top: 14px;">
-      <div class="stat-box">
-        <div class="num" id="statViewers" style="color:#4ADE80;">0</div>
-        <div class="lbl">Aparelhos Assistindo Agora</div>
-      </div>
-      <div class="stat-box">
-        <div class="num" id="statAtivos">0</div>
-        <div class="lbl">Canais Ativos no App</div>
-      </div>
-      <div class="stat-box">
-        <div class="num" id="statOffline" style="color:#F87171;">0</div>
-        <div class="lbl">Canais Offline / Desativados</div>
-      </div>
-      <div class="stat-box">
-        <div class="num" id="statTopCanal" style="font-size: 1.1rem; padding-top: 6px; color:#D1C4E9;">—</div>
-        <div class="lbl">Canal Mais Assistido</div>
-      </div>
-    </div>
-
-    <div id="liveViewersList" style="margin-top: 12px; font-size: 0.9rem; color: #ccc;">
-      Configure uma URL de proxy/telemetria para visualizar streams HTTP no navegador e audiência em tempo real.
-    </div>
-  </div>
-
-  <!-- 1. Configuração GitHub -->
-  <div class="card">
-    <h2>1. Configuração do Servidor (GitHub)</h2>
     <div class="grid-3">
       <div>
-        <label>Usuário GitHub</label>
-        <input type="text" id="ghUser" placeholder="ex: alexssmelo" />
+        <label>Usuário / Organização GitHub</label>
+        <input type="text" id="ghOwner" value="alexssmelo" />
       </div>
       <div>
-        <label>Nome do Repositório</label>
+        <label>Repositório</label>
         <input type="text" id="ghRepo" value="via-tv" />
       </div>
       <div>
-        <label>Token de Acesso (PAT)</label>
+        <label>Token de Acesso Pessoal (GitHub PAT)</label>
         <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
       </div>
     </div>
-    <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-      <button onclick="salvarConfig()">Salvar Configuração Local</button>
-      <button class="secondary" onclick="carregarDoGitHub()">Carregar Lista Atual do GitHub</button>
-    </div>
-    <div id="statusBox" class="status"></div>
+    <div id="globalStatus" class="status"></div>
   </div>
 
-  <!-- 2. Importar Lista .M3U Existente -->
-  <div class="card">
-    <h2>2. Importar Lista .M3U e Verificar Saúde dos Links</h2>
-    <div class="grid-2">
-      <div>
-        <label>Subir arquivo .m3u / .m3u8 do computador</label>
-        <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" onchange="importarArquivoM3u(this)" />
-      </div>
-      <div>
-        <label>Ou importar direto de um link .m3u</label>
-        <div style="display: flex; gap: 8px;">
-          <input type="url" id="m3uUrlInput" placeholder="https://.../brazil.m3u" />
-          <button onclick="importarUrlM3u()">Importar URL</button>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top: 12px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
-        <input type="checkbox" id="agruparDuplicados" checked style="width: auto;" />
-        Agrupar canais repetidos como redundância
-      </label>
-      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
-        <input type="checkbox" id="verificarAoImportar" checked style="width: auto;" />
-        Verificar links automaticamente ao importar
-      </label>
-      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; color: #FBBF24;">
-        <input type="checkbox" id="autoDesativarOffline" checked style="width: auto;" />
-        Desativar automaticamente os que não respondem
-      </label>
-      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
-        <input type="checkbox" id="substituirLista" style="width: auto;" />
-        Substituir lista atual
-      </label>
-    </div>
-    <div class="progress-wrap" id="progressWrap">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-    <div id="importReportBox" class="status"></div>
+  <!-- Abas -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtnTv" onclick="mudarAba('tv')">📺 TV ao Vivo (canais.json)</button>
+    <button class="tab-btn" id="tabBtnVod" onclick="mudarAba('vod')">🎬 Filmes & Séries (vod.json)</button>
   </div>
 
-  <!-- 3. Adicionar / Editar Canal -->
-  <div class="card">
-    <h2 id="formTitle">3. Adicionar / Editar Canal (Com Redundância e Controle +18)</h2>
-    <input type="hidden" id="editIndex" value="-1" />
-    <div class="grid-3">
-      <div>
-        <label>Número do Canal</label>
-        <input type="number" id="chNumber" placeholder="1" />
-      </div>
-      <div>
-        <label>Nome do Canal</label>
-        <input type="text" id="chName" placeholder="Ex: Globo HD" oninput="autoDetectarAdultoNoForm()" />
-      </div>
-      <div>
-        <label>Categoria</label>
-        <input type="text" id="chGroup" list="gruposSugeridos" placeholder="Abertos" oninput="autoDetectarAdultoNoForm()" />
-        <datalist id="gruposSugeridos">
-          <option value="Abertos">
-          <option value="Esportes">
-          <option value="Filmes e Séries">
-          <option value="Notícias">
-          <option value="Infantil">
-          <option value="Variedades">
-          <option value="Adultos +18">
-        </datalist>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-top: 12px;">
-      <div>
-        <label>URLs do Stream — 1 link por linha (Ordem de Redundância)</label>
-        <textarea id="chUrls" placeholder="http://servidor1.com/live/canal.m3u8&#10;http://servidor2.com/backup/canal.m3u8"></textarea>
-      </div>
-      <div>
-        <label>Logo do Canal (Subir imagem PNG/JPG ou colar URL)</label>
-        <div style="display: flex; gap: 8px;">
-          <input type="text" id="chLogo" placeholder="URL da logo ou selecione arquivo ->" />
-          <input type="file" id="logoFile" accept="image/*" style="width: 140px;" onchange="uploadLogo(this)" />
+  <!-- ================= SEÇÃO TV AO VIVO ================= -->
+  <div id="secTv">
+    <div class="card">
+      <h3 style="margin-top:0">Adicionar / Editar Canal</h3>
+      <input type="hidden" id="tvEditIndex" value="-1" />
+      <div class="grid-3">
+        <div>
+          <label>Número</label>
+          <input type="number" id="chNumber" placeholder="1" />
         </div>
-        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px;">
-          <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
-            <input type="checkbox" id="chActive" checked style="width: auto;" />
-            Canal Ativo (visível no app)
-          </label>
-          <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; color: #F87171; font-weight: bold;">
-            <input type="checkbox" id="chAdult" style="width: auto;" />
-            🔒 +18 Adulto (Exige PIN no app)
-          </label>
+        <div>
+          <label>Nome do Canal</label>
+          <input type="text" id="chName" placeholder="Ex: Globo HD" />
+        </div>
+        <div>
+          <label>Categoria (Grupo)</label>
+          <input type="text" id="chGroup" placeholder="Ex: Abertos, Esportes, Filmes" />
         </div>
       </div>
+      <div class="grid-2" style="margin-top:10px">
+        <div>
+          <label>URL do Stream (.m3u8 / .ts)</label>
+          <input type="text" id="chUrl" placeholder="http://..." />
+        </div>
+        <div>
+          <label>URL da Logo (PNG/JPG)</label>
+          <input type="text" id="chLogo" placeholder="https://..." />
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center; margin-top:12px; flex-wrap:wrap">
+        <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer">
+          <input type="checkbox" id="chAdult" style="width:16px; height:16px" /> Conteúdo +18
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer">
+          <input type="checkbox" id="chActive" checked style="width:16px; height:16px" /> Canal Ativo
+        </label>
+        <button class="btn btn-primary" onclick="salvarCanalLocal()">+ Salvar na Lista</button>
+        <button class="btn btn-green" onclick="publicarCanaisGitHub()">☁ Publicar canais.json no GitHub</button>
+      </div>
     </div>
-    <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-      <button id="btnSalvarCanal" onclick="salvarCanal()">+ Adicionar Canal à Lista</button>
-      <button type="button" class="play-btn" style="padding: 10px 16px; font-size: 0.9rem;" onclick="testarUrlDigitada()">▶ Testar Stream Digitado</button>
-      <button id="btnCancelarEdicao" class="secondary" style="display:none;" onclick="cancelarEdicao()">Cancelar Edição</button>
+
+    <div class="card">
+      <h3 style="margin-top:0">Canais Cadastrados (<span id="tvCount">0</span>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Logo</th>
+            <th>Canal</th>
+            <th>Categoria</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tvTableBody"></tbody>
+      </table>
     </div>
   </div>
 
-  <!-- 4. Lista de Canais -->
-  <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <h2 style="border:none; margin:0;">4. Canais Cadastrados (<span id="totalCanais">0</span>)</h2>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="warning" onclick="verificarTodosCanais()">Testar Todos os Links</button>
-        <button class="secondary" onclick="removerTodosOffline()">Excluir Offline</button>
-        <button class="danger" style="padding: 10px 14px; font-size: 0.9rem;" onclick="limparLista()">Limpar Tudo</button>
-        <button class="success" onclick="publicarNoGitHub()">Salvar e Publicar no Servidor</button>
+  <!-- ================= SEÇÃO FILMES & SÉRIES (VOD) ================= -->
+  <div id="secVod" class="hidden">
+    <!-- INTERRUPTOR PARA HABILITAR / DESABILITAR VOD NO APP -->
+    <div class="switch-box">
+      <div>
+        <strong style="font-size:15px; display:block">Habilitar aba "Filmes & Séries" no Aplicativo</strong>
+        <span style="font-size:12px; color:var(--muted)">
+          Quando desmarcado, o botão Filmes & Séries fica oculto para todos os clientes no app.
+        </span>
+      </div>
+      <input type="checkbox" id="vodEnabled" checked />
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Adicionar / Editar Filme ou Série</h3>
+      <input type="hidden" id="vodEditIndex" value="-1" />
+      <div class="grid-3">
+        <div>
+          <label>Título do Filme ou Série</label>
+          <input type="text" id="vodTitle" placeholder="Ex: Tropa de Elite (2007)" />
+        </div>
+        <div>
+          <label>Categoria</label>
+          <input type="text" id="vodCategory" placeholder="Ex: Ação, Comédia, Nacionais, Séries" />
+        </div>
+        <div>
+          <label>Ano</label>
+          <input type="number" id="vodYear" placeholder="2024" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:10px">
+        <div>
+          <label>Link do Vídeo (Google Drive /view, Google Photos ou .mp4)</label>
+          <input type="text" id="vodUrl" placeholder="https://drive.google.com/file/d/.../view" />
+        </div>
+        <div>
+          <label>URL da Capa / Pôster (Opcional)</label>
+          <input type="text" id="vodPoster" placeholder="https://image.tmdb.org/t/p/w500/..." />
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center; margin-top:12px; flex-wrap:wrap">
+        <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer">
+          <input type="checkbox" id="vodAdult" style="width:16px; height:16px" /> Conteúdo +18
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer">
+          <input type="checkbox" id="vodActive" checked style="width:16px; height:16px" /> Título Ativo
+        </label>
+        <button class="btn btn-primary" onclick="salvarVodLocal()">+ Salvar na Lista</button>
+        <button class="btn btn-green" onclick="publicarVodGitHub()">☁ Publicar vod.json no GitHub</button>
       </div>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Nº</th>
-          <th>Logo</th>
-          <th>Canal</th>
-          <th>Categoria</th>
-          <th>Status / Redundância</th>
-          <th>Assistindo</th>
-          <th>Ação</th>
-        </tr>
-      </thead>
-      <tbody id="tabelaCanais"></tbody>
-    </table>
+
+    <div class="card">
+      <h3 style="margin-top:0">Filmes & Séries Cadastrados (<span id="vodCount">0</span>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Capa</th>
+            <th>Título</th>
+            <th>Categoria</th>
+            <th>Ano</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="vodTableBody"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
 <script>
-  const SENHA_PAINEL = "2026";
-  const ADULT_KEYWORDS = ["xxx", "18+", "+18", "adult", "adulto", "porn", "sexy", "erotic", "hot"];
-  let canais = [];
-  let fileSha = null;
-  let viewersPorCanal = {};
-  let hlsInstance = null;
+  let listaCanais = [];
+  let listaDeFilmes = [];
+  let shaCanais = null;
+  let shaVod = null;
 
-  function detectarConteudoAdulto(nome, grupo, flagExplicita = false) {
-    if (flagExplicita) return true;
-    const texto = `${(nome || "").toLowerCase()} ${(grupo || "").toLowerCase()}`;
-    return ADULT_KEYWORDS.some(kw => texto.includes(kw));
+  // Salva/recupera token localmente no navegador
+  const tokenInput = document.getElementById("ghToken");
+  tokenInput.value = localStorage.getItem("viatv_gh_token") || "";
+  tokenInput.addEventListener("change", () => localStorage.setItem("viatv_gh_token", tokenInput.value.trim()));
+
+  function mostrarStatus(msg, ok = true) {
+    const el = document.getElementById("globalStatus");
+    el.textContent = msg;
+    el.className = "status " + (ok ? "ok" : "err");
   }
 
-  function autoDetectarAdultoNoForm() {
-    const nome = document.getElementById('chName').value;
-    const grupo = document.getElementById('chGroup').value;
-    if (detectarConteudoAdulto(nome, grupo, false)) {
-      document.getElementById('chAdult').checked = true;
-    }
+  function mudarAba(aba) {
+    document.getElementById("secTv").classList.toggle("hidden", aba !== "tv");
+    document.getElementById("secVod").classList.toggle("hidden", aba !== "vod");
+    document.getElementById("tabBtnTv").classList.toggle("active", aba === "tv");
+    document.getElementById("tabBtnVod").classList.toggle("active", aba === "vod");
   }
 
-  window.onload = () => {
-    if (sessionStorage.getItem('viatv_auth') === 'ok') {
-      liberarPainel();
-    }
-  };
-
-  function verificarSenha(event) {
-    event.preventDefault();
-    if (document.getElementById('senhaInput').value === SENHA_PAINEL) {
-      sessionStorage.setItem('viatv_auth', 'ok');
-      document.getElementById('loginError').style.display = 'none';
-      document.getElementById('senhaInput').value = '';
-      liberarPainel();
-    } else {
-      document.getElementById('loginError').style.display = 'block';
-    }
-  }
-
-  function liberarPainel() {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('painelPrincipal').style.display = 'grid';
-    document.getElementById('btnBloquear').style.display = 'inline-block';
-
-    document.getElementById('ghUser').value = localStorage.getItem('viatv_user') || '';
-    document.getElementById('ghRepo').value = localStorage.getItem('viatv_repo') || 'via-tv';
-    document.getElementById('ghToken').value = localStorage.getItem('viatv_token') || '';
-    document.getElementById('telemetryUrl').value = localStorage.getItem('viatv_telemetry') || '';
-
-    if (document.getElementById('ghUser').value && document.getElementById('ghToken').value) {
-      carregarDoGitHub();
-    }
-    setInterval(atualizarMonitoramento, 15000);
-  }
-
-  function bloquearPainel() {
-    sessionStorage.removeItem('viatv_auth');
-    document.getElementById('painelPrincipal').style.display = 'none';
-    document.getElementById('btnBloquear').style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'block';
-  }
-
-  /* ================= PLAYER DE TESTE EMBUTIDO ================= */
-  function abrirPlayerCanal(index) {
-    const c = canais[index];
-    if (!c) return;
-    const urls = (c.urls && c.urls.length) ? c.urls : [c.url];
-    abrirPlayerComFontes(`${String(c.number).padStart(2, '0')} • ${c.name}`, c.group, urls);
-  }
-
-  function testarUrlDigitada() {
-    const rawUrls = document.getElementById('chUrls').value;
-    const urls = rawUrls.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
-    const nome = document.getElementById('chName').value.trim() || 'Teste Manual';
-    if (!urls.length) {
-      return showStatus('Cole pelo menos 1 URL no campo de stream antes de clicar em Play.', true);
-    }
-    abrirPlayerComFontes(nome, 'Pré-visualização do Formulário', urls);
-  }
-
-  function abrirPlayerComFontes(titulo, subtitulo, urls) {
-    document.getElementById('playerTitulo').textContent = titulo;
-    document.getElementById('playerSubtitulo').textContent = subtitulo;
-    document.getElementById('playerModal').style.display = 'flex';
-
-    const pillsDiv = document.getElementById('playerFontes');
-    pillsDiv.innerHTML = urls.map((u, idx) => `
-      <button type="button" class="source-pill ${idx === 0 ? 'active' : ''}" id="pill_${idx}" onclick="tocarFonte(${idx}, '${u.replace(/'/g, "\\'")}', ${urls.length})">
-        ▶ Fonte ${idx + 1}
-      </button>
-    `).join('');
-
-    tocarFonte(0, urls[0], urls.length);
-  }
-
-  function tocarFonte(idx, url, total) {
-    for (let i = 0; i < total; i++) {
-      const btn = document.getElementById(`pill_${i}`);
-      if (btn) btn.classList.toggle('active', i === idx);
-    }
-
-    const video = document.getElementById('previewVideo');
-    const log = document.getElementById('playerLog');
-    const proxyBase = document.getElementById('telemetryUrl').value.trim();
-
-    let streamUrl = url;
-    if (proxyBase && proxyBase.startsWith('http') && !proxyBase.includes('firebaseio.com')) {
-      streamUrl = `${proxyBase.replace(/\/$/, '')}/stream?url=${encodeURIComponent(url)}`;
-    }
-
-    log.style.color = '#FBBF24';
-    log.textContent = `Carregando Fonte ${idx + 1}/${total}: ${url}`;
-
-    if (hlsInstance) {
-      hlsInstance.destroy();
-      hlsInstance = null;
-    }
-
-    const isHttpEmHttps = window.location.protocol === 'https:' && streamUrl.startsWith('http://');
-    if (isHttpEmHttps) {
-      log.style.color = '#F87171';
-      log.textContent = `Aviso: Navegadores bloqueiam stream HTTP (${url}) dentro de página HTTPS. Use o Proxy Ubuntu ou libere "Conteúdo inseguro" nas configurações do site no navegador.`;
-    }
-
-    if (Hls.isSupported() && (url.includes('.m3u8') || !url.match(/\.(mp4|webm|ogg)(\?|$)/i))) {
-      hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
-      hlsInstance.loadSource(streamUrl);
-      hlsInstance.attachMedia(video);
-      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-        log.style.color = '#4ADE80';
-        log.textContent = `✓ Fluxo lido com sucesso (Fonte ${idx + 1}): ${url}`;
-        video.play().catch(() => {});
-      });
-      hlsInstance.on(Hls.Events.ERROR, (event, data) => {
-        if (data.fatal) {
-          log.style.color = '#F87171';
-          log.textContent = `✕ Falha ao ler Fonte ${idx + 1} (${data.details}). Teste a próxima fonte ou verifique CORS/HTTP.`;
-        }
-      });
-    } else {
-      video.src = streamUrl;
-      video.onloadeddata = () => {
-        log.style.color = '#4ADE80';
-        log.textContent = `✓ Vídeo direto lido com sucesso (Fonte ${idx + 1}): ${url}`;
-      };
-      video.onerror = () => {
-        log.style.color = '#F87171';
-        log.textContent = `✕ Erro ao abrir vídeo direto na Fonte ${idx + 1}: ${url}`;
-      };
-      video.play().catch(() => {});
-    }
-  }
-
-  function fecharPlayer() {
-    const video = document.getElementById('previewVideo');
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    if (hlsInstance) {
-      hlsInstance.destroy();
-      hlsInstance = null;
-    }
-    document.getElementById('playerModal').style.display = 'none';
-  }
-  /* ============================================================ */
-
-  function showStatus(msg, isError = false, boxId = 'statusBox') {
-    const box = document.getElementById(boxId);
-    box.textContent = msg;
-    box.className = 'status ' + (isError ? 'err' : 'ok');
-  }
-
-  function salvarConfig() {
-    localStorage.setItem('viatv_user', document.getElementById('ghUser').value.trim());
-    localStorage.setItem('viatv_repo', document.getElementById('ghRepo').value.trim());
-    localStorage.setItem('viatv_token', document.getElementById('ghToken').value.trim());
-    localStorage.setItem('viatv_telemetry', document.getElementById('telemetryUrl').value.trim());
-    showStatus('Configurações salvas no navegador!');
+  function getApiBase() {
+    const owner = document.getElementById("ghOwner").value.trim();
+    const repo = document.getElementById("ghRepo").value.trim();
+    return `https://api.github.com/repos/${owner}/${repo}/contents`;
   }
 
   function getHeaders() {
-    return {
-      'Authorization': `token ${document.getElementById('ghToken').value.trim()}`,
-      'Accept': 'application/vnd.github.v3+json',
-      'Content-Type': 'application/json'
-    };
-  }
-
-  function normalizeChannel(c, fallbackNum) {
-    let urls = [];
-    if (Array.isArray(c.urls) && c.urls.length > 0) {
-      urls = c.urls.filter(u => u && u.trim());
-    } else if (c.url && c.url.trim()) {
-      urls = [c.url.trim()];
-    }
-    const name = c.name || `Canal ${fallbackNum}`;
-    const group = c.group || 'Geral';
-    return {
-      number: c.number || fallbackNum,
-      name,
-      group,
-      url: urls[0] || '',
-      urls: urls,
-      logo: c.logo || '',
-      active: c.active !== false,
-      adult: detectarConteudoAdulto(name, group, Boolean(c.adult)),
-      health: c.health || 'untested',
-      okCount: c.okCount ?? urls.length
-    };
-  }
-
-  async function testarStreamUrl(url) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    try {
-      const telBase = document.getElementById('telemetryUrl').value.trim();
-      if (telBase && telBase.startsWith('http') && !telBase.includes('firebaseio.com')) {
-        const res = await fetch(`${telBase.replace(/\/$/, '')}/check?url=${encodeURIComponent(url)}`, {
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        if (res.ok) {
-          const data = await res.json();
-          return Boolean(data.online);
-        }
-      }
-      await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
-      clearTimeout(timer);
-      return true;
-    } catch (e) {
-      clearTimeout(timer);
-      return false;
-    }
-  }
-
-  async function verificarTodosCanais(apenasNovos = false) {
-    if (!canais.length) return;
-    const autoDisable = document.getElementById('autoDesativarOffline').checked;
-    const progressWrap = document.getElementById('progressWrap');
-    const progressBar = document.getElementById('progressBar');
-    progressWrap.style.display = 'block';
-    progressBar.style.width = '0%';
-
-    let onlineTotal = 0;
-    let offlineTotal = 0;
-
-    for (let i = 0; i < canais.length; i++) {
-      const c = canais[i];
-      if (apenasNovos && c.health !== 'untested') continue;
-
-      let okUrls = [];
-      for (const u of c.urls) {
-        const ok = await testarStreamUrl(u);
-        if (ok) okUrls.push(u);
-      }
-
-      c.okCount = okUrls.length;
-      if (okUrls.length === 0) {
-        c.health = 'offline';
-        offlineTotal++;
-        if (autoDisable) c.active = false;
-      } else if (okUrls.length < c.urls.length) {
-        c.health = 'partial';
-        onlineTotal++;
-        if (autoDisable) {
-          c.urls = okUrls;
-          c.url = okUrls[0];
-        }
-      } else {
-        c.health = 'online';
-        onlineTotal++;
-      }
-
-      progressBar.style.width = Math.round(((i + 1) / canais.length) * 100) + '%';
-      renderTabela();
-    }
-
-    const msgAviso = `Verificação concluída: ${onlineTotal} canais respondendo e ${offlineTotal} sem resposta.` +
-      (autoDisable && offlineTotal > 0 ? ` Os ${offlineTotal} canais offline foram desativados automaticamente.` : '');
-    showStatus(msgAviso, offlineTotal > 0, 'importReportBox');
-  }
-
-  function parseM3uText(text) {
-    const lines = text.split(/\r?\n/);
-    const imported = [];
-    let currentName = '';
-    let currentLogo = '';
-    let currentGroup = 'Geral';
-
-    for (let rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line) continue;
-
-      if (line.startsWith('#EXTINF:')) {
-        currentName = line.substring(line.lastIndexOf(',') + 1).trim();
-        const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
-        const groupMatch = line.match(/group-title="([^"]*)"/i);
-        currentLogo = logoMatch ? logoMatch[1].trim() : '';
-        currentGroup = (groupMatch && groupMatch[1].trim()) ? groupMatch[1].trim() : 'Geral';
-      } else if (!line.startsWith('#')) {
-        if (currentName) {
-          imported.push({
-            name: currentName,
-            group: currentGroup,
-            url: line,
-            logo: currentLogo,
-            adult: detectarConteudoAdulto(currentName, currentGroup, false)
-          });
-          currentName = ''; currentLogo = ''; currentGroup = 'Geral';
-        }
-      }
-    }
-    return imported;
-  }
-
-  async function aplicarImportacao(novosCanais) {
-    if (!novosCanais.length) {
-      return showStatus('Nenhum canal válido encontrado no arquivo .m3u.', true, 'importReportBox');
-    }
-    if (document.getElementById('substituirLista').checked) {
-      canais = [];
-    }
-    const agrupar = document.getElementById('agruparDuplicados').checked;
-    let nextNum = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
-
-    for (const item of novosCanais) {
-      if (agrupar) {
-        const existente = canais.find(c => c.name.toLowerCase() === item.name.toLowerCase());
-        if (existente) {
-          if (!existente.urls.includes(item.url)) existente.urls.push(item.url);
-          if (!existente.logo && item.logo) existente.logo = item.logo;
-          if (item.adult) existente.adult = true;
-          existente.health = 'untested';
-          continue;
-        }
-      }
-      canais.push({
-        number: nextNum++,
-        name: item.name,
-        group: item.group,
-        url: item.url,
-        urls: [item.url],
-        logo: item.logo,
-        active: true,
-        adult: Boolean(item.adult),
-        health: 'untested',
-        okCount: 1
-      });
-    }
-
-    renderTabela();
-    if (document.getElementById('verificarAoImportar').checked) {
-      showStatus(`Importados ${novosCanais.length} registros. Verificando quais respondem...`, false, 'importReportBox');
-      await verificarTodosCanais(true);
-    } else {
-      showStatus(`${canais.length} canais na lista. Clique em "Salvar e Publicar".`, false, 'importReportBox');
-    }
-  }
-
-  function importarArquivoM3u(input) {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async () => {
-      await aplicarImportacao(parseM3uText(reader.result));
-      input.value = '';
-    };
-    reader.readAsText(file, 'UTF-8');
-  }
-
-  async function importarUrlM3u() {
-    const url = document.getElementById('m3uUrlInput').value.trim();
-    if (!url) return showStatus('Cole a URL da lista .m3u primeiro.', true, 'importReportBox');
-    showStatus('Baixando lista .m3u...', false, 'importReportBox');
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      await aplicarImportacao(parseM3uText(await res.text()));
-    } catch (e) {
-      showStatus('Erro ao baixar URL .m3u: ' + e.message, true, 'importReportBox');
-    }
+    const token = document.getElementById("ghToken").value.trim();
+    const headers = { "Accept": "application/vnd.github.v3+json" };
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    return headers;
   }
 
   async function carregarDoGitHub() {
-    const user = document.getElementById('ghUser').value.trim();
-    const repo = document.getElementById('ghRepo').value.trim();
-    if (!user || !repo) return showStatus('Preencha usuário e repositório.', true);
-
     try {
-      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, { headers: getHeaders() });
-      if (res.status === 404) {
-        canais = []; fileSha = null; renderTabela();
-        return showStatus('Arquivo canais.json ainda não existe. Cadastre canais e clique em Publicar.');
+      mostrarStatus("Buscando canais.json e vod.json no GitHub...", true);
+      const base = getApiBase();
+
+      // 1. Buscar canais.json
+      const resTv = await fetch(`${base}/canais.json?t=${Date.now()}`, { headers: getHeaders() });
+      if (resTv.ok) {
+        const dataTv = await resTv.json();
+        shaCanais = dataTv.sha;
+        const decodedTv = decodeURIComponent(escape(atob(dataTv.content)));
+        const parsedTv = JSON.parse(decodedTv);
+        listaCanais = Array.isArray(parsedTv) ? parsedTv : (parsedTv.channels || []);
+        renderizarTabelaCanais();
       }
-      const data = await res.json();
-      fileSha = data.sha;
-      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-      const parsed = JSON.parse(decoded);
-      canais = (parsed.channels || []).map((c, idx) => normalizeChannel(c, idx + 1));
-      renderTabela();
-      showStatus(`Lista carregada com sucesso (${canais.length} canais).`);
-    } catch (e) {
-      showStatus('Erro ao carregar do GitHub: ' + e.message, true);
-    }
-  }
 
-  async function uploadLogo(input) {
-    const file = input.files[0];
-    if (!file) return;
-    const user = document.getElementById('ghUser').value.trim();
-    const repo = document.getElementById('ghRepo').value.trim();
-    const token = document.getElementById('ghToken').value.trim();
-    if (!user || !repo || !token) return showStatus('Configure Usuário, Repositório e Token antes de subir imagens.', true);
-
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const base64Content = reader.result.split(',')[1];
-      const safeName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '');
-      const path = `logos/${safeName}`;
-      let sha = null;
-      const check = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, { headers: getHeaders() });
-      if (check.ok) { const d = await check.json(); sha = d.sha; }
-      const body = { message: `Upload logo ${safeName}`, content: base64Content };
-      if (sha) body.sha = sha;
-      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, {
-        method: 'PUT', headers: getHeaders(), body: JSON.stringify(body)
-      });
-      if (res.ok) {
-        document.getElementById('chLogo').value = `https://${user}.github.io/${repo}/${path}`;
-        showStatus('Logo enviada com sucesso!');
+      // 2. Buscar vod.json
+      const resVod = await fetch(`${base}/vod.json?t=${Date.now()}`, { headers: getHeaders() });
+      if (resVod.ok) {
+        const dataVod = await resVod.json();
+        shaVod = dataVod.sha;
+        const decodedVod = decodeURIComponent(escape(atob(dataVod.content)));
+        const parsedVod = JSON.parse(decodedVod);
+        if (Array.isArray(parsedVod)) {
+          document.getElementById("vodEnabled").checked = true;
+          listaDeFilmes = parsedVod;
+        } else {
+          document.getElementById("vodEnabled").checked = parsedVod.enabled !== false;
+          listaDeFilmes = parsedVod.items || [];
+        }
+        renderizarTabelaVod();
       } else {
-        showStatus('Falha ao enviar logo.', true);
+        listaDeFilmes = [];
+        renderizarTabelaVod();
       }
-    };
-    reader.readAsDataURL(file);
-  }
 
-  function salvarCanal() {
-    const editIndex = parseInt(document.getElementById('editIndex').value);
-    const number = parseInt(document.getElementById('chNumber').value) || (canais.length + 1);
-    const name = document.getElementById('chName').value.trim();
-    const group = document.getElementById('chGroup').value.trim() || 'Geral';
-    const urls = document.getElementById('chUrls').value.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
-    const logo = document.getElementById('chLogo').value.trim();
-    const active = document.getElementById('chActive').checked;
-    const adult = document.getElementById('chAdult').checked;
-
-    if (!name || urls.length === 0) return showStatus('Informe ao menos o Nome e 1 URL de Stream.', true);
-
-    const canalObj = {
-      number, name, group, url: urls[0], urls, logo, active, adult, health: 'untested', okCount: urls.length
-    };
-
-    if (editIndex >= 0) {
-      canais[editIndex] = canalObj;
-    } else {
-      canais.push(canalObj);
-    }
-    canais.sort((a, b) => a.number - b.number);
-    cancelarEdicao();
-    renderTabela();
-  }
-
-  function editarCanal(index) {
-    const c = canais[index];
-    document.getElementById('editIndex').value = index;
-    document.getElementById('formTitle').textContent = `3. Editando Canal: ${c.name}`;
-    document.getElementById('chNumber').value = c.number;
-    document.getElementById('chName').value = c.name;
-    document.getElementById('chGroup').value = c.group;
-    document.getElementById('chUrls').value = (c.urls && c.urls.length ? c.urls : [c.url]).join('\n');
-    document.getElementById('chLogo').value = c.logo || '';
-    document.getElementById('chActive').checked = c.active !== false;
-    document.getElementById('chAdult').checked = Boolean(c.adult);
-    document.getElementById('btnSalvarCanal').textContent = 'Salvar Alterações no Canal';
-    document.getElementById('btnCancelarEdicao').style.display = 'inline-block';
-    document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function cancelarEdicao() {
-    document.getElementById('editIndex').value = '-1';
-    document.getElementById('formTitle').textContent = '3. Adicionar / Editar Canal (Com Redundância e Controle +18)';
-    document.getElementById('chNumber').value = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
-    document.getElementById('chName').value = '';
-    document.getElementById('chUrls').value = '';
-    document.getElementById('chLogo').value = '';
-    document.getElementById('chActive').checked = true;
-    document.getElementById('chAdult').checked = false;
-    document.getElementById('btnSalvarCanal').textContent = '+ Adicionar Canal à Lista';
-    document.getElementById('btnCancelarEdicao').style.display = 'none';
-  }
-
-  function alternarAtivo(index) {
-    canais[index].active = !canais[index].active;
-    renderTabela();
-  }
-
-  function alternarAdulto(index) {
-    canais[index].adult = !canais[index].adult;
-    renderTabela();
-  }
-
-  function removerCanal(index) {
-    canais.splice(index, 1);
-    renderTabela();
-  }
-
-  function removerTodosOffline() {
-    const antes = canais.length;
-    canais = canais.filter(c => c.health !== 'offline' && c.active !== false);
-    renderTabela();
-    showStatus(`${antes - canais.length} canais offline/desativados removidos da tabela.`);
-  }
-
-  function limparLista() {
-    if (confirm('Deseja remover todos os canais da tabela?')) {
-      canais = []; renderTabela();
+      mostrarStatus("Dados carregados com sucesso!", true);
+    } catch (e) {
+      mostrarStatus("Erro ao carregar do GitHub: " + e.message, false);
     }
   }
 
-  async function atualizarMonitoramento() {
-    const url = document.getElementById('telemetryUrl').value.trim();
-    if (!url) return;
-    try {
-      const endpoint = url.includes('firebaseio.com') ? `${url.replace(/\/$/, '')}/active_sessions.json` : `${url.replace(/\/$/, '')}/stats`;
-      const res = await fetch(endpoint);
-      if (!res.ok) return;
-      const data = await res.json();
-      viewersPorCanal = data.channels || {};
-      const totalViewers = data.total_viewers || Object.values(viewersPorCanal).reduce((a, b) => a + b, 0);
-      document.getElementById('statViewers').textContent = totalViewers;
-
-      let topName = '—';
-      let topCount = 0;
-      const resumoHtml = [];
-      for (const [chName, count] of Object.entries(viewersPorCanal)) {
-        if (count > topCount) { topCount = count; topName = `${chName} (${count})`; }
-        resumoHtml.push(`<span class="badge badge-ok" style="margin:3px;">${chName}: ${count} assistindo</span>`);
-      }
-      document.getElementById('statTopCanal').textContent = topName;
-      document.getElementById('liveViewersList').innerHTML = resumoHtml.length ? resumoHtml.join(' ') : 'Nenhum aparelho conectado neste momento.';
-      renderTabela();
-    } catch (e) { /* silencioso */ }
-  }
-
-  function renderTabela() {
-    const tbody = document.getElementById('tabelaCanais');
-    document.getElementById('totalCanais').textContent = canais.length;
-    const ativosCount = canais.filter(c => c.active !== false).length;
-    document.getElementById('statAtivos').textContent = ativosCount;
-    document.getElementById('statOffline').textContent = canais.length - ativosCount;
-
-    tbody.innerHTML = canais.map((c, i) => {
-      const total = c.urls.length;
-      let statusBadge = `<span class="badge badge-muted">Não testado (${total}x)</span>`;
-      if (c.health === 'online') statusBadge = `<span class="badge badge-ok">Online (${c.okCount}/${total})</span>`;
-      if (c.health === 'partial') statusBadge = `<span class="badge badge-warn">Parcial (${c.okCount}/${total})</span>`;
-      if (c.health === 'offline') statusBadge = `<span class="badge badge-err">Sem Resposta</span>`;
-
-      const stateBadge = c.active === false ? `<span class="badge badge-err" style="margin-left:4px;">Desativado</span>` : '';
-      const adultBadge = c.adult ? `<span class="badge badge-adult">+18</span>` : '';
-      const assistindo = viewersPorCanal[c.name] || 0;
-
-      return `
-        <tr class="${c.active === false ? 'row-disabled' : ''}">
-          <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
-          <td><img src="${c.logo || 'https://via.placeholder.com/40?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/40?text=TV'"/></td>
-          <td>${c.name}${adultBadge}</td>
-          <td>${c.group}</td>
-          <td>${statusBadge}${stateBadge}</td>
-          <td><strong>${assistindo}</strong></td>
-          <td style="white-space:nowrap;">
-            <button class="play-btn" onclick="abrirPlayerCanal(${i})" title="Testar fluxo ao vivo">▶ Play</button>
-            <button class="secondary" style="padding:6px 8px; font-size:0.78rem; ${c.adult ? 'background:#991B1B;color:#fff;' : ''}" onclick="alternarAdulto(${i})" title="Alternar trava +18">${c.adult ? '🔒 +18' : 'Livre'}</button>
-            <button class="secondary" style="padding:6px 9px; font-size:0.8rem;" onclick="alternarAtivo(${i})">${c.active === false ? 'Ativar' : 'Desativar'}</button>
-            <button class="edit" onclick="editarCanal(${i})">Editar</button>
-            <button class="danger" onclick="removerCanal(${i})">Excluir</button>
-          </td>
-        </tr>
+  // ================= FUNÇÕES TV AO VIVO =================
+  function renderizarTabelaCanais() {
+    const tbody = document.getElementById("tvTableBody");
+    document.getElementById("tvCount").textContent = listaCanais.length;
+    tbody.innerHTML = "";
+    listaCanais.sort((a, b) => a.number - b.number).forEach((ch, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${String(ch.number).padStart(2, "0")}</strong></td>
+        <td><img src="${ch.logo || ""}" class="thumb" onerror="this.style.visibility='hidden'"/></td>
+        <td>${ch.name} ${ch.adult ? '<span class="badge" style="background:#e53935">+18</span>' : ''}</td>
+        <td>${ch.group}</td>
+        <td>${ch.active !== false ? "✅ Ativo" : "⛔ Inativo"}</td>
+        <td>
+          <button class="btn btn-edit" onclick="editarCanal(${idx})">Editar</button>
+          <button class="btn btn-red" onclick="removerCanal(${idx})">Excluir</button>
+        </td>
       `;
-    }).join('');
+      tbody.appendChild(tr);
+    });
   }
 
-  async function publicarNoGitHub() {
-    const user = document.getElementById('ghUser').value.trim();
-    const repo = document.getElementById('ghRepo').value.trim();
-    const token = document.getElementById('ghToken').value.trim();
-    if (!user || !repo || !token) return showStatus('Preencha as configurações do GitHub primeiro.', true);
-
-    showStatus('Publicando lista no GitHub Pages...');
-    const payload = {
-      app: "Via TV",
-      updated_at: new Date().toISOString(),
-      channels: canais
+  function salvarCanalLocal() {
+    const idx = parseInt(document.getElementById("tvEditIndex").value);
+    const item = {
+      number: parseInt(document.getElementById("chNumber").value) || (listaCanais.length + 1),
+      name: document.getElementById("chName").value.trim(),
+      group: document.getElementById("chGroup").value.trim() || "Geral",
+      url: document.getElementById("chUrl").value.trim(),
+      logo: document.getElementById("chLogo").value.trim(),
+      adult: document.getElementById("chAdult").checked,
+      active: document.getElementById("chActive").checked
     };
-    const jsonString = JSON.stringify(payload, null, 2);
-    const base64Content = btoa(unescape(encodeURIComponent(jsonString)));
+    if (!item.name || !item.url) return alert("Preencha o Nome e a URL do canal!");
+    if (idx >= 0) listaCanais[idx] = item;
+    else listaCanais.push(item);
 
-    const body = { message: `Atualiza canais.json (${canais.length} canais)`, content: base64Content };
-    if (fileSha) body.sha = fileSha;
+    document.getElementById("tvEditIndex").value = "-1";
+    document.getElementById("chNumber").value = "";
+    document.getElementById("chName").value = "";
+    document.getElementById("chUrl").value = "";
+    document.getElementById("chLogo").value = "";
+    renderizarTabelaCanais();
+  }
 
-    const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
-      method: 'PUT', headers: getHeaders(), body: JSON.stringify(body)
-    });
+  function editarCanal(idx) {
+    const ch = listaCanais[idx];
+    document.getElementById("tvEditIndex").value = idx;
+    document.getElementById("chNumber").value = ch.number;
+    document.getElementById("chName").value = ch.name;
+    document.getElementById("chGroup").value = ch.group;
+    document.getElementById("chUrl").value = ch.url || (ch.urls ? ch.urls[0] : "");
+    document.getElementById("chLogo").value = ch.logo || "";
+    document.getElementById("chAdult").checked = !!ch.adult;
+    document.getElementById("chActive").checked = ch.active !== false;
+  }
 
-    if (res.ok) {
-      const data = await res.json();
-      fileSha = data.content.sha;
-      showStatus(`Publicado com sucesso! Canais ativos: ${canais.filter(c => c.active !== false).length}.`);
-    } else {
-      showStatus('Erro ao publicar no GitHub. Verifique seu Token.', true);
+  function removerCanal(idx) {
+    if (confirm("Remover este canal?")) {
+      listaCanais.splice(idx, 1);
+      renderizarTabelaCanais();
     }
   }
+
+  async function publicarCanaisGitHub() {
+    const token = document.getElementById("ghToken").value.trim();
+    if (!token) return alert("Informe seu Token do GitHub (PAT) no topo da página!");
+    try {
+      mostrarStatus("Publicando canais.json no GitHub...", true);
+      const jsonStr = JSON.stringify(listaCanais, null, 2);
+      const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const body = {
+        message: "Atualiza canais.json via Painel Via TV",
+        content: contentBase64
+      };
+      if (shaCanais) body.sha = shaCanais;
+
+      const res = await fetch(`${getApiBase()}/canais.json`, {
+        method: "PUT",
+        headers: { ...getHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Falha ao salvar");
+      shaCanais = data.content.sha;
+      mostrarStatus("canais.json publicado com sucesso no GitHub!", true);
+    } catch (e) {
+      mostrarStatus("Erro ao publicar canais.json: " + e.message, false);
+    }
+  }
+
+  // ================= FUNÇÕES FILMES & SÉRIES (VOD) =================
+  function renderizarTabelaVod() {
+    const tbody = document.getElementById("vodTableBody");
+    document.getElementById("vodCount").textContent = listaDeFilmes.length;
+    tbody.innerHTML = "";
+    listaDeFilmes.forEach((v, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><img src="${v.poster || ""}" class="thumb" onerror="this.style.visibility='hidden'"/></td>
+        <td><strong>${v.title}</strong> ${v.adult ? '<span class="badge" style="background:#e53935">+18</span>' : ''}</td>
+        <td>${v.category}</td>
+        <td>${v.year || "-"}</td>
+        <td>${v.active !== false ? "✅ Ativo" : "⛔ Inativo"}</td>
+        <td>
+          <button class="btn btn-edit" onclick="editarVod(${idx})">Editar</button>
+          <button class="btn btn-red" onclick="removerVod(${idx})">Excluir</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function salvarVodLocal() {
+    const idx = parseInt(document.getElementById("vodEditIndex").value);
+    const item = {
+      id: idx >= 0 ? listaDeFilmes[idx].id : (listaDeFilmes.length + 1),
+      title: document.getElementById("vodTitle").value.trim(),
+      category: document.getElementById("vodCategory").value.trim() || "Filmes",
+      year: parseInt(document.getElementById("vodYear").value) || 0,
+      url: document.getElementById("vodUrl").value.trim(),
+      poster: document.getElementById("vodPoster").value.trim(),
+      adult: document.getElementById("vodAdult").checked,
+      active: document.getElementById("vodActive").checked
+    };
+    if (!item.title || !item.url) return alert("Preencha o Título e o Link do vídeo!");
+    if (idx >= 0) listaDeFilmes[idx] = item;
+    else listaDeFilmes.push(item);
+
+    document.getElementById("vodEditIndex").value = "-1";
+    document.getElementById("vodTitle").value = "";
+    document.getElementById("vodYear").value = "";
+    document.getElementById("vodUrl").value = "";
+    document.getElementById("vodPoster").value = "";
+    renderizarTabelaVod();
+  }
+
+  function editarVod(idx) {
+    const v = listaDeFilmes[idx];
+    document.getElementById("vodEditIndex").value = idx;
+    document.getElementById("vodTitle").value = v.title;
+    document.getElementById("vodCategory").value = v.category;
+    document.getElementById("vodYear").value = v.year || "";
+    document.getElementById("vodUrl").value = v.url;
+    document.getElementById("vodPoster").value = v.poster || "";
+    document.getElementById("vodAdult").checked = !!v.adult;
+    document.getElementById("vodActive").checked = v.active !== false;
+  }
+
+  function removerVod(idx) {
+    if (confirm("Remover este título?")) {
+      listaDeFilmes.splice(idx, 1);
+      renderizarTabelaVod();
+    }
+  }
+
+  async function publicarVodGitHub() {
+    const token = document.getElementById("ghToken").value.trim();
+    if (!token) return alert("Informe seu Token do GitHub (PAT) no topo da página!");
+    try {
+      mostrarStatus("Publicando vod.json no GitHub...", true);
+
+      const payload = {
+        enabled: document.getElementById("vodEnabled").checked,
+        items: listaDeFilmes
+      };
+
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const body = {
+        message: "Atualiza vod.json via Painel Via TV",
+        content: contentBase64
+      };
+      if (shaVod) body.sha = shaVod;
+
+      const res = await fetch(`${getApiBase()}/vod.json`, {
+        method: "PUT",
+        headers: { ...getHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Falha ao salvar vod.json");
+      shaVod = data.content.sha;
+      mostrarStatus("vod.json publicado com sucesso no GitHub!", true);
+    } catch (e) {
+      mostrarStatus("Erro ao publicar vod.json: " + e.message, false);
+    }
+  }
+
+  // Carrega automaticamente ao abrir
+  window.addEventListener("DOMContentLoaded", carregarDoGitHub);
 </script>
 </body>
 </html>
