@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Via TV — White Label &amp; Identidade do Provedor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #09090b;
+      --bg-surface: #121216;
+      --bg-elevated: #18181f;
+      --bg-input: #0e0e12;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #8b5cf6;
+      --primary: #7c3aed;
+      --primary-hover: #8b5cf6;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --blue: #2563eb;
+      --red: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+    body {
+      margin: 0;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* ================= TOPBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 18, 22, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 13px; letter-spacing: -0.4px;
+    }
+
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-input); padding: 4px;
+      border-radius: 10px; border: 1px solid var(--border); flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none; color: var(--text-secondary);
+      padding: 7px 13px; border-radius: 7px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+    .nav-btn.subs { color: #34d399; }
+    .nav-btn.subs:hover { background: rgba(16, 185, 129, 0.14); }
+
+    /* ================= LAYOUT ================= */
+    .container {
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+
+    h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+
+    .step-tag {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+      background: rgba(124, 58, 237, 0.16); color: #c4b5fd;
+      border: 1px solid rgba(124, 58, 237, 0.35);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-primary); font-size: 13.5px; font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="color"] {
+      padding: 4px 6px; height: 40px; cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    button {
+      background: var(--primary); color: #fff; border: 1px solid transparent;
+      padding: 9px 15px; border-radius: var(--radius-sm); cursor: pointer;
+      font-weight: 600; font-size: 13px; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: var(--bg-elevated); border-color: var(--border); color: var(--text-primary); }
+    button.secondary:hover { background: #22222b; }
+    button.success { background: #059669; }
+    button.success:hover { background: var(--green); }
+    button.danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #f87171; padding: 6px 10px; font-size: 12px; }
+    button.danger:hover { background: rgba(239, 68, 68, 0.26); }
+
+    .status { padding: 11px 14px; border-radius: var(--radius-sm); margin-top: 12px; display: none; font-size: 13px; }
+    .status.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    .status.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    /* ================= PREVIEW IMAGENS ================= */
+    .asset-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 130px;
+      border-radius: 7px;
+      background: #09090b;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .preview-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .preview-frame.cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preview-placeholder {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* ================= SIMULADOR TV/APP ================= */
+    .app-mockup {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b0b0f;
+      position: relative;
+    }
+    .mockup-hero {
+      height: 190px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .mockup-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9,9,11,0.92) 0%, rgba(9,9,11,0.45) 60%, rgba(9,9,11,0.8) 100%);
+    }
+    .mockup-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .mockup-logo {
+      height: 52px;
+      max-width: 150px;
+      object-fit: contain;
+      background: rgba(0,0,0,0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* ================= TABELA ================= */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--bg-elevated); color: var(--text-secondary); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    /* ================= LOGIN ================= */
+    #loginScreen {
+      max-width: 390px; margin: 90px auto; background: var(--bg-surface);
+      padding: 32px 28px; border-radius: var(--radius-lg); border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    #loginError { color: #f87171; font-size: 12.5px; margin-top: 10px; display: none; }
+    #painelPrincipal { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <div class="brand-badge">VTV</div>
+    <div>
+      <h1>Via TV — White Label &amp; Provedores</h1>
+      <div class="brand-sub">Gestão Multi-Tenant • Logos, Banners, Cores e Suporte</div>
+    </div>
+  </div>
+
+  <nav id="menuModulos" class="nav-links" style="display:none;">
+    <a href="provedor.html" class="nav-btn active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      Provedores (White Label)
+    </a>
+    <a href="index.html" class="nav-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+      Canais ao Vivo
+    </a>
+    <a href="vod.html" class="nav-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/></svg>
+      Filmes &amp; Séries (VOD)
+    </a>
+    <a href="assinantes.html" class="nav-btn subs">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Central de Assinantes
+    </a>
+  </nav>
+
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="btnBloquear" class="secondary" style="display:none; padding: 7px 12px; font-size: 12.5px;" onclick="bloquearPainel()">Bloquear</button>
+  </div>
+</header>
+
+<div id="loginScreen">
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px;">
+    <div class="brand-badge">VTV</div>
+    <div>
+      <h2 style="margin:0;">Acesso Restrito</h2>
+      <span style="font-size:12px; color:var(--text-muted);">Administração White Label</span>
+    </div>
+  </div>
+  <p style="color:var(--text-secondary); font-size:13px; margin:0 0 20px;">Digite a senha administrativa para configurar provedores parceiros.</p>
+  <form onsubmit="verificarSenha(event)">
+    <label for="senhaInput">Senha Administrativa</label>
+    <input type="password" id="senhaInput" placeholder="••••••••" required autofocus style="letter-spacing: 3px;" />
+    <button type="submit" style="width: 100%; margin-top: 14px; padding: 11px;">Autenticar</button>
+  </form>
+  <div id="loginError">Senha incorreta. Tente novamente.</div>
+</div>
+
+<div id="painelPrincipal" class="container">
+
+  <!-- SELETOR DO PROVEDOR ATIVO (TENANT) -->
+  <div class="card" style="border-left: 4px solid var(--primary);">
+    <div class="section-header">
+      <h2>
+        <span class="step-tag">TENANT</span>
+        Selecionar ou Criar Provedor Parceiro
+      </h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="secondary" onclick="carregarProvedoresMestre()">Atualizar Lista</button>
+        <button class="success" onclick="publicarConfigProvedor()">Publicar Identidade no GitHub</button>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div>
+        <label>Provedores Cadastrados</label>
+        <select id="selectProvedor" onchange="selecionarProvedorDaLista()">
+          <option value="">-- Novo Provedor / Digitar Código --</option>
+        </select>
+      </div>
+      <div>
+        <label>Código Único (Tenant ID)</label>
+        <input type="text" id="tenantId" placeholder="ex: viatelecom ou portalconexao" oninput="normalizarTenantId(); atualizarPreview();" />
+      </div>
+      <div>
+        <label>Nome Comercial do Provedor</label>
+        <input type="text" id="provNome" placeholder="Ex: Via Telecom TV" oninput="atualizarPreview()" />
+      </div>
+      <div>
+        <label>Status do Provedor no Sistema</label>
+        <select id="provAtivo" onchange="atualizarPreview()">
+          <option value="true">Ativo (Liberado no App)</option>
+          <option value="false">Bloqueado / Suspenso</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 14px;">
+      <div>
+        <label>Usuário GitHub</label>
+        <input type="text" id="ghUser" placeholder="alexssmelo" />
+      </div>
+      <div>
+        <label>Repositório</label>
+        <input type="text" id="ghRepo" value="via-tv" />
+      </div>
+      <div>
+        <label>Token de Acesso (PAT)</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" onchange="salvarCredenciaisLocais()" />
+      </div>
+    </div>
+
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <!-- PRÉ-VISUALIZAÇÃO EM TEMPO REAL DO APP -->
+  <div class="card">
+    <div class="section-header">
+      <h2>
+        <span class="step-tag">PREVIEW</span>
+        Pré-visualização no Aplicativo (TV Box &amp; Celular)
+      </h2>
+      <span id="previewTenantPath" style="font-size: 12px; color: var(--text-muted); font-family: monospace;">tenants/viatelecom/config.json</span>
+    </div>
+
+    <div class="app-mockup" id="appMockup">
+      <div class="mockup-hero" id="mockupHero">
+        <div class="mockup-content">
+          <img id="mockupLogoImg" class="mockup-logo" src="https://via.placeholder.com/150x50/18181f/a1a1aa?text=LOGO+PROVEDOR" alt="Logo" />
+          <div style="flex: 1;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong id="mockupNome" style="font-size: 18px; color: #fff;">Via Telecom TV</strong>
+              <span id="mockupStatusBadge" class="badge badge-ok">Ativo</span>
+            </div>
+            <div id="mockupSlogan" style="font-size: 13px; color: #d4d4d8; margin-top: 2px;">A melhor programação na sua fibra óptica</div>
+            <div style="margin-top: 10px; display: flex; gap: 8px;">
+              <span id="mockupBtnPrimario" style="background: #7c3aed; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">Assistir Agora</span>
+              <span style="background: rgba(255,255,255,0.12); color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 12px;">Suporte WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD DE IMAGENS (LOGO, BANNER PRINCIPAL, FUNDO LOGIN) -->
+  <div class="card">
+    <div class="section-header">
+      <h2>
+        <span class="step-tag">01</span>
+        Identidade Visual &amp; Upload de Imagens
+      </h2>
+    </div>
+
+    <div class="grid-3">
+      <!-- LOGO -->
+      <div class="asset-box">
+        <label style="margin:0;">Logotipo do Provedor (PNG Transparente)</label>
+        <div class="preview-frame">
+          <img id="prevLogo" src="" style="display:none;" />
+          <div id="placeLogo" class="preview-placeholder">Nenhuma logo enviada<br>Recomendado: 512x180 PNG</div>
+        </div>
+        <input type="text" id="logoUrl" placeholder="URL da logo..." oninput="atualizarPreview()" />
+        <input type="file" accept="image/*" onchange="uploadAssetProvedor(this, 'logo', 'logoUrl')" />
+      </div>
+
+      <!-- BANNER PRINCIPAL -->
+      <div class="asset-box">
+        <label style="margin:0;">Banner Principal da Home (Destaque)</label>
+        <div class="preview-frame cover">
+          <img id="prevBanner" src="" style="display:none;" />
+          <div id="placeBanner" class="preview-placeholder">Nenhum banner enviado<br>Recomendado: 1920x600 JPG/WebP</div>
+        </div>
+        <input type="text" id="bannerUrl" placeholder="URL do banner principal..." oninput="atualizarPreview()" />
+        <input type="file" accept="image/*" onchange="uploadAssetProvedor(this, 'banner_home', 'bannerUrl')" />
+      </div>
+
+      <!-- FUNDO TELA DE LOGIN -->
+      <div class="asset-box">
+        <label style="margin:0;">Imagem de Fundo da Tela de Login</label>
+        <div class="preview-frame cover">
+          <img id="prevLoginBg" src="" style="display:none;" />
+          <div id="placeLoginBg" class="preview-placeholder">Nenhum fundo enviado<br>Recomendado: 1920x1080 JPG</div>
+        </div>
+        <input type="text" id="loginBgUrl" placeholder="URL do fundo de login..." oninput="atualizarPreview()" />
+        <input type="file" accept="image/*" onchange="uploadAssetProvedor(this, 'bg_login', 'loginBgUrl')" />
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-top: 16px;">
+      <div>
+        <label>Slogan / Frase de Boas-Vindas</label>
+        <input type="text" id="provSlogan" placeholder="Ex: Entretenimento completo para sua família" oninput="atualizarPreview()" />
+      </div>
+      <div>
+        <label>Cor Primária (Botões e Destaques)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="color" id="corPrimaria" value="#7c3aed" style="width: 56px;" oninput="document.getElementById('corPrimariaHex').value = this.value; atualizarPreview();" />
+          <input type="text" id="corPrimariaHex" value="#7c3aed" oninput="document.getElementById('corPrimaria').value = this.value; atualizarPreview();" />
+        </div>
+      </div>
+      <div>
+        <label>Cor Secundária (Cartões / Menus)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="color" id="corSecundaria" value="#18181f" style="width: 56px;" oninput="document.getElementById('corSecundariaHex').value = this.value; atualizarPreview();" />
+          <input type="text" id="corSecundariaHex" value="#18181f" oninput="document.getElementById('corSecundaria').value = this.value; atualizarPreview();" />
+        </div>
+      </div>
+      <div>
+        <label>WhatsApp de Suporte (com DDD)</label>
+        <input type="text" id="provWhatsapp" placeholder="Ex: 5591999999999" />
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 14px;">
+      <div>
+        <label>Site Oficial do Provedor</label>
+        <input type="url" id="provSite" placeholder="https://www.provedor.com.br" />
+      </div>
+      <div>
+        <label>Mensagem de Bloqueio / Suspensão</label>
+        <input type="text" id="provMsgBloqueio" value="Seu acesso está temporariamente suspenso. Entre em contato com o suporte do provedor." />
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNERS ROTATIVOS / PROMOÇÕES DO PROVEDOR -->
+  <div class="card">
+    <div class="section-header">
+      <h2>
+        <span class="step-tag">02</span>
+        Banners Promocionais Rotativos (Avisos, Planos &amp; Novidades)
+      </h2>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <label>Título do Banner</label>
+        <input type="text" id="promoTitulo" placeholder="Ex: Indique um amigo e ganhe 1 mês grátis" />
+      </div>
+      <div>
+        <label>Imagem do Banner (Upload ou URL)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="promoImgUrl" placeholder="https://..." />
+          <input type="file" accept="image/*" style="width: 135px;" onchange="uploadAssetProvedor(this, 'promo_' + Date.now(), 'promoImgUrl')" />
+        </div>
+      </div>
+      <div>
+        <label>Link de Ação (WhatsApp / Site / Opcional)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="url" id="promoLink" placeholder="https://wa.me/55..." />
+          <button style="white-space: nowrap;" onclick="adicionarBannerPromo()">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Prévia</th>
+            <th>Título</th>
+            <th>Link de Destino</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaBannersPromo"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const SENHA_PAINEL = "2026";
+  let listaProvedores = [];
+  let provedoresMestreSha = null;
+  let configProvedorSha = null;
+  let bannersRotativos = [];
+
+  window.onload = () => {
+    if (sessionStorage.getItem('viatv_auth') === 'ok') {
+      liberarPainel();
+    }
+  };
+
+  function verificarSenha(event) {
+    event.preventDefault();
+    if (document.getElementById('senhaInput').value === SENHA_PAINEL) {
+      sessionStorage.setItem('viatv_auth', 'ok');
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('senhaInput').value = '';
+      liberarPainel();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function liberarPainel() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('painelPrincipal').style.display = 'grid';
+    document.getElementById('btnBloquear').style.display = 'inline-flex';
+    document.getElementById('menuModulos').style.display = 'flex';
+
+    const savedToken = localStorage.getItem('viatv_token') || localStorage.getItem('viatv_gh_token') || '';
+    document.getElementById('ghUser').value = localStorage.getItem('viatv_user') || 'alexssmelo';
+    document.getElementById('ghRepo').value = localStorage.getItem('viatv_repo') || 'via-tv';
+    document.getElementById('ghToken').value = savedToken;
+
+    const savedTenant = localStorage.getItem('viatv_tenant') || 'viatelecom';
+    document.getElementById('tenantId').value = savedTenant;
+
+    if (document.getElementById('ghUser').value && savedToken) {
+      carregarProvedoresMestre().then(() => {
+        carregarConfigProvedor(savedTenant);
+      });
+    }
+    atualizarPreview();
+  }
+
+  function bloquearPainel() {
+    sessionStorage.removeItem('viatv_auth');
+    document.getElementById('painelPrincipal').style.display = 'none';
+    document.getElementById('btnBloquear').style.display = 'none';
+    document.getElementById('menuModulos').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'block';
+  }
+
+  function salvarCredenciaisLocais() {
+    const token = document.getElementById('ghToken').value.trim();
+    localStorage.setItem('viatv_user', document.getElementById('ghUser').value.trim());
+    localStorage.setItem('viatv_repo', document.getElementById('ghRepo').value.trim());
+    localStorage.setItem('viatv_token', token);
+    localStorage.setItem('viatv_gh_token', token);
+  }
+
+  function normalizarTenantId() {
+    const input = document.getElementById('tenantId');
+    input.value = input.value.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (input.value) {
+      localStorage.setItem('viatv_tenant', input.value);
+    }
+  }
+
+  function getHeaders() {
+    return {
+      'Authorization': `token ${document.getElementById('ghToken').value.trim()}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  function showStatus(msg, isError = false) {
+    const box = document.getElementById('statusBox');
+    box.textContent = msg;
+    box.className = 'status ' + (isError ? 'err' : 'ok');
+  }
+
+  function atualizarPreview() {
+    const tenant = document.getElementById('tenantId').value.trim() || 'viatelecom';
+    const nome = document.getElementById('provNome').value.trim() || 'Via Telecom TV';
+    const slogan = document.getElementById('provSlogan').value.trim() || 'A melhor programação na sua fibra óptica';
+    const ativo = document.getElementById('provAtivo').value === 'true';
+    const corPrimaria = document.getElementById('corPrimariaHex').value.trim() || '#7c3aed';
+    const logo = document.getElementById('logoUrl').value.trim();
+    const banner = document.getElementById('bannerUrl').value.trim();
+    const loginBg = document.getElementById('loginBgUrl').value.trim();
+
+    document.getElementById('previewTenantPath').textContent = `tenants/${tenant}/config.json`;
+    document.getElementById('mockupNome').textContent = nome;
+    document.getElementById('mockupSlogan').textContent = slogan;
+    document.getElementById('mockupBtnPrimario').style.background = corPrimaria;
+
+    const badge = document.getElementById('mockupStatusBadge');
+    badge.textContent = ativo ? 'Ativo' : 'Suspenso';
+    badge.className = 'badge ' + (ativo ? 'badge-ok' : 'badge-err');
+
+    // Preview Logo
+    const prevLogo = document.getElementById('prevLogo');
+    const placeLogo = document.getElementById('placeLogo');
+    if (logo) {
+      prevLogo.src = logo;
+      prevLogo.style.display = 'block';
+      placeLogo.style.display = 'none';
+      document.getElementById('mockupLogoImg').src = logo;
+    } else {
+      prevLogo.style.display = 'none';
+      placeLogo.style.display = 'block';
+      document.getElementById('mockupLogoImg').src = 'https://via.placeholder.com/150x50/18181f/a1a1aa?text=LOGO';
+    }
+
+    // Preview Banner Principal
+    const prevBanner = document.getElementById('prevBanner');
+    const placeBanner = document.getElementById('placeBanner');
+    const hero = document.getElementById('mockupHero');
+    if (banner) {
+      prevBanner.src = banner;
+      prevBanner.style.display = 'block';
+      placeBanner.style.display = 'none';
+      hero.style.backgroundImage = `url('${banner}')`;
+    } else {
+      prevBanner.style.display = 'none';
+      placeBanner.style.display = 'block';
+      hero.style.backgroundImage = 'none';
+    }
+
+    // Preview Fundo Login
+    const prevLoginBg = document.getElementById('prevLoginBg');
+    const placeLoginBg = document.getElementById('placeLoginBg');
+    if (loginBg) {
+      prevLoginBg.src = loginBg;
+      prevLoginBg.style.display = 'block';
+      placeLoginBg.style.display = 'none';
+    } else {
+      prevLoginBg.style.display = 'none';
+      placeLoginBg.style.display = 'block';
+    }
+  }
+
+  async function uploadAssetProvedor(input, assetName, targetInputId) {
+    const file = input.files[0];
+    if (!file) return;
+    salvarCredenciaisLocais();
+
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    const tenant = document.getElementById('tenantId').value.trim();
+
+    if (!user || !repo || !token || !tenant) {
+      return showStatus('Preencha o Código Único do Provedor e o Token GitHub antes de enviar imagens.', true);
+    }
+
+    showStatus(`Enviando imagem (${assetName}) para tenants/${tenant}/assets/...`);
+    const ext = file.name.split('.').pop().toLowerCase() || 'png';
+    const path = `tenants/${tenant}/assets/${assetName}_${Date.now()}.${ext}`;
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64Content = reader.result.split(',')[1];
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify({
+          message: `Upload asset ${assetName} (${tenant})`,
+          content: base64Content
+        })
+      });
+
+      if (res.ok) {
+        const publicUrl = `https://${user}.github.io/${repo}/${path}`;
+        document.getElementById(targetInputId).value = publicUrl;
+        atualizarPreview();
+        showStatus('Imagem enviada e vinculada com sucesso! Clique em "Publicar Identidade no GitHub" para salvar.');
+      } else {
+        showStatus('Erro ao enviar imagem para o GitHub. Verifique as permissões do Token.', true);
+      }
+      input.value = '';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function adicionarBannerPromo() {
+    const titulo = document.getElementById('promoTitulo').value.trim();
+    const imagem_url = document.getElementById('promoImgUrl').value.trim();
+    const acao_link = document.getElementById('promoLink').value.trim();
+
+    if (!imagem_url) {
+      return showStatus('Informe a imagem do banner promocional antes de adicionar.', true);
+    }
+
+    bannersRotativos.push({
+      titulo: titulo || 'Destaque do Provedor',
+      imagem_url,
+      acao_link
+    });
+
+    document.getElementById('promoTitulo').value = '';
+    document.getElementById('promoImgUrl').value = '';
+    document.getElementById('promoLink').value = '';
+    renderBannersPromo();
+  }
+
+  function removerBannerPromo(idx) {
+    bannersRotativos.splice(idx, 1);
+    renderBannersPromo();
+  }
+
+  function renderBannersPromo() {
+    const tbody = document.getElementById('tabelaBannersPromo');
+    if (!bannersRotativos.length) {
+      tbody.innerHTML = `<tr><td colspan="4" style="color: var(--text-muted); text-align: center; padding: 18px;">Nenhum banner promocional cadastrado para este provedor.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = bannersRotativos.map((b, i) => `
+      <tr>
+        <td><img src="${b.imagem_url}" style="width: 96px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);" /></td>
+        <td style="font-weight: 600;">${b.titulo}</td>
+        <td style="color: var(--text-secondary); font-size: 12.5px;">${b.acao_link || '—'}</td>
+        <td><button class="danger" onclick="removerBannerPromo(${i})">Remover</button></td>
+      </tr>
+    `).join('');
+  }
+
+  async function carregarProvedoresMestre() {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    if (!user || !repo) return;
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/provedores.json`, { headers: getHeaders() });
+      if (res.status === 404) {
+        listaProvedores = [];
+        provedoresMestreSha = null;
+        atualizarSelectProvedores();
+        return;
+      }
+      const data = await res.json();
+      provedoresMestreSha = data.sha;
+      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      const parsed = JSON.parse(decoded);
+      listaProvedores = parsed.providers || [];
+      atualizarSelectProvedores();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function atualizarSelectProvedores() {
+    const sel = document.getElementById('selectProvedor');
+    const atual = document.getElementById('tenantId').value.trim();
+    sel.innerHTML = `<option value="">-- Novo Provedor / Digitar Código --</option>` +
+      listaProvedores.map(p => `<option value="${p.tenant_id}" ${p.tenant_id === atual ? 'selected' : ''}>${p.nome_provedor} (${p.tenant_id}) — ${p.ativo ? 'Ativo' : 'Bloqueado'}</option>`).join('');
+  }
+
+  function selecionarProvedorDaLista() {
+    const tenant = document.getElementById('selectProvedor').value;
+    if (!tenant) {
+      configProvedorSha = null;
+      return;
+    }
+    document.getElementById('tenantId').value = tenant;
+    localStorage.setItem('viatv_tenant', tenant);
+    carregarConfigProvedor(tenant);
+  }
+
+  async function carregarConfigProvedor(tenant) {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    if (!user || !repo || !tenant) return;
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/tenants/${tenant}/config.json`, { headers: getHeaders() });
+      if (res.status === 404) {
+        configProvedorSha = null;
+        bannersRotativos = [];
+        renderBannersPromo();
+        atualizarPreview();
+        return showStatus(`Novo provedor "${tenant}". Preencha os dados e clique em Publicar Identidade no GitHub.`);
+      }
+
+      const data = await res.json();
+      configProvedorSha = data.sha;
+      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      const cfg = JSON.parse(decoded);
+
+      document.getElementById('provNome').value = cfg.nome_provedor || '';
+      document.getElementById('provAtivo').value = cfg.ativo !== false ? 'true' : 'false';
+      document.getElementById('provSlogan').value = cfg.slogan || '';
+
+      const idv = cfg.identidade_visual || {};
+      document.getElementById('logoUrl').value = idv.logo_url || '';
+      document.getElementById('bannerUrl').value = idv.banner_principal_url || '';
+      document.getElementById('loginBgUrl').value = idv.fundo_login_url || '';
+
+      const cor1 = idv.cor_primaria || '#7c3aed';
+      const cor2 = idv.cor_secundaria || '#18181f';
+      document.getElementById('corPrimaria').value = cor1;
+      document.getElementById('corPrimariaHex').value = cor1;
+      document.getElementById('corSecundaria').value = cor2;
+      document.getElementById('corSecundariaHex').value = cor2;
+
+      const sup = cfg.suporte || {};
+      document.getElementById('provWhatsapp').value = sup.whatsapp || '';
+      document.getElementById('provSite').value = sup.site || '';
+      document.getElementById('provMsgBloqueio').value = sup.mensagem_bloqueio || '';
+
+      bannersRotativos = Array.isArray(cfg.banners_rotativos) ? cfg.banners_rotativos : [];
+      renderBannersPromo();
+      atualizarPreview();
+      showStatus(`Configuração do provedor "${cfg.nome_provedor || tenant}" carregada.`);
+    } catch (e) {
+      showStatus('Erro ao carregar configuração do provedor: ' + e.message, true);
+    }
+  }
+
+  async function publicarConfigProvedor() {
+    salvarCredenciaisLocais();
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    const tenant = document.getElementById('tenantId').value.trim();
+    const nome = document.getElementById('provNome').value.trim();
+
+    if (!user || !repo || !token) return showStatus('Preencha Usuário, Repositório e Token GitHub.', true);
+    if (!tenant || !nome) return showStatus('Informe o Código Único (Tenant ID) e o Nome Comercial do Provedor.', true);
+
+    showStatus(`Publicando identidade visual de ${nome}...`);
+    const ativo = document.getElementById('provAtivo').value === 'true';
+
+    const configPayload = {
+      tenant_id: tenant,
+      ativo,
+      nome_provedor: nome,
+      slogan: document.getElementById('provSlogan').value.trim(),
+      updated_at: new Date().toISOString(),
+      identidade_visual: {
+        logo_url: document.getElementById('logoUrl').value.trim(),
+        banner_principal_url: document.getElementById('bannerUrl').value.trim(),
+        fundo_login_url: document.getElementById('loginBgUrl').value.trim(),
+        cor_primaria: document.getElementById('corPrimariaHex').value.trim(),
+        cor_secundaria: document.getElementById('corSecundariaHex').value.trim()
+      },
+      banners_rotativos: bannersRotativos,
+      suporte: {
+        whatsapp: document.getElementById('provWhatsapp').value.trim(),
+        site: document.getElementById('provSite').value.trim(),
+        mensagem_bloqueio: document.getElementById('provMsgBloqueio').value.trim()
+      }
+    };
+
+    const base64Config = btoa(unescape(encodeURIComponent(JSON.stringify(configPayload, null, 2))));
+    const bodyConfig = {
+      message: `Atualiza identidade visual do provedor ${tenant}`,
+      content: base64Config
+    };
+    if (configProvedorSha) bodyConfig.sha = configProvedorSha;
+
+    const resConfig = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/tenants/${tenant}/config.json`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(bodyConfig)
+    });
+
+    if (!resConfig.ok) {
+      return showStatus('Falha ao salvar config.json do provedor. Verifique o Token.', true);
+    }
+
+    const savedData = await resConfig.json();
+    configProvedorSha = savedData.content.sha;
+
+    // Atualiza também o catálogo mestre provedores.json
+    const idx = listaProvedores.findIndex(p => p.tenant_id === tenant);
+    const resumoProvedor = {
+      tenant_id: tenant,
+      nome_provedor: nome,
+      ativo,
+      logo_url: configPayload.identidade_visual.logo_url,
+      config_url: `https://${user}.github.io/${repo}/tenants/${tenant}/config.json`
+    };
+    if (idx >= 0) listaProvedores[idx] = resumoProvedor;
+    else listaProvedores.push(resumoProvedor);
+
+    const base64Mestre = btoa(unescape(encodeURIComponent(JSON.stringify({
+      updated_at: new Date().toISOString(),
+      providers: listaProvedores
+    }, null, 2))));
+
+    const bodyMestre = {
+      message: `Atualiza catálogo mestre de provedores (${tenant})`,
+      content: base64Mestre
+    };
+    if (provedoresMestreSha) bodyMestre.sha = provedoresMestreSha;
+
+    const resMestre = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/provedores.json`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(bodyMestre)
+    });
+
+    if (resMestre.ok) {
+      const dataMestre = await resMestre.json();
+      provedoresMestreSha = dataMestre.content.sha;
+    }
+
+    atualizarSelectProvedores();
+    localStorage.setItem('viatv_tenant', tenant);
+    showStatus(`Provedor "${nome}" (${tenant}) publicado com sucesso! Ao navegar para Canais, VOD ou Assinantes, esse provedor já estará selecionado.`);
+  }
+</script>
+</body>
+</html>
