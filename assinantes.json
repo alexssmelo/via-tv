@@ -1,0 +1,17 @@
+{
+  "requireLogin": true,
+  "subscribers": [
+    {
+      "code": "VIA2026",
+      "name": "Assinante Teste",
+      "expires": "2027-12-31",
+      "active": true
+    },
+    {
+      "code": "alex:1234",
+      "name": "Alex Melo",
+      "expires": "2027-12-31",
+      "active": true
+    }
+  ]
+}
