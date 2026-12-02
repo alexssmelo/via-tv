@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Via TV - Painel Gerenciador de Canais</title>
+  <title>Via TV - Painel Gerenciador e Monitoramento</title>
   <style>
     :root {
       --primary: #5E239D;
@@ -13,6 +13,7 @@
       --text: #FFFFFF;
       --muted: #AAAAAA;
       --green: #00A859;
+      --yellow: #F59E0B;
       --blue: #1E3A8A;
       --red: #E53935;
     }
@@ -27,12 +28,13 @@
     }
     header h1 { margin: 0; font-size: 1.4rem; color: #fff; }
     header span { color: #B388FF; font-weight: bold; }
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
     .card { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid #2c2c2c; }
     h2 { margin-top: 0; font-size: 1.1rem; color: #D1C4E9; border-bottom: 1px solid #333; padding-bottom: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
@@ -41,34 +43,44 @@
     textarea { resize: vertical; min-height: 92px; font-family: monospace; font-size: 0.85rem; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); }
     button {
-      background: var(--primary); color: #fff; border: none; padding: 10px 18px;
-      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.95rem;
+      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem;
       transition: 0.2s;
     }
     button:hover { background: var(--primary-light); }
     button.secondary { background: #333; }
-    button.edit { background: #1E3A8A; padding: 6px 10px; font-size: 0.8rem; margin-right: 4px; }
+    button.success { background: var(--green); }
+    button.warning { background: #B45309; }
+    button.edit { background: #1E3A8A; padding: 6px 10px; font-size: 0.8rem; }
     button.danger { background: var(--red); padding: 6px 10px; font-size: 0.8rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; }
     th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2c2c2c; vertical-align: middle; }
     th { color: var(--muted); font-size: 0.85rem; }
-    .logo-preview { width: 42px; height: 42px; object-fit: contain; background: #000; border-radius: 6px; padding: 2px; }
+    .logo-preview { width: 40px; height: 40px; object-fit: contain; background: #000; border-radius: 6px; padding: 2px; }
     .badge {
-      display: inline-block; background: rgba(179, 136, 255, 0.18); color: #D1C4E9;
-      border: 1px solid #7B1FA2; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: bold;
+      display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 0.78rem; font-weight: bold;
     }
+    .badge-ok { background: rgba(0, 168, 89, 0.2); color: #4ADE80; border: 1px solid var(--green); }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #FBBF24; border: 1px solid var(--yellow); }
+    .badge-err { background: rgba(229, 57, 53, 0.2); color: #F87171; border: 1px solid var(--red); }
+    .badge-muted { background: #2a2a2a; color: #aaa; border: 1px solid #444; }
+    .row-disabled { opacity: 0.5; background: rgba(229, 57, 53, 0.06); }
     .status { padding: 10px; border-radius: 6px; margin-top: 10px; display: none; font-size: 0.9rem; }
     .status.ok { display: block; background: rgba(0, 168, 89, 0.2); border: 1px solid var(--green); }
     .status.err { display: block; background: rgba(229, 57, 53, 0.2); border: 1px solid var(--red); }
 
+    .stat-box {
+      background: #151515; border: 1px solid #2e2e2e; border-radius: 8px; padding: 14px; text-align: center;
+    }
+    .stat-box .num { font-size: 1.7rem; font-weight: 800; color: #fff; }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .progress-wrap { width: 100%; background: #141414; border-radius: 6px; height: 10px; margin-top: 10px; overflow: hidden; display: none; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green)); width: 0%; transition: width 0.2s; }
+
     #loginScreen {
-      max-width: 400px;
-      margin: 80px auto;
-      background: var(--card);
-      padding: 28px;
-      border-radius: 12px;
-      border: 1px solid #333;
-      text-align: center;
+      max-width: 400px; margin: 80px auto; background: var(--card); padding: 28px;
+      border-radius: 12px; border: 1px solid #333; text-align: center;
     }
     #loginScreen h2 { border: none; margin-bottom: 6px; font-size: 1.3rem; color: #fff; }
     #loginScreen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
@@ -79,7 +91,7 @@
 <body>
 
 <header>
-  <h1>VIA <span>TV</span> — Painel de Canais</h1>
+  <h1>VIA <span>TV</span> — Painel & Monitoramento</h1>
   <div style="display: flex; align-items: center; gap: 12px;">
     <small style="color:#aaa;">Via Telecom</small>
     <button id="btnBloquear" class="secondary" style="display:none; padding: 6px 12px; font-size: 0.8rem;" onclick="bloquearPainel()">Bloquear Painel</button>
@@ -88,7 +100,7 @@
 
 <div id="loginScreen">
   <h2>Acesso Restrito</h2>
-  <p>Digite a senha administrativa para gerenciar os canais do Via TV.</p>
+  <p>Digite a senha administrativa para gerenciar e monitorar o Via TV.</p>
   <form onsubmit="verificarSenha(event)">
     <input type="password" id="senhaInput" placeholder="Digite a senha..." required autofocus style="text-align: center; font-size: 1.1rem; letter-spacing: 2px;" />
     <button type="submit" style="width: 100%; margin-top: 14px;">Entrar no Painel</button>
@@ -97,6 +109,41 @@
 </div>
 
 <div id="painelPrincipal" class="container">
+
+  <!-- MONITORAMENTO DE AUDIÊNCIA EM TEMPO REAL -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <h2 style="border:none; margin:0;">Monitoramento ao Vivo (Canais Assistidos Agora)</h2>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <input type="url" id="telemetryUrl" placeholder="URL API Telemetria (ex: http://seu-servidor:5050/api/viatv ou Firebase)" style="width: 340px; padding: 7px 10px; font-size: 0.85rem;" />
+        <button class="secondary" style="padding: 7px 12px;" onclick="atualizarMonitoramento()">Atualizar Agora</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-top: 14px;">
+      <div class="stat-box">
+        <div class="num" id="statViewers" style="color:#4ADE80;">0</div>
+        <div class="lbl">Aparelhos Assistindo Agora</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statAtivos">0</div>
+        <div class="lbl">Canais Ativos no App</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statOffline" style="color:#F87171;">0</div>
+        <div class="lbl">Canais Offline / Desativados</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statTopCanal" style="font-size: 1.1rem; padding-top: 6px; color:#D1C4E9;">—</div>
+        <div class="lbl">Canal Mais Assistido</div>
+      </div>
+    </div>
+
+    <div id="liveViewersList" style="margin-top: 12px; font-size: 0.9rem; color: #ccc;">
+      Configure uma URL de telemetria (servidor Flask ou Firebase) para visualizar quais canais os clientes estão assistindo em tempo real.
+    </div>
+  </div>
+
   <!-- 1. Configuração GitHub -->
   <div class="card">
     <h2>1. Configuração do Servidor (GitHub)</h2>
@@ -123,7 +170,7 @@
 
   <!-- 2. Importar Lista .M3U Existente -->
   <div class="card">
-    <h2>2. Importar Lista .M3U Existente (Arquivo do PC ou URL)</h2>
+    <h2>2. Importar Lista .M3U e Verificar Saúde dos Links</h2>
     <div class="grid-2">
       <div>
         <label>Subir arquivo .m3u / .m3u8 do computador</label>
@@ -137,21 +184,33 @@
         </div>
       </div>
     </div>
-    <div style="margin-top: 10px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+    <div style="margin-top: 12px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
       <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
         <input type="checkbox" id="agruparDuplicados" checked style="width: auto;" />
-        Agrupar canais com mesmo nome como redundância automática
+        Agrupar canais repetidos como redundância
+      </label>
+      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
+        <input type="checkbox" id="verificarAoImportar" checked style="width: auto;" />
+        Verificar links automaticamente ao importar
+      </label>
+      <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; color: #FBBF24;">
+        <input type="checkbox" id="autoDesativarOffline" checked style="width: auto;" />
+        Desativar automaticamente os que não respondem
       </label>
       <label style="display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;">
         <input type="checkbox" id="substituirLista" style="width: auto;" />
         Substituir lista atual
       </label>
     </div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div id="importReportBox" class="status"></div>
   </div>
 
-  <!-- 3. Adicionar / Editar Canal com Redundância -->
+  <!-- 3. Adicionar / Editar Canal -->
   <div class="card">
-    <h2 id="formTitle">3. Adicionar Canal (Com Links de Redundância)</h2>
+    <h2 id="formTitle">3. Adicionar / Editar Canal (Com Redundância)</h2>
     <input type="hidden" id="editIndex" value="-1" />
     <div class="grid-3">
       <div>
@@ -177,8 +236,8 @@
     </div>
     <div class="grid-2" style="margin-top: 12px;">
       <div>
-        <label>URLs do Stream — Cole 1 link por linha (Ordem de Redundância: 1º Principal, 2º Backup, 3º Backup...)</label>
-        <textarea id="chUrls" placeholder="http://servidor1.com/live/canal.m3u8&#10;http://servidor2.com/backup/canal.m3u8&#10;http://servidor3.com/backup2/canal.m3u8"></textarea>
+        <label>URLs do Stream — 1 link por linha (Ordem de Redundância)</label>
+        <textarea id="chUrls" placeholder="http://servidor1.com/live/canal.m3u8&#10;http://servidor2.com/backup/canal.m3u8"></textarea>
       </div>
       <div>
         <label>Logo do Canal (Subir imagem PNG/JPG ou colar URL)</label>
@@ -186,9 +245,10 @@
           <input type="text" id="chLogo" placeholder="URL da logo ou selecione arquivo ->" />
           <input type="file" id="logoFile" accept="image/*" style="width: 140px;" onchange="uploadLogo(this)" />
         </div>
-        <small style="color: #888; display: block; margin-top: 8px;">
-          Dica: Se o link 1 falhar no app, o Via TV pula automaticamente para o link 2, 3, etc.
-        </small>
+        <label style="display: flex; align-items: center; gap: 6px; margin-top: 12px; cursor: pointer;">
+          <input type="checkbox" id="chActive" checked style="width: auto;" />
+          Canal Ativo (visível no aplicativo dos clientes)
+        </label>
       </div>
     </div>
     <div style="margin-top: 14px; display: flex; gap: 10px;">
@@ -201,9 +261,11 @@
   <div class="card">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
       <h2 style="border:none; margin:0;">4. Canais Cadastrados (<span id="totalCanais">0</span>)</h2>
-      <div style="display: flex; gap: 10px;">
-        <button class="danger" style="padding: 10px 14px; font-size: 0.9rem;" onclick="limparLista()">Limpar Lista</button>
-        <button onclick="publicarNoGitHub()">Salvar e Publicar no Servidor (GitHub)</button>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="warning" onclick="verificarTodosCanais()">Testar Todos os Links</button>
+        <button class="secondary" onclick="removerTodosOffline()">Excluir Offline</button>
+        <button class="danger" style="padding: 10px 14px; font-size: 0.9rem;" onclick="limparLista()">Limpar Tudo</button>
+        <button class="success" onclick="publicarNoGitHub()">Salvar e Publicar no Servidor</button>
       </div>
     </div>
     <table>
@@ -213,7 +275,8 @@
           <th>Logo</th>
           <th>Canal</th>
           <th>Categoria</th>
-          <th>Redundância</th>
+          <th>Status / Redundância</th>
+          <th>Assistindo</th>
           <th>Ação</th>
         </tr>
       </thead>
@@ -226,6 +289,7 @@
   const SENHA_PAINEL = "2026";
   let canais = [];
   let fileSha = null;
+  let viewersPorCanal = {};
 
   window.onload = () => {
     if (sessionStorage.getItem('viatv_auth') === 'ok') {
@@ -235,8 +299,7 @@
 
   function verificarSenha(event) {
     event.preventDefault();
-    const digitada = document.getElementById('senhaInput').value;
-    if (digitada === SENHA_PAINEL) {
+    if (document.getElementById('senhaInput').value === SENHA_PAINEL) {
       sessionStorage.setItem('viatv_auth', 'ok');
       document.getElementById('loginError').style.display = 'none';
       document.getElementById('senhaInput').value = '';
@@ -254,9 +317,12 @@
     document.getElementById('ghUser').value = localStorage.getItem('viatv_user') || '';
     document.getElementById('ghRepo').value = localStorage.getItem('viatv_repo') || 'via-tv';
     document.getElementById('ghToken').value = localStorage.getItem('viatv_token') || '';
+    document.getElementById('telemetryUrl').value = localStorage.getItem('viatv_telemetry') || '';
+
     if (document.getElementById('ghUser').value && document.getElementById('ghToken').value) {
       carregarDoGitHub();
     }
+    setInterval(atualizarMonitoramento, 15000);
   }
 
   function bloquearPainel() {
@@ -266,8 +332,8 @@
     document.getElementById('loginScreen').style.display = 'block';
   }
 
-  function showStatus(msg, isError = false) {
-    const box = document.getElementById('statusBox');
+  function showStatus(msg, isError = false, boxId = 'statusBox') {
+    const box = document.getElementById(boxId);
     box.textContent = msg;
     box.className = 'status ' + (isError ? 'err' : 'ok');
   }
@@ -276,13 +342,13 @@
     localStorage.setItem('viatv_user', document.getElementById('ghUser').value.trim());
     localStorage.setItem('viatv_repo', document.getElementById('ghRepo').value.trim());
     localStorage.setItem('viatv_token', document.getElementById('ghToken').value.trim());
+    localStorage.setItem('viatv_telemetry', document.getElementById('telemetryUrl').value.trim());
     showStatus('Configurações salvas no navegador!');
   }
 
   function getHeaders() {
-    const token = document.getElementById('ghToken').value.trim();
     return {
-      'Authorization': `token ${token}`,
+      'Authorization': `token ${document.getElementById('ghToken').value.trim()}`,
       'Accept': 'application/vnd.github.v3+json',
       'Content-Type': 'application/json'
     };
@@ -301,8 +367,86 @@
       group: c.group || 'Geral',
       url: urls[0] || '',
       urls: urls,
-      logo: c.logo || ''
+      logo: c.logo || '',
+      active: c.active !== false,
+      health: c.health || 'untested', // 'online' | 'partial' | 'offline' | 'untested'
+      okCount: c.okCount ?? urls.length
     };
+  }
+
+  // Testa se uma URL de stream responde dentro de 5 segundos
+  async function testarStreamUrl(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      // Se houver backend/proxy configurado na telemetria, tenta usar rota /check-stream
+      const telBase = document.getElementById('telemetryUrl').value.trim();
+      if (telBase && telBase.startsWith('http') && !telBase.includes('firebaseio.com')) {
+        const res = await fetch(`${telBase.replace(/\/$/, '')}/check?url=${encodeURIComponent(url)}`, {
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          return Boolean(data.online);
+        }
+      }
+
+      // Fallback direto pelo navegador
+      await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+      clearTimeout(timer);
+      return true;
+    } catch (e) {
+      clearTimeout(timer);
+      return false;
+    }
+  }
+
+  async function verificarTodosCanais(apenasNovos = false) {
+    if (!canais.length) return;
+    const autoDisable = document.getElementById('autoDesativarOffline').checked;
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    progressWrap.style.display = 'block';
+    progressBar.style.width = '0%';
+
+    let onlineTotal = 0;
+    let offlineTotal = 0;
+
+    for (let i = 0; i < canais.length; i++) {
+      const c = canais[i];
+      if (apenasNovos && c.health !== 'untested') continue;
+
+      let okUrls = [];
+      for (const u of c.urls) {
+        const ok = await testarStreamUrl(u);
+        if (ok) okUrls.push(u);
+      }
+
+      c.okCount = okUrls.length;
+      if (okUrls.length === 0) {
+        c.health = 'offline';
+        offlineTotal++;
+        if (autoDisable) c.active = false;
+      } else if (okUrls.length < c.urls.length) {
+        c.health = 'partial';
+        onlineTotal++;
+        if (autoDisable) {
+          c.urls = okUrls;
+          c.url = okUrls[0];
+        }
+      } else {
+        c.health = 'online';
+        onlineTotal++;
+      }
+
+      progressBar.style.width = Math.round(((i + 1) / canais.length) * 100) + '%';
+      renderTabela();
+    }
+
+    const msgAviso = `Verificação concluída: ${onlineTotal} canais respondendo e ${offlineTotal} sem resposta.` +
+      (autoDisable && offlineTotal > 0 ? ` Os ${offlineTotal} canais offline foram desativados automaticamente.` : '');
+    showStatus(msgAviso, offlineTotal > 0, 'importReportBox');
   }
 
   function parseM3uText(text) {
@@ -324,40 +468,31 @@
         currentGroup = (groupMatch && groupMatch[1].trim()) ? groupMatch[1].trim() : 'Geral';
       } else if (!line.startsWith('#')) {
         if (currentName) {
-          imported.push({
-            name: currentName,
-            group: currentGroup,
-            url: line,
-            logo: currentLogo
-          });
-          currentName = '';
-          currentLogo = '';
-          currentGroup = 'Geral';
+          imported.push({ name: currentName, group: currentGroup, url: line, logo: currentLogo });
+          currentName = ''; currentLogo = ''; currentGroup = 'Geral';
         }
       }
     }
     return imported;
   }
 
-  function aplicarImportacao(novosCanais) {
+  async function aplicarImportacao(novosCanais) {
     if (!novosCanais.length) {
-      return showStatus('Nenhum canal válido encontrado no arquivo .m3u.', true);
+      return showStatus('Nenhum canal válido encontrado no arquivo .m3u.', true, 'importReportBox');
     }
-    const substituir = document.getElementById('substituirLista').checked;
-    const agrupar = document.getElementById('agruparDuplicados').checked;
-    if (substituir) {
+    if (document.getElementById('substituirLista').checked) {
       canais = [];
     }
+    const agrupar = document.getElementById('agruparDuplicados').checked;
     let nextNum = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
 
     for (const item of novosCanais) {
       if (agrupar) {
         const existente = canais.find(c => c.name.toLowerCase() === item.name.toLowerCase());
         if (existente) {
-          if (!existente.urls.includes(item.url)) {
-            existente.urls.push(item.url);
-          }
+          if (!existente.urls.includes(item.url)) existente.urls.push(item.url);
           if (!existente.logo && item.logo) existente.logo = item.logo;
+          existente.health = 'untested';
           continue;
         }
       }
@@ -367,20 +502,28 @@
         group: item.group,
         url: item.url,
         urls: [item.url],
-        logo: item.logo
+        logo: item.logo,
+        active: true,
+        health: 'untested',
+        okCount: 1
       });
     }
+
     renderTabela();
-    showStatus(`Importação concluída! Total na tabela: ${canais.length} canais. Clique em "Salvar e Publicar".`);
+    if (document.getElementById('verificarAoImportar').checked) {
+      showStatus(`Importados ${novosCanais.length} registros. Verificando quais respondem...`, false, 'importReportBox');
+      await verificarTodosCanais(true);
+    } else {
+      showStatus(`${canais.length} canais na lista. Clique em "Salvar e Publicar".`, false, 'importReportBox');
+    }
   }
 
   function importarArquivoM3u(input) {
     const file = input.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      const parsed = parseM3uText(reader.result);
-      aplicarImportacao(parsed);
+    reader.onload = async () => {
+      await aplicarImportacao(parseM3uText(reader.result));
       input.value = '';
     };
     reader.readAsText(file, 'UTF-8');
@@ -388,16 +531,14 @@
 
   async function importarUrlM3u() {
     const url = document.getElementById('m3uUrlInput').value.trim();
-    if (!url) return showStatus('Cole a URL da lista .m3u primeiro.', true);
-    showStatus('Baixando lista .m3u...');
+    if (!url) return showStatus('Cole a URL da lista .m3u primeiro.', true, 'importReportBox');
+    showStatus('Baixando lista .m3u...', false, 'importReportBox');
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const text = await res.text();
-      const parsed = parseM3uText(text);
-      aplicarImportacao(parsed);
+      await aplicarImportacao(parseM3uText(await res.text()));
     } catch (e) {
-      showStatus('Erro ao baixar URL .m3u: ' + e.message, true);
+      showStatus('Erro ao baixar URL .m3u: ' + e.message, true, 'importReportBox');
     }
   }
 
@@ -407,13 +548,9 @@
     if (!user || !repo) return showStatus('Preencha usuário e repositório.', true);
 
     try {
-      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
-        headers: getHeaders()
-      });
+      const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, { headers: getHeaders() });
       if (res.status === 404) {
-        canais = [];
-        fileSha = null;
-        renderTabela();
+        canais = []; fileSha = null; renderTabela();
         return showStatus('Arquivo canais.json ainda não existe. Cadastre canais e clique em Publicar.');
       }
       const data = await res.json();
@@ -436,32 +573,24 @@
     const token = document.getElementById('ghToken').value.trim();
     if (!user || !repo || !token) return showStatus('Configure Usuário, Repositório e Token antes de subir imagens.', true);
 
-    showStatus('Enviando logo para o GitHub...');
     const reader = new FileReader();
     reader.onload = async () => {
       const base64Content = reader.result.split(',')[1];
       const safeName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '');
       const path = `logos/${safeName}`;
-
       let sha = null;
       const check = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, { headers: getHeaders() });
       if (check.ok) { const d = await check.json(); sha = d.sha; }
-
       const body = { message: `Upload logo ${safeName}`, content: base64Content };
       if (sha) body.sha = sha;
-
       const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${path}`, {
-        method: 'PUT',
-        headers: getHeaders(),
-        body: JSON.stringify(body)
+        method: 'PUT', headers: getHeaders(), body: JSON.stringify(body)
       });
-
       if (res.ok) {
-        const publicUrl = `https://${user}.github.io/${repo}/${path}`;
-        document.getElementById('chLogo').value = publicUrl;
+        document.getElementById('chLogo').value = `https://${user}.github.io/${repo}/${path}`;
         showStatus('Logo enviada com sucesso!');
       } else {
-        showStatus('Falha ao enviar logo. Verifique as permissões do Token.', true);
+        showStatus('Falha ao enviar logo.', true);
       }
     };
     reader.readAsDataURL(file);
@@ -472,31 +601,21 @@
     const number = parseInt(document.getElementById('chNumber').value) || (canais.length + 1);
     const name = document.getElementById('chName').value.trim();
     const group = document.getElementById('chGroup').value.trim() || 'Geral';
-    const rawUrls = document.getElementById('chUrls').value;
-    const urls = rawUrls.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
+    const urls = document.getElementById('chUrls').value.split(/\r?\n/).map(u => u.trim()).filter(u => u.length > 0);
     const logo = document.getElementById('chLogo').value.trim();
+    const active = document.getElementById('chActive').checked;
 
-    if (!name || urls.length === 0) {
-      return showStatus('Informe ao menos o Nome e 1 URL de Stream.', true);
-    }
+    if (!name || urls.length === 0) return showStatus('Informe ao menos o Nome e 1 URL de Stream.', true);
 
     const canalObj = {
-      number,
-      name,
-      group,
-      url: urls[0],
-      urls: urls,
-      logo
+      number, name, group, url: urls[0], urls, logo, active, health: 'untested', okCount: urls.length
     };
 
     if (editIndex >= 0) {
       canais[editIndex] = canalObj;
-      showStatus(`Canal "${name}" atualizado com ${urls.length} link(s)! Clique em Publicar para enviar ao app.`);
     } else {
       canais.push(canalObj);
-      showStatus(`Canal "${name}" adicionado com ${urls.length} link(s)!`);
     }
-
     canais.sort((a, b) => a.number - b.number);
     cancelarEdicao();
     renderTabela();
@@ -511,6 +630,7 @@
     document.getElementById('chGroup').value = c.group;
     document.getElementById('chUrls').value = (c.urls && c.urls.length ? c.urls : [c.url]).join('\n');
     document.getElementById('chLogo').value = c.logo || '';
+    document.getElementById('chActive').checked = c.active !== false;
     document.getElementById('btnSalvarCanal').textContent = 'Salvar Alterações no Canal';
     document.getElementById('btnCancelarEdicao').style.display = 'inline-block';
     document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth' });
@@ -518,14 +638,19 @@
 
   function cancelarEdicao() {
     document.getElementById('editIndex').value = '-1';
-    document.getElementById('formTitle').textContent = '3. Adicionar Canal (Com Links de Redundância)';
+    document.getElementById('formTitle').textContent = '3. Adicionar / Editar Canal (Com Redundância)';
     document.getElementById('chNumber').value = canais.length ? Math.max(...canais.map(c => c.number)) + 1 : 1;
     document.getElementById('chName').value = '';
     document.getElementById('chUrls').value = '';
     document.getElementById('chLogo').value = '';
-    document.getElementById('logoFile').value = '';
+    document.getElementById('chActive').checked = true;
     document.getElementById('btnSalvarCanal').textContent = '+ Adicionar Canal à Lista';
     document.getElementById('btnCancelarEdicao').style.display = 'none';
+  }
+
+  function alternarAtivo(index) {
+    canais[index].active = !canais[index].active;
+    renderTabela();
   }
 
   function removerCanal(index) {
@@ -533,28 +658,72 @@
     renderTabela();
   }
 
+  function removerTodosOffline() {
+    const antes = canais.length;
+    canais = canais.filter(c => c.health !== 'offline' && c.active !== false);
+    renderTabela();
+    showStatus(`${antes - canais.length} canais offline/desativados removidos da tabela.`);
+  }
+
   function limparLista() {
     if (confirm('Deseja remover todos os canais da tabela?')) {
-      canais = [];
-      renderTabela();
+      canais = []; renderTabela();
     }
+  }
+
+  async function atualizarMonitoramento() {
+    const url = document.getElementById('telemetryUrl').value.trim();
+    if (!url) return;
+    try {
+      const endpoint = url.includes('firebaseio.com') ? `${url.replace(/\/$/, '')}/active_sessions.json` : `${url.replace(/\/$/, '')}/stats`;
+      const res = await fetch(endpoint);
+      if (!res.ok) return;
+      const data = await res.json();
+      viewersPorCanal = data.channels || {};
+      const totalViewers = data.total_viewers || Object.values(viewersPorCanal).reduce((a, b) => a + b, 0);
+      document.getElementById('statViewers').textContent = totalViewers;
+
+      let topName = '—';
+      let topCount = 0;
+      const resumoHtml = [];
+      for (const [chName, count] of Object.entries(viewersPorCanal)) {
+        if (count > topCount) { topCount = count; topName = `${chName} (${count})`; }
+        resumoHtml.push(`<span class="badge badge-ok" style="margin:3px;">${chName}: ${count} assistindo</span>`);
+      }
+      document.getElementById('statTopCanal').textContent = topName;
+      document.getElementById('liveViewersList').innerHTML = resumoHtml.length ? resumoHtml.join(' ') : 'Nenhum aparelho conectado neste momento.';
+      renderTabela();
+    } catch (e) { /* silencioso */ }
   }
 
   function renderTabela() {
     const tbody = document.getElementById('tabelaCanais');
     document.getElementById('totalCanais').textContent = canais.length;
+    const ativosCount = canais.filter(c => c.active !== false).length;
+    document.getElementById('statAtivos').textContent = ativosCount;
+    document.getElementById('statOffline').textContent = canais.length - ativosCount;
+
     tbody.innerHTML = canais.map((c, i) => {
-      const totalLinks = (c.urls && c.urls.length) ? c.urls.length : 1;
-      const labelLinks = totalLinks > 1 ? `${totalLinks} fontes (Failover)` : '1 fonte';
+      const total = c.urls.length;
+      let statusBadge = `<span class="badge badge-muted">Não testado (${total}x)</span>`;
+      if (c.health === 'online') statusBadge = `<span class="badge badge-ok">Online (${c.okCount}/${total})</span>`;
+      if (c.health === 'partial') statusBadge = `<span class="badge badge-warn">Parcial (${c.okCount}/${total})</span>`;
+      if (c.health === 'offline') statusBadge = `<span class="badge badge-err">Sem Resposta</span>`;
+
+      const stateBadge = c.active === false ? `<span class="badge badge-err" style="margin-left:4px;">Desativado</span>` : '';
+      const assistindo = viewersPorCanal[c.name] || 0;
+
       return `
-        <tr>
+        <tr class="${c.active === false ? 'row-disabled' : ''}">
           <td><strong>${String(c.number).padStart(2, '0')}</strong></td>
-          <td><img src="${c.logo || 'https://via.placeholder.com/42?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/42?text=TV'"/></td>
+          <td><img src="${c.logo || 'https://via.placeholder.com/40?text=TV'}" class="logo-preview" onerror="this.src='https://via.placeholder.com/40?text=TV'"/></td>
           <td>${c.name}</td>
           <td>${c.group}</td>
-          <td><span class="badge">${labelLinks}</span></td>
-          <td>
-            <button class="edit" onclick="editarCanal(${i})">Editar / Links</button>
+          <td>${statusBadge}${stateBadge}</td>
+          <td><strong>${assistindo}</strong></td>
+          <td style="white-space:nowrap;">
+            <button class="secondary" style="padding:6px 9px; font-size:0.8rem;" onclick="alternarAtivo(${i})">${c.active === false ? 'Ativar' : 'Desativar'}</button>
+            <button class="edit" onclick="editarCanal(${i})">Editar</button>
             <button class="danger" onclick="removerCanal(${i})">Excluir</button>
           </td>
         </tr>
@@ -569,6 +738,7 @@
     if (!user || !repo || !token) return showStatus('Preencha as configurações do GitHub primeiro.', true);
 
     showStatus('Publicando lista no GitHub Pages...');
+    // Publica apenas os canais ativos para o aplicativo do cliente, mantendo todos salvos no JSON
     const payload = {
       app: "Via TV",
       updated_at: new Date().toISOString(),
@@ -577,22 +747,17 @@
     const jsonString = JSON.stringify(payload, null, 2);
     const base64Content = btoa(unescape(encodeURIComponent(jsonString)));
 
-    const body = {
-      message: `Atualiza canais.json (${canais.length} canais)`,
-      content: base64Content
-    };
+    const body = { message: `Atualiza canais.json (${canais.length} canais)`, content: base64Content };
     if (fileSha) body.sha = fileSha;
 
     const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/canais.json`, {
-      method: 'PUT',
-      headers: getHeaders(),
-      body: JSON.stringify(body)
+      method: 'PUT', headers: getHeaders(), body: JSON.stringify(body)
     });
 
     if (res.ok) {
       const data = await res.json();
       fileSha = data.content.sha;
-      showStatus(`Publicado com sucesso! URL para o app: https://${user}.github.io/${repo}/canais.json`);
+      showStatus(`Publicado com sucesso! Canais ativos: ${canais.filter(c => c.active !== false).length}.`);
     } else {
       showStatus('Erro ao publicar no GitHub. Verifique seu Token.', true);
     }
