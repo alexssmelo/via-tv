@@ -8,8 +8,8 @@
       "active": true
     },
     {
-      "code": "alex:1234",
       "name": "Alex Melo",
+      "code": "alex1234",
       "expires": "2027-12-31",
       "active": true
     }
